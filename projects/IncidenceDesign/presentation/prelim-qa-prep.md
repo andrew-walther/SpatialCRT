@@ -197,12 +197,22 @@ of SRS, and treating fewer clusters is one likely reason.
 
 ### Q-16. Why saturations of 80/60/40/20% and four regions?
 
-The designs came from design ideas developed for this trial, not from an exhaustive search.
-The saturation designs used one set of saturations and four regions, and other sets and
-numbers of regions (Baird et al. 2018 treat this choice as a design problem) were not studied.
-Since this version already outperformed SRS under control-only spillover, varying the
-saturations and the number of regions is future work. With the existing simulation code,
-each alternative is one more design ID on the grid.
+We tried four equal quadrants with treatment shares of 20%, 40%, 60%, and 80% as an initial
+design idea. In the guided version, the highest-incidence quadrant gets the largest treated
+share. That setup performed well under control-only spillover in the main simulations. We then
+varied the number of equal-size regions and the spread of the treatment shares on the grid to
+see how the alternatives performed.
+
+Under control-only spillover, widening the highest and lowest shares from 60/40 to 90/10
+lowered mean squared error (MSE) for every region count we tested. At 90/10, the guided
+quadrants had 0.59 times the MSE of simple random sampling (SRS), compared with 0.67 for the
+original design. Under both-arms spillover, the guided quadrants' MSE rose from 1.00 to
+1.22 times SRS over the same change. The preferred spread depends on which spillover regime
+the trial expects. The sensitivity analysis used equal-size partitions of the simulation grid.
+
+*Slide note:* Use B6 to explain how we arrived at the initial design and B7 to show how the
+alternatives performed. The B7 ratios are pooled across the five treatment effect sizes.
+See Chapter 3, lines 955–983.
 
 ### Q-17. Why is ψ tied to β in the participation analysis?
 
