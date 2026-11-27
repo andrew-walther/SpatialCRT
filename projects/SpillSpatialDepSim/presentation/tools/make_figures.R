@@ -4,10 +4,12 @@
 #          per-allocation beta-hat MSE results (no hand-typed numbers).
 # Author: Andrew Walther
 # Created: 2026-10-25 (slide-sized versions 2026-10-28)
-# Dependencies: ggplot2, dplyr, ragg, sf, tigris (NC county shapes; downloaded once, then cached)
+# Dependencies: ggplot2, dplyr, ragg, patchwork, png, sf, tigris (NC county shapes; downloaded once, then cached)
 # ============================================================
 # Run from the project root (SpillSpatialDepSim/):
 #   Rscript presentation/tools/make_figures.R
+# To rebuild only the prelim additions without touching older figures or maps:
+#   Rscript presentation/tools/make_figures.R --prelim-only
 # Inputs are read through presentation/tools/load_results.R (read-only).
 # Outputs go to presentation/figures/. Figures carry no titles or notes; the
 # slide title carries the claim. Sizes are for a 1920x1080 slide.
@@ -16,6 +18,7 @@ suppressMessages({library(ggplot2); library(dplyr)})
 source("presentation/tools/load_results.R")
 
 out_dir <- "presentation/figures"
+prelim_only <- "--prelim-only" %in% commandArgs(trailingOnly = TRUE)
 navy <- "#13294B"; carolina <- "#4B9CD3"; gray <- "#7D8590"; light <- "#E1E5EA"
 design_cols <- c("Simple random sampling" = gray, "Block stratified sampling" = navy)
 
@@ -24,6 +27,7 @@ design_cols <- c("Simple random sampling" = gray, "Block stratified sampling" = 
 #' @return Path, invisibly.
 save_png <- function(p, file, w, h) {
   path <- file.path(out_dir, file)
+  if (prelim_only) return(invisible(path))
   ggsave(path, p, width = w, height = h, dpi = 150, bg = "white", device = ragg::agg_png)
   invisible(path)
 }
@@ -36,7 +40,7 @@ theme_slide <- function(base = 19) {
 }
 rho_lab <- function(r) ifelse(r == 0, "No spatial dependence (ρ = 0)", "Spatial dependence (ρ = 0.01)")
 
-write.csv(rank_tab, file.path(out_dir, "bss_rank_among_srs.csv"), row.names = FALSE)
+if (!prelim_only) write.csv(rank_tab, file.path(out_dir, "bss_rank_among_srs.csv"), row.names = FALSE)
 
 # Figure 1: every 2x4 allocation at psi = 0.5, BSS marked ----
 # One row per spillover type x rho; square-root x scale, free per row, because
@@ -311,6 +315,282 @@ p13 <- ggplot(g13, aes(px, py, fill = role, colour = role, linetype = role)) +
   scale_linetype_manual(NULL, values = c("Intervention" = "solid", "Excluded buffer" = "dashed", "Unexposed control" = "solid")) +
   coord_equal() + theme_grid(34)
 save_png(p13, "fig_buffer_zone.png", 9, 8)
+
+# Prelim exhibit exports ----
+
+# Check the device rather than capabilities("cairo"), which can report Cairo
+# available on macOS when its XQuartz libraries are missing.
+cairo_probe <- tempfile(fileext = ".pdf")
+cairo_ok <- tryCatch({
+  suppressWarnings(grDevices::cairo_pdf(cairo_probe))
+  if (grDevices::dev.cur() > 1L) {
+    grid::grid.newpage()
+    grDevices::dev.off()
+  }
+  file.exists(cairo_probe) && file.info(cairo_probe)$size > 0
+}, error = function(e) FALSE)
+unlink(cairo_probe)
+if (!cairo_ok && !capabilities("aqua")) stop("No Cairo or Quartz PDF device is available.")
+if (!cairo_ok) message("Cairo PDF is unavailable. Using the macOS Quartz PDF device.")
+
+#' Export a standalone prelim exhibit from a drawing function.
+#' @param stem File basename without extension.
+#' @param draw Function that draws on the currently active device.
+#' @param w,h Width and height, in inches.
+#' @return The PNG path, invisibly.
+#' @examples
+#' \dontrun{save_prelim("fig_example", function() print(p9), 8, 8)}
+save_prelim <- function(stem, draw, w, h) {
+  pdf_path <- file.path(out_dir, paste0(stem, ".pdf"))
+  png_path <- file.path(out_dir, paste0(stem, ".png"))
+  if (cairo_ok) {
+    grDevices::cairo_pdf(pdf_path, width = w, height = h)
+  } else {
+    grDevices::quartz(type = "pdf", file = pdf_path, width = w, height = h)
+  }
+  tryCatch(draw(), finally = grDevices::dev.off())
+  ragg::agg_png(png_path, width = w, height = h, units = "in", res = 160, background = "white")
+  tryCatch(draw(), finally = grDevices::dev.off())
+  files <- c(pdf_path, png_path)
+  if (any(!file.exists(files)) || any(file.info(files)$size <= 0)) stop("Missing exhibit: ", stem)
+  invisible(png_path)
+}
+
+#' Draw a table with headers centered above their columns.
+#' @param headers Column labels.
+#' @param rows Character matrix storing the table body.
+#' @param size Text size in points.
+#' @return Invisibly, the result of drawing the grid grobs.
+#' @examples
+#' \dontrun{draw_prelim_table(c("Grid", "Assignments"), rbind(c("2×4", "70")), 18)}
+draw_prelim_table <- function(headers, rows, size) {
+  stopifnot(ncol(rows) == length(headers))
+  x <- seq(0.15, 0.85, length.out = ncol(rows))
+  y <- seq(0.86, 0.18, length.out = nrow(rows) + 1L)
+  grid::grid.text(headers, x = x, y = y[1L],
+                  gp = grid::gpar(col = navy, fontsize = size, fontface = "bold"))
+  for (i in seq_len(nrow(rows))) {
+    line_y <- mean(y[c(i, i + 1L)])
+    grid::grid.segments(0.04, line_y, 0.96, line_y,
+                        gp = grid::gpar(col = light, lwd = if (i == 1L) 2 else 1))
+    grid::grid.text(rows[i, ], x = x, y = y[i + 1L],
+                    gp = grid::gpar(col = navy, fontsize = size))
+  }
+}
+
+# I.2: compare the two mechanisms in one saved figure.
+background_plot <- patchwork::wrap_plots(p10b, p10a, nrow = 1)
+save_prelim("fig_background_mechanisms", function() {
+  print(background_plot &
+          theme(plot.margin = margin(l = 18, r = 18)))
+}, 10.1, 4.7)
+
+# I.6 and B6: count the balanced assignments and the BSS subset.
+stopifnot(all(choose(grid_info$clusters, floor(grid_info$clusters / 2)) == grid_info$n_alloc),
+          all(lengths(bss_idx)[grid_info$grid] == grid_info$n_bss))
+assignment_sizes <- with(grid_info, cbind(sub("x", "×", grid), n_alloc, n_bss))
+assignment_headers <- c("Grid", "All assignments", "BSS assignments")
+save_prelim("fig_simulation_design", function() {
+  grid::grid.newpage()
+  draw_prelim_table(assignment_headers, assignment_sizes, 24)
+}, 11.8, 4.3)
+
+save_prelim("fig_assignment_sets", function() {
+  grid::grid.newpage()
+  grid::pushViewport(grid::viewport(x = 0.26, width = 0.5))
+  draw_prelim_table(assignment_headers, assignment_sizes, 18)
+  grid::popViewport()
+  grid::grid.segments(0.54, 0.16, 0.54, 0.84, gp = grid::gpar(col = light))
+  grid::grid.text("Rank of [intercept, treatment, exposure]", 0.58, 0.76, just = "left",
+                  gp = grid::gpar(col = navy, fontsize = 18, fontface = "bold"))
+  grid::grid.text("3   Treatment and exposure identifiable\n2   Exposure equals 1 − treatment\n      when every control is exposed",
+                  0.58, 0.51, just = "left", gp = grid::gpar(col = navy, fontsize = 18, lineheight = 1.5))
+  grid::grid.text("Model-based inference uses the realized assignment.",
+                  0.58, 0.22, just = "left", gp = grid::gpar(col = navy, fontsize = 17))
+}, 15, 5.2)
+
+# I.7 and I.8: add SRS means to the existing per-assignment box plots.
+# Boxes still show every SRS assignment, including the BSS assignments.
+for (regime in names(spill_labels)) {
+  means_input <- all_alloc %>%
+    filter(grid == "2x4", spill == spill_labels[[regime]]) %>%
+    mutate(rho = factor(rho_lab(Rho), levels = rho_lab(c(0.01, 0)))) %>%
+    summarise(MSE = mean(MSE), .by = c(rho, Psi))
+  stopifnot(nrow(means_input) == 8L, !anyNA(means_input$MSE))
+  means_plot <- mse_by_psi("2x4", spill_labels[[regime]]) +
+    geom_point(data = means_input, aes(x = factor(Psi), y = MSE, shape = "SRS mean"),
+               inherit.aes = FALSE, size = 5, stroke = 1.5, colour = "#9c4b00") +
+    scale_shape_manual(NULL, values = c("SRS mean" = 4)) +
+    guides(shape = guide_legend(order = 2), fill = guide_legend(order = 1)) +
+    theme(legend.position = "bottom")
+  stem <- if (regime == "TrtNoSpill") "fig_mse_2x4_controls_means" else "fig_mse_2x4_both_means"
+  save_prelim(stem, function() print(means_plot), 13, 6.2)
+}
+
+# I.10 and B5: distinguish SRS assignments by whether a control is unexposed.
+# For control-only spillover, collinear_CO means every control is exposed.
+risk <- all_alloc %>%
+  filter(grid == "2x4", spill == spill_labels[["TrtNoSpill"]], Psi == 0.5, Rho == 0.01) %>%
+  left_join(select(collin, grid, combo, collinear_CO), by = c("grid", "combo")) %>%
+  mutate(exposure_group = ifelse(collinear_CO, "Every control exposed", "At least one unexposed control"))
+stopifnot(nrow(risk) == grid_info$n_alloc[grid_info$grid == "2x4"],
+          sum(risk$is_BSS) == grid_info$n_bss[grid_info$grid == "2x4"],
+          !anyNA(risk$collinear_CO), !risk$collinear_CO[which.max(risk$MSE)])
+risk_mean <- mean(risk$MSE)
+risk_plot <- ggplot(risk, aes(MSE, 0)) +
+  geom_vline(data = data.frame(MSE = risk_mean), aes(xintercept = MSE, linetype = "SRS mean"),
+             colour = "#5B6675", linewidth = 1) +
+  geom_point(data = filter(risk, !is_BSS), aes(colour = exposure_group),
+             position = position_jitter(width = 0, height = 0.18, seed = 10),
+             size = 4.2, alpha = 0.82) +
+  geom_point(data = filter(risk, is_BSS), aes(shape = "BSS assignments"),
+             size = 5.7, fill = navy, colour = navy) +
+  scale_x_sqrt(limits = c(0, NA), breaks = c(0, 0.1, 0.25, 0.5, 1, 1.5, 2, 2.5)) +
+  scale_y_continuous(limits = c(-0.27, 0.27), breaks = NULL) +
+  scale_shape_manual(NULL, values = c("BSS assignments" = 23)) +
+  scale_linetype_manual(NULL, values = c("SRS mean" = "dashed")) +
+  scale_colour_manual(NULL, values = c("Every control exposed" = "#8A9099",
+                                       "At least one unexposed control" = "#0072B2")) +
+  labs(x = "MSE of the intervention effect (square-root scale)", y = NULL) +
+  theme_slide(21) + theme(panel.grid.major.y = element_blank(), legend.position = "bottom",
+                          legend.box = "horizontal", legend.text = element_text(size = 15))
+save_prelim("fig_risk_2x4_exposure", function() print(risk_plot), 12.8, 5.1)
+
+# I.12: design choices described in Chapter 2, lines 997–1015.
+save_prelim("fig_design_guidance", function() {
+  grid::grid.newpage()
+  grid::grid.segments(0.035, 0.51, 0.965, 0.51, gp = grid::gpar(col = light, lwd = 2))
+  grid::grid.text(c("Spillover mainly into controls", "Spillover into both arms"),
+                  0.05, c(0.72, 0.3), just = "left",
+                  gp = grid::gpar(col = navy, fontsize = 23, fontface = "bold"))
+  grid::grid.text("→", 0.49, c(0.72, 0.3), gp = grid::gpar(col = navy, fontsize = 26))
+  grid::grid.text(c("BSS: lower error with dependence,\nfewer high-error assignments.",
+                    "SRS: lower mean error in every scenario."),
+                  0.54, c(0.72, 0.3), just = "left",
+                  gp = grid::gpar(col = navy, fontsize = 22, lineheight = 1.12))
+}, 13.8, 4.4)
+
+# B2: mark the author-selected control-only and independence panel.
+p33 <- mse_all_alloc("3x3") +
+  geom_rect(data = data.frame(spill = factor(spill_labels[["TrtNoSpill"]], levels = spill_labels),
+                              rho = factor("ρ = 0", levels = c("ρ = 0", "ρ = 0.01"))),
+            aes(xmin = -Inf, xmax = Inf, ymin = -Inf, ymax = Inf), inherit.aes = FALSE,
+            colour = "#9c4b00", fill = NA, linewidth = 1.25)
+save_prelim("fig_mse_3x3_marked", function() print(p33), 15, 8)
+
+# B7: a five-subject illustration. Each subject has neighbors in the other
+# district only. The two districts are rook neighbors, with unequal sizes.
+district_id <- c("A", "A", "B", "B", "B")
+W_binary <- outer(district_id, district_id, FUN = "!=") * 1L
+W_row <- W_binary / rowSums(W_binary)
+stopifnot(all(rowSums(W_row) == 1))
+weights <- bind_rows(
+  transform(as.data.frame(as.table(W_binary), responseName = "w"), matrix = "Generation: binary"),
+  transform(as.data.frame(as.table(W_row), responseName = "w"), matrix = "Fitting: row-normalized")
+)
+weights <- weights %>%
+  mutate(matrix = factor(matrix, levels = c("Generation: binary", "Fitting: row-normalized")),
+         row = factor(Var1, levels = rev(LETTERS[1:5]), labels = rev(c("A1", "A2", "B1", "B2", "B3"))),
+         col = factor(Var2, levels = LETTERS[1:5], labels = c("A1", "A2", "B1", "B2", "B3")),
+         label = case_when(w == 0 ~ "0", w == 1 ~ "1", w == 1 / 2 ~ "1/2", TRUE ~ "1/3"))
+weights_plot <- ggplot(weights, aes(col, row)) +
+  geom_tile(aes(fill = w > 0), colour = "white", linewidth = 1.1) +
+  geom_text(aes(label = label), size = 6, colour = navy) +
+  scale_fill_manual(values = c(`FALSE` = "#F2F4F6", `TRUE` = "#B6D8F0"), guide = "none") +
+  scale_x_discrete(position = "top") +
+  facet_wrap(~matrix, nrow = 1) +
+  coord_equal() +
+  labs(x = "Neighboring subject", y = "Subject") +
+  theme_slide(19) + theme(panel.spacing.x = unit(3, "lines"), panel.grid = element_blank())
+save_prelim("fig_weight_matrices", function() print(weights_plot), 12, 5.9)
+
+# B10: reuse the published exhibit and label its three panels.
+neighbor_image <- png::readPNG(file.path(out_dir, "RookQueen2ndContiguityColored.png"))
+save_prelim("fig_neighbor_definitions", function() {
+  grid::grid.newpage()
+  grid::grid.raster(neighbor_image, y = 0.55, width = 0.97, height = 0.79, interpolate = TRUE)
+  grid::grid.text(c("Edge", "Edge or corner", "Distance-based"),
+                  c(0.16, 0.48, 0.83), 0.075,
+                  gp = grid::gpar(col = navy, fontsize = 20, fontface = "bold"))
+}, 13, 5.8)
+
+# B13: Chapter 2, lines 1208–1213 and 1273–1277.
+save_prelim("fig_spillover_dependence_parameters", function() {
+  grid::grid.newpage()
+  grid::grid.segments(0.5, 0.17, 0.5, 0.85, gp = grid::gpar(col = light, lwd = 2))
+  grid::grid.text(c("ψ", "ρ"), c(0.25, 0.75), 0.71,
+                  gp = grid::gpar(col = navy, fontsize = 56, fontface = "bold"))
+  grid::grid.text(c("Spillover from treated neighbors", "Dependence among neighboring outcomes"),
+                  c(0.25, 0.75), 0.39, gp = grid::gpar(col = navy, fontsize = 21))
+}, 12, 4.8)
+
+# B14: Chapter 2 result tables, with unscaled SD of the assignment-level MSE.
+# Each column group is one grid. Each row carries one spillover, ρ and ψ setting.
+table_grids <- as.character(grid_info$grid)
+stopifnot(all(table(summary_tab$grid) == 16L))
+save_prelim("fig_full_results", function() {
+  grid::grid.newpage()
+  grid::grid.text("Control only", 0.08, 0.74, gp = grid::gpar(col = navy, fontsize = 13))
+  grid::grid.text("Both arms", 0.08, 0.34, gp = grid::gpar(col = navy, fontsize = 13))
+  iy <- seq(0.90, 0.14, length.out = 18L)
+  for (i in seq_along(table_grids)) {
+    g <- table_grids[i]
+    d <- summary_tab %>% filter(grid == g) %>%
+      arrange(spill != spill_labels[["TrtNoSpill"]], desc(Rho), Psi)
+    values <- as.matrix(d[c("SRS_MSE", "SRS_SD", "SRS_bias", "BSS_MSE", "BSS_SD", "BSS_bias")])
+    stopifnot(!anyNA(values))
+    # Layout: scenario labels at left, comparable metrics aligned within each grid.
+    if (i == 1L) {
+      grid::grid.text(c("ρ", "ψ"), c(0.13, 0.17), iy[2L], gp = grid::gpar(col = navy, fontsize = 11))
+      grid::grid.text(ifelse(d$Rho == 0, "0", "0.01"), 0.13, iy[3:18],
+                      gp = grid::gpar(col = navy, fontsize = 10))
+      grid::grid.text(sprintf("%.1f", d$Psi), 0.17, iy[3:18], gp = grid::gpar(col = navy, fontsize = 10))
+    }
+    hit_x <- seq(0.205 + 0.26 * (i - 1L), 0.43 + 0.26 * (i - 1L), length.out = 6L)
+    grid::grid.text(sub("x", "×", g), mean(hit_x), 0.975,
+                    gp = grid::gpar(col = navy, fontsize = 16, fontface = "bold"))
+    grid::grid.text(c("SRS", "BSS"), c(mean(hit_x[1:3]), mean(hit_x[4:6])), iy[1L],
+                    gp = grid::gpar(col = navy, fontsize = 12, fontface = "bold"))
+    grid::grid.text(rep(c("MSE", "SD", "Bias"), 2), hit_x, iy[2L],
+                    gp = grid::gpar(col = navy, fontsize = 10))
+    for (j in seq_len(nrow(values))) {
+      best_col <- if (d$BSS_MSE[j] < d$SRS_MSE[j]) 4L else 1L
+      grid::grid.rect(x = hit_x[best_col], y = iy[j + 2L], width = 0.041, height = 0.038,
+                      gp = grid::gpar(col = NA, fill = "#DDECF7"))
+      grid::grid.text(sprintf("%.3f", values[j, ]), hit_x, iy[j + 2L],
+                      gp = grid::gpar(col = navy, fontsize = 10))
+    }
+  }
+  for (r in c(2L, 6L, 10L, 14L)) {
+    y <- mean(iy[c(r, r + 1L)])
+    grid::grid.segments(0.03, y, 0.975, y, gp = grid::gpar(col = light))
+  }
+  grid::grid.text("Shading marks the lower MSE. SD is across assignments.", 0.5, 0.047,
+                  gp = grid::gpar(col = navy, fontsize = 12))
+}, 15.8, 7.3)
+
+# B15: saved description of the algorithm, Chapter 2, lines 639–668.
+algorithm <- c(
+  "Choose the grid, spillover regime, spillover effect and spatial dependence.",
+  "Enumerate balanced assignments and identify the BSS subset.",
+  "Generate outcomes for each replication and fit the spatial lag model.",
+  "Record the spillover estimate where the assignment identifies it.",
+  "Compute the treatment estimate’s bias, variance and MSE by assignment.",
+  "Summarize MSE and bias across assignments for each design."
+)
+save_prelim("fig_simulation_algorithm", function() {
+  grid::grid.newpage()
+  y <- seq(0.90, 0.10, length.out = length(algorithm))
+  grid::grid.text(seq_along(algorithm), 0.085, y,
+                  gp = grid::gpar(col = navy, fontsize = 24, fontface = "bold"))
+  grid::grid.text(algorithm, 0.14, y, just = "left",
+                  gp = grid::gpar(col = navy, fontsize = 20))
+}, 12, 5.8)
+
+if (prelim_only) {
+  cat("Wrote paired PDF and PNG prelim exhibits to", out_dir, "\n")
+  quit(save = "no")
+}
 
 # North Carolina maps ----
 # County shapes: US Census cartographic boundaries (tigris, cached), 2023 vintage.
