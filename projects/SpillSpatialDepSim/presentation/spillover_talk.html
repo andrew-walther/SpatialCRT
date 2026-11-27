@@ -1272,21 +1272,21 @@ display:block!important;
 <section id="design-guidance-from-the-small-grid-simulations" class="slide level2" data-menu-title="I.13">
 <h2>Design guidance from the small-grid simulations</h2>
 <div style="background: var(--unc-blue-tint); border: 1px solid var(--unc-carolina-blue); border-radius: 8px; padding: 0.55em 0.85em; margin: 0.65em 0 1em;">
-<p><strong>Design for the spillover you expect, and check the risk of a high-error assignment.</strong></p>
+<p><strong>Which design had lower average error depended on spillover and spatial dependence.</strong></p>
 </div>
 <ul>
 <li><strong>Control-only spillover with dependence.</strong> Block stratification had lower average error.</li>
 <li><strong>Spillover into both arms.</strong> Simple random sampling had lower average error.</li>
-<li><strong>Exposure check.</strong> To estimate both effects under control-only spillover, check that some controls are exposed and others are unexposed.</li>
+<li><strong>Downside risk.</strong> In the 2×4 control-only example (ψ = 0.5, ρ = 0.01), the worst MSE was 2.39 under SRS and 0.19 under block stratification.</li>
 </ul>
 <div style="display: inline-block; background: var(--unc-blue-tint); border-radius: 6px; padding: 0.35em 0.65em; margin: 1.4em 0 0; font-size: 0.72em;">
 <p>Walther A, Van Deinse T, Lin F-C. <em>BMC Med Res Methodol</em>. 2026. doi:10.1186/s12874-026-02968-0</p>
 </div>
 <aside class="notes">
 <p>[1.25 min | running 19]</p>
-<p>Use the expected spillover mechanism and dependence to choose an assignment rule. When you need separate estimates of treatment and spillover under control-only exposure, check whether some controls are exposed and others are unexposed. Then compare how much estimation error varies across the possible assignments. The trial will use only one of them.</p>
+<p>The mean comparison depends on where spillover reaches and whether outcomes are spatially dependent. Under control-only spillover with dependence on the 2×4 grid at ψ = 0.5 and ρ = 0.01, the block-stratified mean was below the error of 57% of the SRS assignments. The worst SRS assignment had much higher error than either block-stratified assignment in that setting. A trial uses one assignment, which makes the range of errors relevant alongside the mean. For separate estimates of treatment and spillover under control-only exposure, we would also check that some controls are exposed and others are unexposed.</p>
 <p>The published paper reports the simulation and trial design examples. Part II adds unequal baseline incidence and an exposure measure that varies across clusters.</p>
-<!-- Source: Chapter 2 lines 1307–1331. Publication citation in the project instructions. -->
+<!-- Sources: Chapter 2 lines 690–754 and 1307–1331, saved 2×4 assignment ranks, and publication citation in the project instructions. -->
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
