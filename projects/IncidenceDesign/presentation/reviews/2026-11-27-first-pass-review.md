@@ -1,0 +1,27 @@
+# Part II first-pass review
+
+Author: Andrew Walther
+
+The committee and audience review compared the rendered slides and source from build commit `23ab1c8` with the Part II outline, Chapter 3, the shared slide rules, and the rehearsal questions. The 1920 × 1080 render had 33 sections in the planned order and 20.0 minutes in the main notes. It had no clipped slide elements. Source line numbers below refer to the build commit.
+
+| Slide | Problem | Evidence | Proposed fix | Priority | Status |
+|---|---|---|---|---|---|
+| II.1–II.3 | The maps and flowchart can use more of the vertical content area. | Rendered exhibit heights of 672, 643, and 662 pixels | Enlarge the same exhibits and check the captions against the footer. | SHOULD | Applied |
+| II.2 | The script presents the proposed training as established and could imply that the service-area map limits where colleges serve residents. | Source lines 92–94, Chapter 3 lines 378–390, and the SUDDEN slide audit | Keep the required pilot label and specify the training objective and the study’s map boundaries. | SHOULD | Applied |
+| II.3 | The notes list the exclusions without orienting the audience to the flowchart. | Source lines 98–110 | Give the reading order and retain the corrected count and reason. | SHOULD | Applied |
+| II.4 | The structural effect needs a plain definition, and the only equation benefits from more space. | Source lines 113–128, Chapter 3 lines 73–87, Q-01 | Enlarge and center the equation and identify β as the own-treatment coefficient before spatial propagation. | SHOULD | Applied |
+| II.5 | The notes do not explain the color scale, percentages, or numbers in the assignment grids. | Slide II.5 and source lines 143–145 | Explain the shared incidence surface and the encodings before comparing designs. | SHOULD | Applied |
+| II.6 | MSE and incidence surfaces need a direct introduction. | Source lines 157–159 | Define MSE before the results and explain that each surface is a simulated incidence map. | SHOULD | Applied |
+| II.7 | The notes name the rank difference without explaining how regional treatment shares can separate treatment and spillover. | Source lines 173–176, Chapter 3 lines 239–241, Q-02 | Explain how the saturation rules vary exposure among controls and contrast that variation with the local patterns. | SHOULD | Applied |
+| II.7 and II.10 | Both slides reach 26 words before exhibit labels. | Rendered slides II.7 and II.10 at 1920 × 1080 | Condense labels and preserve the quantities and comparisons. | SHOULD | Applied |
+| II.10 | The script attributes the same numerical reduction range to the split-half check and leaves single-assignment exceptions implicit. | Source lines 223–225 and Chapter 3 lines 501, 551–552 | State the refined range and the split-half pattern separately. Qualify the ten-draw summary. | MUST | Applied |
+| II.10 | The exhibit and the displayed worst-tenth numbers use different SRS denominators. | Source lines 215–225 and Chapter 3 lines 541–547 | Explain the circle and bands, then distinguish average SRS error from the worst-tenth benchmark. | SHOULD | Applied |
+| II.11 | The script needs a plain definition of power and a more exact explanation of the bars. | Source lines 230–242 and Chapter 3 lines 569–575 and 1420 | Define power, state what is averaged and rounded, and describe the gray years-below-target markers. | SHOULD | Applied |
+| II.12 | The low-recruitment guidance can read as a comparison across all designs. | Low-recruitment line in the guidance exhibit and Chapter 3 lines 599–601 | Scope the comparison to saturation versus SRS in the control-only setting. | SHOULD | Applied |
+| II-B6 | The separate Q-16 rehearsal answer still gives the submitted chapter's answer. | Source line 357 and Q-16 in the rehearsal question file | Update the separate question file at rehearsal. B6 and B7 already include the current sensitivity result. | SHOULD | Open |
+| II-B8 | The plot abbreviates the targeting measure in its axis title. | Slide II-B8 and Chapter 3 lines 488, 1562–1564 | State on the slide that the gain concerns the share of summed local incidence rates. | SHOULD | Applied |
+| II-B10 | The table column labels do not distinguish the allocation-risk study from the full primary grid results. | Slide II-B10 and Chapter 3 lines 512–532, 552–554 | Label the two risk-study columns and explain the separate matched sensitivity analysis. | MUST | Applied |
+| II-B11 | The backup answers the aliasing question without explaining why queen neighbors are primary. | Source line 427, Chapter 3 line 150, Q-08 | Explain why corner contacts matter for identification and describe the rook sensitivity. | SHOULD | Applied |
+| II-B12 | The heading overgeneralizes omission bias. The notes leave out the rook Checkerboard aliasing exception. | Source lines 432–441 and Chapter 3 line 1213 | Scope the bias range to identified comparisons and explain why the two rook Checkerboard fits coincide. | MUST | Applied |
+| II-B16 | The calibration comparison gives the results without answering what the degrees-of-freedom adjustment does. | Source line 491, Chapter 3 line 148, Q-06 | Explain the residual variance divisor and its approximate role in the spatial lag fit. | SHOULD | Applied |
+| II-B19 | The plot pools regimes and uses queen and rook panels, while the takeaway describes control-only results. | Source lines 526–535 and Chapter 3 lines 348–364 | Label the requested plot's scope on the slide and state the control-only queen-grid comparison separately. | MUST | Applied |

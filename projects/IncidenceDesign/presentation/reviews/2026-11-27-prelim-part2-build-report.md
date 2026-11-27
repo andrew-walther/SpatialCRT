@@ -32,7 +32,28 @@ Counts include the title and visible slide text. They exclude exhibit labels and
 | II.11 | 17 |
 | II.12 | 7 |
 
-
 ## Review and polish
 
-Paused at the build checkpoint at the author's request. The separate first-pass review, writing pass, fixes, and verification of the polished deck are pending. No findings have been counted.
+Applied all four MUST findings and fourteen SHOULD findings. The assignment-risk notes distinguish the refined reduction range from the separate split-half check and explain the two SRS denominators. The High Incidence Focus exhibit labels the risk-study ratios separately from the matched incidence sensitivity study. The non-oracle backup makes the rook Checkerboard exception explicit. The treatment-effect-size backup retains the requested pooled chapter figure and gives the control-only queen-grid result separately on the slide.
+
+The writing pass reviewed all titles, display text, and speaker notes. It introduced mean squared error, structural treatment effects, and power in plain language, explained how to read the assignment and risk displays, and qualified the pilot and low-recruitment guidance. The exhibit scripts preserve the numerical inputs. One changes the guidance-card wording and the other labels the B10 comparison columns. They export the updated stand-alone PDF and PNG figures from the same chapter and aggregate inputs.
+
+One SHOULD remains open. The separate Q-16 rehearsal file predates the saturation sensitivity analysis. The B6 and B7 notes give the updated answer. The rehearsal file is outside the authorized edit paths for this build.
+
+Quarto rendered the polished 33-slide deck without warnings. At 1920 × 1080 all exhibits loaded and displayed content fit above the footer. The 13 main slides and 19 backup entries retain the approved order and the notes sum to 20.0 minutes. The on-screen power, case counts, and pilot label match their sources. The manuscript-exhibit tests and the frozen SUDDEN checksums passed. The shared theme is byte-identical to the dissertation scaffold.
+
+| Slide | Final words, excluding exhibit labels and display math |
+|---|---:|
+| II.0 | 11 |
+| II.1 | 18 |
+| II.2 | 21 |
+| II.3 | 16 |
+| II.4 | 8 |
+| II.5 | 17 |
+| II.6 | 9 |
+| II.7 | 25 |
+| II.8 | 22 |
+| II.9 | 19 |
+| II.10 | 21 |
+| II.11 | 17 |
+| II.12 | 5 |

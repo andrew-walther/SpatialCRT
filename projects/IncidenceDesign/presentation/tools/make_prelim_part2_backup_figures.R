@@ -191,7 +191,7 @@ save_exhibit(9, function() draw_table(
 save_exhibit(10, function() draw_table(
   rbind(c("Both arms", "3.81", "0.93", "3.68–4.44 ×"),
         c("Control only", "1.51", "1.03", "1.42–2.52 ×")),
-  c("Spillover", "Grid primary\nMSE / SRS", "NC primary\nMSE / SRS",
+  c("Spillover", "Grid risk study\nMSE / SRS", "NC risk study\nMSE / SRS",
     "NC sensitivity MSE /\nNC primary MSE"), c(1.15, 1.4, 1.4, 1.95),
   "The sensitivity sets τ = 1 rather than τ = 0. Within an NC planning year, this design admits one allocation.",
   size = 17

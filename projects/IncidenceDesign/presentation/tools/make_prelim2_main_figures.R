@@ -214,10 +214,10 @@ export_exhibit("guidance", function() {
   grid::grid.newpage()
   rows <- c(0.76, 0.47)
   grid::grid.segments(0.035, 0.615, 0.965, 0.615, gp = grid::gpar(col = border))
-  grid::grid.text(c("Controls only, most colleges join", "Both arms"), 0.05, rows, just = "left",
+  grid::grid.text(c("Controls only, most join", "Both arms"), 0.05, rows, just = "left",
                   gp = grid::gpar(col = navy, fontsize = 21, fontface = "bold"))
-  grid::grid.text(c("Consider saturation designs", "SRS or saturation"), 0.56, rows, just = "left",
+  grid::grid.text(c("Consider saturation", "SRS or saturation"), 0.56, rows, just = "left",
                   gp = grid::gpar(col = navy, fontsize = 21))
-  grid::grid.text("About 30 or fewer colleges: small accuracy difference.", 0.5, 0.18,
+  grid::grid.text("Controls only, ≤30 colleges: similar MSE for saturation and SRS.", 0.5, 0.18,
                   gp = grid::gpar(col = navy, fontsize = 18))
 }, 13.8, 4.1)
