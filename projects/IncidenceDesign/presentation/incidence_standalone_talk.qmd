@@ -1,0 +1,628 @@
+---
+pagetitle: "Choosing Spatial Trial Assignments When Incidence Varies"
+author: Andrew Walther
+format:
+  revealjs:
+    theme: [simple, theme/unc-gillings.css, theme/prelim-overrides.css, theme/deck.css]
+    slide-number: true
+    menu:
+      numbers: true
+    width: 1920
+    height: 1080
+    margin: 0.04
+    center: false
+    transition: fade
+    incremental: false
+    auto-stretch: false
+    embed-resources: true
+    html-math-method: mathjax
+    footer: "Andrew J Walther &middot; Spatial cluster trials with heterogeneous incidence"
+    include-after-body: theme/footer-part.html
+---
+
+
+```{r}
+#| label: deck-numbers
+#| include: false
+
+# The inputs are service-area aggregates and simulation summaries.
+observed <- read.csv("../application/results/real_sud_rev_20261002/exhibits/observed_cluster_inputs.csv")
+annual <- observed[grepl("^[0-9]{4}$", observed$period), ]
+pooled <- observed[!grepl("^[0-9]{4}$", observed$period), ]
+periods <- sort(unique(annual$period))
+n_colleges <- length(unique(annual$Primary_College))
+stopifnot(length(periods) == 4L, n_colleges == 58L,
+          all(table(annual$period) == n_colleges), nrow(pooled) == n_colleges,
+          !anyDuplicated(annual[c("period", "Primary_College")]),
+          all(annual$person_years > 0), all(pooled$person_years > 0))
+deaths <- sum(annual$deaths)
+person_years <- sum(annual$person_years)
+stopifnot(deaths == sum(pooled$deaths), person_years == sum(pooled$person_years))
+annual_total <- aggregate(cbind(deaths, person_years) ~ period, annual, sum)
+annual_rates <- with(annual_total, 100000 * deaths / person_years)
+college_rates <- range(pooled$rate_per_100k)
+counts <- format(c(deaths, person_years), big.mark = ",", scientific = FALSE, trim = TRUE)
+
+# A3 uses Tau for the paper's intervention coefficient β and Beta for τ.
+power <- read.csv("../application/results/methods_ext_2026-10/summaries_v2/a3_settings.csv")
+primary <- subset(power, Mechanism == "random" & N == n_colleges &
+                   Beta == 0 & Rho == 0.5 & Regime == "control_only" &
+                   Arm == "unit" & Tau == 1 & Kappa == 0.8 &
+                   Design_ID %in% c(8L, 9L))
+stopifnot(nrow(primary) == 8L, all(table(primary$Design_ID) == length(periods)),
+          !anyNA(primary$Power_Tdf), !anyDuplicated(primary[c("Year", "Design_ID")]))
+power_guided <- sprintf("%.1f%%", 100 * mean(primary$Power_Tdf[primary$Design_ID == 8L]))
+power_srs <- sprintf("%.1f%%", 100 * mean(primary$Power_Tdf[primary$Design_ID == 9L]))
+```
+
+## {.title-slide-custom data-menu-title="Title" data-footer-part=""}
+
+<h1 class="talk-title" style="text-align:center;font-size:1.65em;line-height:1.15;margin:2em auto 0.75em;max-width:1500px;">Choosing Spatial Trial Assignments<br>When Incidence Varies</h1>
+
+<p style="text-align:center;color:var(--unc-navy);font-size:1.15em;"><strong>Andrew J Walther</strong></p>
+<p style="text-align:center;">Department of Biostatistics, University of North Carolina at Chapel Hill</p>
+
+::: {.notes}
+[0.50 min | running 0.50]
+
+Suppose a statewide training program is ready to test and can start in only some communities. Where should it start? We compare assignment rules for a spatial cluster trial when past incidence differs across areas and the program can reach beyond the areas assigned to receive it.
+:::
+
+## Talk overview {data-menu-title="Agenda" data-footer-part=""}
+
+:::: {.columns}
+::: {.column width="48%"}
+- Motivation & background
+- Method
+- Results
+:::
+
+::: {.column width="48%"}
+- Application
+- Discussion
+- Q & A
+:::
+::::
+
+::: {.notes}
+[0.50 min | running 1.00]
+
+We first define the design problem and explain the North Carolina application. Then we compare assignment rules on a grid and on the service-area map. We close with what the comparison suggests for a team that needs to choose a design and recruit colleges.
+:::
+
+## A cluster trial assigns an entire service area {data-menu-title="Cluster assignment" data-footer-part="Motivation & background"}
+
+::: {style="margin: 1.6em 0 0; font-size: 1.14em;"}
+- **Cluster.** A community college service area.
+- **Simple random sampling.** Draw an assignment from all allocations at the target arm sizes.
+- **Checkerboard.** Use geography to spread treated areas apart.
+:::
+
+::: {.notes}
+[1.50 min | running 2.50]
+
+A cluster randomized trial assigns whole groups. Here a group is a community college service area. Colleges assigned to the program would offer training. Outcomes from the assigned service areas would then be compared with those in the control arm. The case study simulates the education outcome to compare designs.
+
+Simple random sampling, or SRS, draws from all assignments at the target arm sizes. A spatial rule changes the set of assignments by taking geography into account. Checkerboard is one example. It spreads treatment over the map, which can change how many control areas border treated areas. On the real map we use a best-effort version, since service areas are irregular. The designs also differ in how they use past incidence. We compare rules that balance it, rules that give a higher chance of treatment to certain regions, and a rule that targets the highest-incidence areas directly.
+
+<!-- Source: Chapter 3, Introduction, Sampling Designs and North Carolina Case Study. -->
+:::
+
+## Treatment spillover and spatial dependence are separate processes {data-menu-title="Spillover and dependence" data-footer-part="Motivation & background"}
+
+<img src="figures/fig_spillover_regimes.png" alt="The same assignment has direct exposure for controls only at left, and for both arms at right" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:775px!important;object-fit:contain">
+
+::: {.notes}
+[1.50 min | running 4.00]
+
+Consider a clinician in an area where the college does not offer the training. That clinician could still learn from a colleague in a neighboring area that does. We call this spillover. In the figure, the blue cells are colleges assigned to training. The circles show exposure through treated neighbors, and the size reflects the share of neighbors treated. A neighbor in this grid shares an edge or a corner.
+
+Both panels show the same assignment. In the left panel, the exposure term enters only for controls. In the right panel it enters for colleges in either arm. Spatial dependence is a separate model term. Nearby areas can have related outcomes, and changes in one area can propagate through that relationship. In the model, even when direct exposure enters only for controls, the spatial multiplier can carry the changes to treated areas. The distinction matters when we choose among assignment rules.
+
+<!-- Source: Chapter 3, Spatial Data Generation and Statistical Approaches. Exhibit is reused from the project presentation assets. -->
+:::
+
+## Sudden unexpected death rates vary across North Carolina {data-menu-title="II.1" data-footer-part="Motivation & background"}
+
+<img src="figures/prelim2_main_observed_years.png" alt="Annual presumed sudden unexpected death rates by North Carolina community college service area" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:742px!important;object-fit:contain">
+`r counts[1]` presumed sudden unexpected deaths, ages 18–64, North Carolina, 2018–2021.
+
+::: {.notes}
+[1.25 min | running 5.25]
+
+The map shows annual rates of presumed sudden unexpected death, or SUD, in North Carolina. In this study these are unexpected natural out-of-hospital deaths among working-age adults identified from death certificates. The four panels use the same color scale. Lighter colors indicate higher annual rates. The statewide rate rose from about `r round(annual_rates[1])` to `r round(tail(annual_rates, 1))` per 100,000 between 2018 and 2021. Pooling the four years, service-area rates range from about `r round(college_rates[1])` to `r round(college_rates[2])` per 100,000.
+
+Mirzaei and colleagues estimated about 49 per 100,000 men and 22 per 100,000 women nationally for ages 20–64. The North Carolina counts use a different source, age range, period, and case definition. Gan and colleagues found higher rates in rural areas. The variation raises a trial-design question about where an education program might start.
+
+<!-- Sources: Chapter 3 lines 55, 93 and 376–405. Observed service-area aggregates and application documentation. -->
+:::
+
+## Prior incidence can inform the choice of colleges {data-menu-title="II.2" data-footer-part="Motivation & background"}
+
+<img src="figures/community_college_service_area_clusters.png" alt="North Carolina counties grouped into community college service areas" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:600px!important;object-fit:contain">
+
+- **Pilot study in Lenoir County.**
+- **Clusters.** `r n_colleges` service areas.
+- **Outcome.** Simulated education score.
+
+::: {.notes}
+[1.25 min | running 6.50]
+
+The Lenoir County pilot was designed to train healthcare professionals in sudden unexpected death prevention. A statewide extension would assign whole community college service areas to intervention or control. For this study we group counties into `r n_colleges` service areas. These are analysis boundaries. Colleges may also serve people from other counties. Each service area is one cluster. The case study simulates the education outcome for each cluster.
+
+We could use historical incidence to balance the arms, assign more treatment to certain regions, or treat the highest-incidence areas directly. Each rule can give a different assignment. We ask how those choices affect estimation of an education effect when spillover and spatial dependence are present.
+
+<!-- Source: Chapter 3 lines 55–63 and 376–393. -->
+:::
+
+## An algorithm classifies presumed sudden deaths {data-menu-title="II.3" data-footer-part="Motivation & background"}
+
+<img src="figures/fig_case_identification.png" alt="Death-certificate exclusions and final presumed sudden unexpected death count" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:745px!important;object-fit:contain">
+Corrected count: `r counts[1]` deaths over `r counts[2]` person-years. Includes heart-failure deaths.
+
+::: {.notes}
+[1.0 min | running 7.50]
+
+We follow the boxes from top to bottom to see which deaths enter the count. The algorithm follows Gan and colleagues. It excludes hospital, hospice, and nursing home deaths, suicide, homicide and accidents, and expected cancer deaths. Gan's study validated the procedure against physician adjudication in its setting. Ashkan Habib prepared the county-year counts. The corrected total is `r counts[1]` deaths over `r counts[2]` person-years. Including heart-failure deaths as presumed sudden deaths raised the count.
+
+We use the supplied counts and present only the aggregated college service areas. The population denominators for ages 18–64 come from the Surveillance, Epidemiology, and End Results program.
+
+<!-- Sources: Chapter 3 lines 380–382 and 790. Supplement lines 707–716. Case identification CSV and observed service-area aggregates. -->
+:::
+
+## The model separates treatment, exposure, incidence, and dependence {data-menu-title="II.4" data-footer-part="Method"}
+
+<div style="margin-top:3.5em;text-align:center;font-size:1.22em">
+
+$$
+\mathbf{Y}=\underbrace{(\mathbf{I}-\rho\mathbf{W})^{-1}}_{\text{spatial dependence}}
+[\underbrace{\beta\mathbf{Z}}_{\text{own treatment}}+
+\underbrace{\psi\mathbf{S}(\mathbf{Z})}_{\text{neighbor exposure}}+
+\underbrace{\tau\mathbf{X}}_{\text{incidence}}+
+\boldsymbol{\varepsilon}].
+$$
+
+</div>
+
+::: {.notes}
+[1.5 min | running 9.00]
+
+In this model, Z records each cluster's treatment, S(Z) measures its exposure, and X contains the cluster's scaled incidence. The coefficient β is the effect of own treatment before any spatial propagation. The coefficients ψ and τ describe the contributions of exposure and incidence on that same scale. The multiplier uses W, the row-standardized neighbor matrix, and ρ, the spatial dependence coefficient. The residual ε has standard deviation one.
+
+Exposure is the proportion of neighbors treated. With control-only spillover, the exposure term enters for untreated clusters. The spatial multiplier can still carry that change to treated clusters. With both-arms spillover, the term enters for both groups. Incidence is scaled from zero to one. On that scale τ = 1 increases the expected outcome by one residual standard deviation from lowest to highest incidence, before spatial propagation. We set τ = 1 on the grid and τ = 0 in the primary North Carolina case study. The main fit uses the true exposure form.
+
+
+<!-- Source: Chapter 3 lines 73–87, 146, 162 and 448–452. -->
+:::
+
+## Seven assignment rules use incidence and geography differently {data-menu-title="II.5" data-footer-part="Method"}
+
+<img src="figures/prelim2_main_design_assignments.png" alt="Example grid assignments grouped as targeting, balance, separation, and simple random sampling" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:700px!important;object-fit:contain">
+Simple random sampling is the reference in every test.
+
+::: {.notes}
+[2.0 min | running 11.00]
+
+Darker gray denotes higher incidence in the reference grid. In the assignment grids, blue cells receive treatment and white cells are controls. The percentages in guided saturation mark each region’s treated share. The numbers in Balanced Quartiles identify the incidence groups. In the targeting group, High Incidence Focus treats the highest-incidence half. Incidence-Guided Saturation ranks four regions by incidence and treats 80, 60, 40, and 20 percent in order. The balance rules split each group evenly. Balanced Quartiles groups clusters by incidence rank. Two-by-two Blocking assigns two treated clusters in each spatial block.
+
+The separation group includes Isolation Buffer, which treats no two adjacent clusters, and Checkerboard, which alternates arms. On the regular grid, Checkerboard is a form of spatial block stratification. With rook neighbors, defined by shared edges, the exposure is tied to treatment and the model cannot separate β and ψ. With queen neighbors, which also include shared corners, the parameters are identifiable and control-only spillover is still weakly separated from treatment. Simple random sampling, or SRS, is the reference design.
+
+<!-- Source: Chapter 3 lines 101–150. -->
+:::
+
+## Designs differ in average error, coverage, and allocation risk {data-menu-title="II.6" data-footer-part="Method"}
+
+<img src="figures/prelim2_main_evaluation.png" alt="Average MSE, interval coverage, and worst-decile allocation error" style="display:block;margin:72px auto 0;width:auto!important;height:auto!important;max-width:100%;max-height:760px!important;object-fit:contain">
+
+::: {.notes}
+[1.25 min | running 12.25]
+
+Mean squared error, or MSE, averages the squared distance from the true effect. Coverage is how often the interval includes that effect. We also estimate MSE for each sampled assignment by repeating outcomes, and average it over the worst tenth of the assignments. For the confidence interval, we use a t quantile with N minus p degrees of freedom. We multiply the model standard error by the square root of N divided by N minus p. N is the number of clusters and p counts the fitted regression coefficients and spatial dependence. The Wald intervals covered about one percentage point less.
+
+For each incidence pattern, the grid study draws ten maps of incidence and samples 25 assignments on each map. The designs share the same maps and outcome noise. In the case study we normally draw 100 assignments and simulate 100 outcomes per randomized assignment. A fixed design is evaluated with repeated outcomes for its single assignment. The paired grid tests use 50 independent configuration-by-surface units and use SRS as the reference.
+
+
+<!-- Source: Chapter 3 lines 144–174 and 454–460. -->
+:::
+
+## On the grid, error relative to SRS varies by spillover {data-menu-title="II.7" data-footer-part="Results"}
+
+<img src="figures/grid_accuracy_srs.png" alt="Grid mean squared error for six designs and SRS, by regime and incidence pattern" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:715px!important;object-fit:contain">
+Guided saturation versus SRS: 37% lower MSE with controls only, 8% higher with both arms.
+
+::: {.notes}
+[2.5 min | running 14.75]
+
+The panels separate the spillover regimes on the grid at β = 1 with queen neighbors. Each color represents one incidence configuration. The points for a design are close together within each panel. The horizontal axis is logarithmic. Within each panel, compare the marks for a design with the SRS row.
+
+Under control-only spillover, guided saturation had mean MSE 0.135 against 0.215 for SRS, a 36.9 percent reduction. Checkerboard and 2×2 Blocking had much larger MSEs, 2.111 and 0.576. Guided saturation varies the treated share by region, giving controls a wider range of exposure to treated neighbors. That variation helps the model separate the treatment and spillover effects. Checkerboard and local blocking give controls more similar exposure. Under both-arms spillover, mean MSE was 0.042 for SRS and Balanced Quartiles and 0.046 for guided saturation. The paired comparison showed an 8.3 percent increase for guided saturation. No design was detectably better than SRS there. Pooled MSE was 0.091 against 0.128 for guided saturation and SRS, which combines different conclusions. Incidence pattern, dependence, and spillover magnitude had little effect on the pooled order of the six designs within the queen analysis. The 95 percent interval coverage ranged from 0.946 to 0.950 across the six pooled design results, and from 0.942 to 0.951 by regime for the six designs and SRS.
+
+
+<!-- Source: Chapter 3 lines 180, 262–270 and 281–311, paired order table lines 994 and 1011–1012. -->
+:::
+
+## The case study fixes geography and incidence {data-menu-title="II.8" data-footer-part="Application"}
+
+<img src="figures/prelim2_main_nc_examples.png" alt="Example assignments for six designs and simple random sampling in North Carolina" style="display:block;margin:72px auto 0;width:auto!important;height:auto!important;max-width:100%;max-height:680px!important;object-fit:contain">
+
+- **Fixed.** Geography and yearly deaths.
+- **Simulated.** Education outcome, β = 1 SD, τ = 0.
+
+::: {.notes}
+[1.25 min | running 16.00]
+
+We hold the service-area geography fixed and use observed annual deaths and population denominators from 2018 through 2021. We simulate the education outcome using planning values for the intervention effect, spatial dependence, and spillover. The primary outcome uses a structural β of one residual standard deviation and τ of zero. Historical incidence affects the assignment.
+
+Each map shows one example assignment on the irregular network of service areas. High Incidence Focus treats 29 colleges, and Isolation Buffer averages about 16. The Checkerboard adaptation uses a greedy alternating rule. Guided saturation uses four preselected regions. The designs differ in how much of the working-age population they reach. High Incidence Focus reaches about 22 to 24 percent, while Isolation Buffer reaches about 27 percent. The remaining designs reach about 45 to 55 percent. These shares describe where treatment is assigned. Enrollment is a separate question.
+
+<!-- Source: Chapter 3 lines 376–382, 412–416, 431–439 and 448–452. -->
+:::
+
+## Guided saturation lowers control-only error on the North Carolina map {data-menu-title="II.9" data-footer-part="Application"}
+
+<img src="figures/nc_annual_accuracy_six.png" alt="Year- and regime-specific error ratios to simple random sampling for six designs" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:710px!important;object-fit:contain">
+Controls only: 21–30% lower MSE than SRS each year.
+
+::: {.notes}
+[2.0 min | running 18.00]
+
+Each heat-map cell divides a design's mean error by SRS error for the same year and spillover regime. A value of one is the SRS reference. Under control-only spillover, guided saturation lowered MSE by 21.1 to 29.9 percent across the four years. Saturation Quadrants chooses which region gets which saturation at random and lowered MSE by 27.4 percent on average. The similar accuracy suggests that the common saturation structure accounts for much of the gain. Incidence guidance directs higher saturation to higher-incidence regions. The North Carolina regions have similar average incidence, which leaves little room to increase the share assigned treatment. The guided design reaches colleges with 51.1 percent of the summed local incidence rates, compared with 50.4 percent for Saturation Quadrants and 50.0 percent for SRS.
+
+Under both-arms spillover, guided saturation had mean MSE of 0.074 to 0.077 across years. SRS had 0.076. Those differences are small. Establishing equivalence would require a comparison against prespecified equivalence bounds.
+
+
+<!-- Source: Chapter 3 lines 480–488, 494 and 1564. -->
+:::
+
+## Guided saturation lowers control-only worst-decile error {data-menu-title="II.10" data-footer-part="Application"}
+
+<img src="figures/deck_allocation_distribution.png" alt="Assignment-specific error relative to simple random sampling by design, setting, and spillover regime" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:707px!important;object-fit:contain">
+Control-only worst 10%: guided saturation at 0.55× SRS on the grid, 0.68× in North Carolina.
+
+::: {.notes}
+[2.0 min | running 20.00]
+
+The circles show mean error across assignments. Thick bars show the middle half of assignments and thin lines show the fifth to ninety-fifth percentiles. The dashed reference at one is the average SRS error in that setting. The numbers under the figure are a separate comparison of the two worst-tenth means. Under control-only spillover, guided saturation’s worst tenth had 0.55 times the SRS worst-tenth MSE on the grid and 0.68 times in North Carolina.
+
+For designs with a hundred assignment draws, the worst tenth contains ten. For designs with more than one possible assignment, worst-decile membership was uncertain in every refinement setting. A design with a single assignment has only its conditional MSE. The grid used the corner combinations of ρ = 0 or 0.5 and ψ = 0.5 or 0.8. North Carolina used ρ = 0 or 0.5 and ψ = 0.8. In the refined North Carolina settings, the estimated reductions were 20.7 to 43.4 percent. The pattern also held when one half of the outcomes ranked assignments and the other half estimated their error. Under both-arms spillover the observed tail differences are small.
+
+<!-- Source: Chapter 3 lines 368–370, 499–503 and 516–552. -->
+:::
+
+## Recruitment and spillover determine power {data-menu-title="II.11" data-footer-part="Application"}
+
+<img src="figures/prelim2_main_colleges_needed.png" alt="Colleges needed for 80% power under two spillover regimes and selected effects" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:645px!important;object-fit:contain">
+Control only, β = 1, `r n_colleges` colleges: SRS `r power_srs`. Guided saturation `r power_guided`.
+
+::: {.notes}
+[2.25 min | running 22.25]
+
+Some colleges may decline to join. The participation simulations use 15 to `r n_colleges` colleges with random volunteering, dependence ρ = 0.5, and spillover magnitude ψ = 0.8β. Power is the probability that the test detects an effect of the stated size. The left panel uses β = 1 and the right uses β = 1.5. For designs that reached 80 percent in all four planning years, the bars mark the average number of colleges, rounded up. The whiskers span the planning years. Gray bars show designs that fell short with all `r n_colleges` colleges in at least one year.
+
+With spillover in both arms and β = 1, most designs need an estimated 35 to 37 colleges on average. Checkerboard and Isolation Buffer fall below 80 percent with all `r n_colleges` colleges in each planning year. Under control-only spillover, at β = 1, mean power with `r n_colleges` colleges was `r power_srs` for SRS and `r power_guided` for guided saturation. All designs fell short of 80 percent in this setting. At β = 1.5 the saturation designs need 28 colleges and SRS needs 32. The saturation designs' MSE advantage over SRS falls from 22 percent with `r n_colleges` colleges to about 9 percent at 40, 5 percent at 29, and 1 percent at 20.
+
+
+<!-- Sources: Chapter 3 lines 464–472, 566–583, 1427–1446 and 1539–1558. Participation summaries a3_settings.csv, Power_Tdf, four-year means. -->
+:::
+
+## Choose by spillover and recruitment {data-menu-title="II.12" data-footer-part="Discussion"}
+
+<img src="figures/prelim2_main_guidance.png" alt="Design guidance by spillover regime and number of participating colleges" style="display:block;margin:72px auto 0;width:auto!important;height:auto!important;max-width:100%;max-height:760px!important;object-fit:contain">
+
+::: {.notes}
+[1.5 min | running 23.75]
+
+When most colleges join and spillover mainly reaches controls, Incidence-Guided Saturation and Saturation Quadrants are the designs to consider first. They had the lowest mean error and were among the designs with the lowest worst-decile error. The guided version also places treatment in higher-incidence regions. When spillover reaches both arms, SRS and the saturation designs are reasonable. Under control-only spillover, with random volunteering, queen neighbors, and β = 1, the advantage was 5 percent or less with about 30 or fewer participating colleges. The estimator used the true exposure form.
+
+The simulations use one regular grid and one irregular map, with the true exposure form supplied to the primary estimator. On the grid, the surface used to plan and fit the study is also the one that drives the outcome. In the primary North Carolina case study historical incidence guides placement of treatment. The manuscript is in preparation for Clinical Trials. For a college program, which spillover regime seems more plausible? That question and how many colleges are likely to join would guide our choice.
+
+
+<!-- Source: Chapter 3 lines 597–629 and presentation README lines 69–72. -->
+:::
+
+## Acknowledgments and questions {data-menu-title="Questions" data-footer-part="Q & A"}
+
+:::: {.columns}
+::: {.column width="45%"}
+### Advisor and collaborators
+
+- Feng-Chang Lin
+- Ross J. Simpson, Jr.
+- Ashkan Habib
+:::
+
+::: {.column width="49%"}
+### Data sources
+
+- North Carolina county death counts prepared by Ashkan Habib
+- SEER population estimates
+:::
+::::
+
+::: {.notes}
+[0.25 min | running 24.00]
+
+Thank you to Dr. Lin, Dr. Simpson, and Ashkan Habib. The study design grew out of their work. I welcome your questions.
+
+<!-- Source: Project 2 presentation archive, acknowledgments in the October 29 talk. -->
+:::
+
+## {.section-divider .divider-carolina data-background-color="#4B9CD3" data-footer-part="Backup · Spatial trials and incidence" data-menu-title="II Backup"}
+
+<div class="divider-inner"><span class="divider-title">Backup · Spatial trials and incidence</span><span class="divider-sub"></span></div>
+
+::: {.notes}
+[0.0 min | running 24.00]
+
+Use the slide matching the question. Backup IDs also match the prelim question bank.
+:::
+
+## Full rules for each design on the grid and the North Carolina map {data-menu-title="II-B1"}
+
+<img src="figures/prelim2_b01.png" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:695px!important;object-fit:contain" alt="Assignment rules and treatment budgets for eight designs and simple random sampling">
+
+::: {.notes}
+[0.0 min | running 24.00]
+
+Use when asked Q-15. These are comparisons of the specified designs, and the number treated is part of each design. Isolation Buffer treats about 21 clusters on the queen grid and about 16 of the North Carolina colleges. Most other rules treat 50 on the grid and about 29 in North Carolina. The North Carolina version of Checkerboard treats 27, and the blocking budget varies by year. An equal-cost comparison would need to hold the number treated fixed.
+
+<!-- Source: Chapter 3, lines 101–131, 412–416, 423–439, 784–844. -->
+:::
+
+## Two additional assignment rules vary saturation and balance {data-menu-title="II-B2"}
+
+<img src="figures/prelim2_b02.png" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:695px!important;object-fit:contain" alt="Grid mean squared error and interval coverage for all eight designs and simple random sampling, by spillover regime">
+
+Grid, queen neighbors, $\beta=1$.
+
+::: {.notes}
+[0.0 min | running 24.00]
+
+Use when asked Q-02. Saturation Quadrants assigns the same saturation targets in random region order. Balanced Halves splits the incidence ranks into two strata instead of four. Over both spillover regimes, the pooled MSE was 0.090 for Saturation Quadrants and 0.091 for Incidence-Guided Saturation. The close results with and without incidence ordering suggest that the saturation structure accounts for much of the gain. The table separates the spillover regimes and includes simple random sampling.
+
+<!-- Source: Chapter 3, lines 101–103, 255–270, 283, 904. -->
+:::
+
+## Eight paired design comparisons use simple random sampling {data-menu-title="II-B3"}
+
+<img src="figures/prelim2_b03.png" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:695px!important;object-fit:contain" alt="Paired MSE ratios to simple random sampling by design and spillover regime">
+
+Grid, queen neighbors, $\beta=1$. Holm adjustment across eight comparisons per regime.
+
+::: {.notes}
+[0.0 min | running 24.00]
+
+Use when asked Q-02. The plot divides each design’s MSE by the SRS mean in the same regime. Values below one favor the named design. Under control-only spillover, Incidence-Guided Saturation, Saturation Quadrants and Isolation Buffer had 36.9%, 36.7% and 25.7% lower MSE than simple random sampling. Under both-arms spillover, guided saturation had 8.3% higher MSE. The comparisons use 50 independent configuration-by-incidence-surface units.
+
+Note: the submitted chapter's separate adjacent-pair table ordered the six designs without simple random sampling. The current table includes it. Simple random sampling had lower MSE than Balanced Quartiles in 29 of 50 units, with Wilcoxon p = 0.15. Every other adjacent pair was separated in that table.
+
+<!-- Source: Chapter 3, lines 283–295, 994, 1011–1012; submitted Chapter 3, line 1028. -->
+:::
+
+## What the incidence coefficient $\tau$ measures {data-menu-title="II-B4"}
+
+$$\mathbf{Y}=(\mathbf{I}-\rho\mathbf{W})^{-1}\bigl[\beta\mathbf{Z}+\psi\mathbf{S}(\mathbf{Z})+\tau\mathbf{X}+\boldsymbol\varepsilon\bigr]$$
+
+With incidence scaled to 0–1, $\tau=1$ adds one residual standard deviation from the lowest to the highest incidence before spatial propagation.
+
+::: {.notes}
+[0.0 min | running 24.00]
+
+Use when asked Q-01 or about the incidence coefficient. The grid uses τ = 1 and an outcome noise standard deviation of 1. A change across the full incidence range adds as much to the linear predictor as own treatment at β = 1. The primary North Carolina model uses τ = 0. Its hypothetical sensitivity analysis uses τ = 1.
+
+Note: the submitted chapter left estimation of τ for future work. The current chapter separates choosing a planning value from estimating the coefficient after a trial. The estimate describes an adjusted association.
+
+<!-- Source: Chapter 3, lines 73–80, 162, 635, 1262–1266; submitted Chapter 3, lines 208, 681. -->
+:::
+
+## Every grid fit estimates the incidence coefficient $\tau$ {data-menu-title="II-B5"}
+
+<img src="figures/prelim2_b05.png" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:695px!important;object-fit:contain" alt="Incidence coefficient rejection rate by design, incidence pattern and spillover regime">
+
+Oracle fit, queen grid, averaged over five values of $\beta$.
+
+::: {.notes}
+[0.0 min | running 24.00]
+
+Use when asked Q-01, Q-04 or Q-19. Both grid estimators include incidence. The orange triangles show High Incidence Focus. Its rejection curve rises more slowly than the SRS curve. For independent uniform incidence and τ = 1, High Incidence Focus rejects the null τ = 0 in 29.3% to 30.3% of trials, against 81.1% to 81.9% for simple random sampling. Its mean model standard error is 0.667 to 0.670, compared with 0.336 to 0.337. Treatment follows the incidence ranking, leaving less independent variation to estimate the incidence association. Changing τ moves a design's treatment-coefficient MSE by at most 3.4% from its value at τ = 1.
+
+Note: the submitted chapter left estimation of τ for future work. The current chapter reports the grid estimates and the sensitivity analysis.
+
+<!-- Source: Chapter 3, lines 146, 1264–1281; submitted Chapter 3, lines 208, 681. -->
+:::
+
+## The trial team proposed four regional treatment shares {data-menu-title="II-B6"}
+
+- The trial team's proposed design used four equally sized grid regions.
+- The sensitivity analysis varies the number of regions and the spread of the targets.
+
+::: {.notes}
+[0.0 min | running 24.00]
+
+Use when asked Q-16. The main design uses targets of 80%, 60%, 40% and 20%, with higher targets in higher-incidence regions. The target spread and number of regions came from the trial team's design ideas. The grid analysis on the next slide compares alternatives.
+
+Note: the submitted chapter said other saturation sets and numbers of regions were unstudied. The current chapter and the Q-16 rehearsal answer describe the grid sensitivity analysis.
+
+<!-- Source: Chapter 3, lines 120, 619, 955–983; submitted Chapter 3, line 665. -->
+:::
+
+## Wider saturation spreads help under control-only spillover {data-menu-title="II-B7"}
+
+<img src="figures/prelim2_b07.png" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:695px!important;object-fit:contain" alt="MSE relative to simple random sampling across saturation spreads and equal-size grid partitions">
+
+Equal-size grid regions, pooled over five values of $\beta$.
+
+::: {.notes}
+[0.0 min | running 24.00]
+
+Use when asked Q-16 about sensitivity. Under control-only spillover, widening the targets from 60/40 to 90/10 lowered MSE for every number of regions. At 90/10 the mean MSE relative to simple random sampling was 0.55 for halves, 0.59 for quadrants, 0.77 for ten regions and 1.05 for 25 blocks, compared with 0.67 for the original design. Under both-arms spillover, widening the targets raised the ratio from 1.00 to 1.22 for quadrants and from 0.98 to 1.94 for halves. The 100/0 boundary gave a ratio of 8.13 for halves. This study pools effects across the grid. Its SRS denominator therefore differs from the β = 1 benchmark.
+
+Note: the submitted chapter said the alternatives were unstudied. The current chapter reports the comparison on equal-size grid regions.
+
+<!-- Source: Chapter 3, lines 955–983; submitted Chapter 3, line 665. -->
+:::
+
+## Guided saturation targets more incidence when regions differ {data-menu-title="II-B8"}
+
+<img src="figures/prelim2_b08.png" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:695px!important;object-fit:contain" alt="Regional incidence-rank spread against gain over random-order saturation in the share of summed local incidence rates assigned treatment">
+
+Vertical axis: gain in the treated share of summed local incidence rates.
+
+::: {.notes}
+[0.0 min | running 24.00]
+
+Use when asked Q-03. The vertical axis measures the additional share of summed local incidence rates in areas assigned treatment, compared with random-order Saturation Quadrants. The grid gain averaged 2.1 to 3.1 percentage points across incidence patterns. North Carolina's regions had mean ranks between 24 and 34 among 58 colleges. There, guided saturation targeted 51.1% of summed rates compared with 50.4% for random-order saturation and 50.0% for simple random sampling. With unequal population sizes, a share of rates differs from a share of deaths.
+
+<!-- Source: Chapter 3, lines 488, 1562–1564. -->
+:::
+
+## Mean and worst-decile error relative to simple random sampling {data-menu-title="II-B9"}
+
+<img src="figures/prelim2_b09.png" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:695px!important;object-fit:contain" alt="Mean and worst-decile MSE ratios for eight designs relative to simple random sampling on the grid and in North Carolina">
+
+Queen neighbors, $\beta=1$. Ratios below one favor the named design.
+
+::: {.notes}
+[0.0 min | running 24.00]
+
+Use when asked Q-04 or Q-15. Each column compares a design with the same measure under simple random sampling. For both-arms spillover, the grid mean ratio was 3.80 for Isolation Buffer and 3.81 for High Incidence Focus. The High Incidence Focus ratio was 0.93 in North Carolina. The grid uses extreme ρ and ψ settings. The North Carolina comparison uses ψ = 0.8 and four planning years. The worst-decile means describe sampled assignments. The assignments included in the worst tenth can change when the simulated outcomes change. The budgets also differ across designs.
+
+<!-- Source: Chapter 3, lines 499–503, 516–538, 551–552. -->
+:::
+
+## High Incidence Focus is less accurate when incidence shifts the outcome {data-menu-title="II-B10"}
+
+<img src="figures/prelim2_b10.png" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:695px!important;object-fit:contain" alt="High Incidence Focus error relative to simple random sampling and its change in the case-study incidence sensitivity analysis">
+
+::: {.notes}
+[0.0 min | running 24.00]
+
+Use when asked Q-04. In the both-arms allocation-risk study, High Incidence Focus had mean MSE 3.81 times SRS on the grid and 0.93 times SRS in North Carolina. The grid sets τ = 1. North Carolina’s primary simulation sets τ = 0. In the matched sensitivity analysis with τ = 1 and β = 1, incidence enters the outcome and the estimator adjusts for it. High Incidence Focus MSE rose to 3.68–4.44 times its primary value under both-arms spillover and 1.42–2.52 times under control-only spillover. Its assignment follows incidence, which leaves less independent treatment variation after adjustment. In this North Carolina comparison it has one possible allocation, and inference depends on the outcome model.
+
+Note: the submitted chapter said High Incidence Focus could not be recommended for every year. The current chapter says its accuracy depends on the planning year.
+
+<!-- Source: Chapter 3, lines 480–482, 512–532, 552–554, 605; submitted Chapter 3, line 526. -->
+:::
+
+## Rook neighbors make treatment and exposure inseparable under Checkerboard {data-menu-title="II-B11"}
+
+<img src="figures/prelim2_b11.png" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:695px!important;object-fit:contain" alt="Rook checkerboard illustration with treated and control clusters and complementary treatment and exposure columns">
+
+With rook neighbors, $\mathbf{W}\mathbf{Z}=\mathbf{1}-\mathbf{Z}$.
+
+::: {.notes}
+[0.0 min | running 24.00]
+
+Use when asked Q-02 or Q-08. Rook neighbors share an edge. In Checkerboard, all of a treated cluster's rook neighbors are controls, and all of a control cluster's neighbors are treated. Exposure and treatment are collinear with an intercept, and the treatment coefficient in that fit targets β − ψ. At β = 1 the reported coverage for β was 0.162. Queen neighbors include corners. Corner contacts are plausible routes for exposure, and adding them lets the grid comparison estimate β for all six designs. Checkerboard remains imprecise. Rook results serve as the sensitivity analysis.
+
+<!-- Source: Chapter 3, lines 150, 212, 759–765. -->
+:::
+
+## Omitting spillover biased treatment estimates in the identifiable grid settings {data-menu-title="II-B12"}
+
+<img src="figures/prelim2_b12.png" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:695px!important;object-fit:contain" alt="Bias, mean squared error and interval coverage with and without the spillover term on rook and queen grids">
+
+Grid, $\beta=1$. Comparison among the six detailed designs.
+
+::: {.notes}
+[0.0 min | running 24.00]
+
+Use when asked Q-05. The non-oracle fit adjusts for incidence and omits the spillover term. In the identifiable comparisons, bias ranged from −0.400 to −0.121 and coverage fell below nominal. For rook Checkerboard, the primary fit drops the aliased spillover column. The two fits then coincide. Incidence-Guided Saturation still had the smallest MSE among the six detailed designs in both neighbor comparisons. Even when an omitted-variable fit gains precision, the bias can make its intervals misleading.
+
+Note: the submitted chapter said the non-oracle results did not change the recommendation. The current chapter limits the MSE statement to the six detailed designs and qualifies it with the bias and coverage results.
+
+<!-- Source: Chapter 3, lines 344, 1211–1256; submitted Chapter 3, line 1229. -->
+:::
+
+## Within-college correlation and training size affect power {data-menu-title="II-B13"}
+
+<img src="figures/prelim2_b13.png" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:695px!important;object-fit:contain" alt="Power for individual effects by intracluster correlation and number trained per college">
+
+::: {.notes}
+[0.0 min | running 24.00]
+
+Use when asked Q-10 or Q-17. With 25 trained professionals per college and intracluster correlation of 0.05, an individual effect of 0.3 standard deviations is close to a college effect of one residual standard deviation. At that individual effect, with all 58 colleges and control-only spillover, power was 0.53 under simple random sampling and 0.64 under Incidence-Guided Saturation. The exact β = 1 powers are 51.8% and 63.3% from the participation settings. Making staffing proportional to college population while retaining an average of 25 lowered power by 0.097 on average.
+
+<!-- Source: Chapter 3, lines 579, 1414–1420, 1452–1473, 1572; a3_settings.csv, Power_Tdf, rows 462, 542, 1022, 1102, 1582, 1662, 2142, 2222. -->
+:::
+
+## Power by number of participating colleges {data-menu-title="II-B14"}
+
+<img src="figures/prelim2_b14.png" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:695px!important;object-fit:contain" alt="Estimated power by number of participating colleges and spillover regime">
+
+::: {.notes}
+[0.0 min | running 24.00]
+
+Use when asked Q-10. Under control-only spillover, gains in power are small beyond about 40 colleges. Almost every control in those larger participant sets has a treated neighbor, which leaves little variation to distinguish the treatment and spillover terms. The simulations draw participant sets separately at each sample size. Estimated power can fall between adjacent points. The plot reports simulations at the displayed effect sizes, averaged across planning years.
+
+<!-- Source: Chapter 3, lines 566–579, 1414–1420. -->
+:::
+
+## The participation analysis lets spillover scale with the treatment effect {data-menu-title="II-B15"}
+
+$$\psi=\kappa\beta,\qquad \kappa\in\{0.5,0.8\}$$
+
+::: {.notes}
+[0.0 min | running 24.00]
+
+Use when asked Q-17. The participation analysis treats spillover as a specified fraction of the own-treatment effect. When β = 0, this sets ψ = 0 and gives a setting in which to check the null rejection rate. This relationship is a planning assumption. The main grid simulations vary spillover and treatment separately.
+
+<!-- Source: Chapter 3, lines 162, 470, 581. -->
+:::
+
+## The adjusted $t$ interval improves coverage {data-menu-title="II-B16"}
+
+<img src="figures/prelim2_b16.png" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:695px!important;object-fit:contain" alt="Coverage of four interval methods in the main North Carolina simulation and validation runs">
+
+::: {.notes}
+[0.0 min | running 24.00]
+
+Use when asked Q-06 or Q-18. In the primary case study, coverage was 0.926–0.936 for Wald, 0.932–0.941 for the t quantile alone, 0.935–0.944 for the degrees-of-freedom adjustment alone, and 0.941–0.949 for both together. The adjustment replaces the residual variance divisor N with N minus p. This is an approximation for a spatial lag model. We selected it using those fits. New participation simulations gave coverage 0.940–0.956 at β = 1. The adjusted test rejected 4.4%–5.6% of true nulls at 5% nominal size; Wald rejected 11%–13% with 15 colleges.
+
+Note: the submitted chapter described the adjusted interval as narrowly missing the rule in the separate 500-fit check. The current chapter states that every method fell below 0.94 for at least one design and regime. Coverage for the adjusted interval ranged from 0.928 to 0.958 in that check.
+
+<!-- Source: Chapter 3, lines 581, 1478, 1484–1503, 1510–1527; submitted Chapter 3, Interval Calibration. -->
+:::
+
+## Saturation’s accuracy advantage narrows as fewer colleges join {data-menu-title="II-B17"}
+
+<img src="figures/prelim2_b17.png" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:695px!important;object-fit:contain" alt="Saturation designs' mean squared error relative to simple random sampling by number participating">
+
+North Carolina, controls only, $\beta=1$, random volunteering.
+
+::: {.notes}
+[0.0 min | running 24.00]
+
+Use when asked Q-20. With 58, 40, 29 and 20 participating colleges, guided saturation's MSE ratios to simple random sampling were 0.78, 0.91, 0.95 and 0.99. For random-order Saturation Quadrants the ratios were 0.78, 0.90, 0.96 and 0.99. With low recruitment, the mean error gains are small in these simulations. The result averages over the four planning years and the dependence and spillover settings.
+
+<!-- Source: Chapter 3, lines 1531–1558. -->
+:::
+
+## The spatial model changes what the treatment coefficient measures {data-menu-title="II-B18"}
+
+<img src="figures/prelim2_b18.png" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:695px!important;object-fit:contain" alt="Error and bias for spatial lag and conditional autoregressive analyses">
+
+North Carolina, 58 colleges, queen neighbors, $\beta=1$.
+
+::: {.notes}
+[0.0 min | running 24.00]
+
+Use when asked Q-14. Under control-only spillover, the saturation designs had 0.76 to 0.82 times the MSE of simple random sampling across the maximum-likelihood comparisons of spatial lag and conditional autoregressive models. On spatial lag data with ρ = 0.5, the conditional autoregressive model estimates a different treatment quantity. Bias relative to the spatial lag treatment coefficient was 0.110 with both-arms spillover and 0.205 with control-only spillover. The Bayesian conditional autoregressive fit also showed bias and undercoverage in that setting. The Bayesian spatial lag fit retained the generating model's spatial multiplier and tracked maximum likelihood.
+
+<!-- Source: Chapter 3, lines 556–560, 851–865, 1574–1580. -->
+:::
+
+## At larger effects, Isolation Buffer catches up under control-only spillover {data-menu-title="II-B19"}
+
+<img src="figures/prelim2_b19.png" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:620px!important;object-fit:contain" alt="Mean squared error by treatment effect and design on queen and rook grids, pooled across spillover regimes">
+
+- **Exhibit.** Queen and rook grids, both spillover regimes pooled.
+- **Control-only queen grid.** Isolation Buffer 0.159–0.160 across effect sizes. Guided saturation rises to 0.182.
+
+::: {.notes}
+[0.0 min | running 24.00]
+
+Use when asked Q-09. The two panels pool spillover regimes. On the queen grid under control-only spillover alone, Incidence-Guided Saturation MSE increased from 0.131 to 0.182 as β increased from 0.8 to 3. Isolation Buffer stayed between 0.159 and 0.160. On the rook grid the gap narrowed and guided saturation retained the lower MSE. Errors in the estimated spatial dependence can carry more error into the treatment coefficient at larger effects. Isolation Buffer separates treated clusters, which limits that contribution here. The comparison is among the six detailed designs.
+
+<!-- Source: Chapter 3, lines 346–364. -->
+:::

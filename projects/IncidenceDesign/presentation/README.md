@@ -5,6 +5,27 @@ at the SUDDEN project meeting on 2026-10-29, which also seeds prelim Part II
 (prelim 2026-12-07). This deck also serves as an initial draft for building the slides in
 `bios-dissertation/slides/prelim/part-2/`.
 
+## Standalone Part II
+
+[Choosing Spatial Trial Assignments When Incidence Varies](incidence_standalone_talk.html)
+is a 24-minute talk for Dr. Lin and rehearsal. It includes a title and agenda,
+a two-slide primer on cluster assignment and spillover, the Part II results
+and application, and project acknowledgments. The main result slides and
+backups retain their Part II menu IDs for the question bank.
+
+Render from the project root:
+
+```sh
+/Applications/RStudio.app/Contents/Resources/app/quarto/bin/quarto render presentation/incidence_standalone_talk.qmd
+```
+
+The shared material starts from `prelim_part2_talk.qmd` at `dc6d3cb`.
+After accepting changes to that deck, compare its main and backup slides
+with the standalone slides by menu ID. Carry over relevant changes to
+results, qualifiers, figures, timing, and backup answers. Retain the
+standalone opening, closing, and continuous running totals, then re-render
+and check the offline HTML. See the [standalone build review](reviews/2026-11-28-standalone-part2-build-review.md).
+
 ## Files
 
 | File | What it is |
