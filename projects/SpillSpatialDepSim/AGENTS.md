@@ -92,6 +92,10 @@ mention the correction. Every slide figure is a PNG built by
 `presentation/tools/make_figures.R` into `presentation/figures/`; no HTML/SVG
 figures in the deck (author rule, 2026-11-02, so figures can go into a manuscript).
 
+The separate conference deck for Dr. Lin is `presentation/spillover_lin_talk.qmd`
+(15 minutes). Its shared inputs and standalone rebuild instructions are in
+`presentation/README.md`.
+
 ### Post-publication review (`review/`, 2026-10-22)
 
 A check found two errors affecting the published 3×3 and 3×4 results (2×4

@@ -1,10 +1,29 @@
 # presentation/
 
-Talk deck for Project 1 (SpillSpatialDepSim), about 20 minutes: **Part I of the prelim
-exam presentation** (Monday 2026-12-07) and the seed of Dr. Lin's conference talk in
-December. It is a standalone deck. The steps that adapt it into the prelim deck in
-`bios-dissertation/slides/prelim/part-1/` are at the end of this file. Copy it there
-only after Andrew approves it.
+Project 1 has two decks. The prelim deck is **Part I of the preliminary oral exam**
+on December 7, 2026. The standalone conference deck for Dr. Lin shares its results
+and includes a shorter script and conference opening and close.
+
+## Standalone conference deck for Dr. Lin
+
+Open [spillover_lin_talk.html](spillover_lin_talk.html) for the 15-minute
+conference version. It uses the paper title, lists Feng-Chang Lin as presenter,
+and includes 14 main slides, a backup divider, and 17 backup slides. Press **S**
+for the speaker script. The source is `spillover_lin_talk.qmd`.
+
+From the `SpillSpatialDepSim/` project root:
+
+```sh
+Rscript presentation/tools/make_lin_design_exhibit.R
+/Applications/RStudio.app/Contents/Resources/app/quarto/bin/quarto render presentation/spillover_lin_talk.qmd
+```
+
+The standalone deck uses the same saved results loader and existing exhibits as
+Part I. The exhibit script makes a new four-panel PNG for the combined comparison
+of assignment and exposure. It checks the displayed rook neighbors against the
+simulation's neighbor list before deriving exposure for each regime. The
+[standalone review](reviews/2026-11-27-lin-conference-review.md) records the checks
+and the conference review items.
 
 ## Files
 
