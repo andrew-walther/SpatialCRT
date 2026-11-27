@@ -118,9 +118,10 @@ An office or district can adopt a new probation supervision practice. A trial as
 
 ## Neighboring outcomes can be similar for two reasons {data-menu-title="I.2"}
 
-<img src="figures/fig_background_mechanisms.png" alt="Diagrams of spillover and spatial dependence" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:665px!important;object-fit:contain">
+<img src="figures/fig_background_mechanisms.png" alt="Diagrams of spillover and spatial dependence" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:590px!important;object-fit:contain">
 
-Spillover: treatment reaches neighboring areas. Spatial dependence: neighboring outcomes are associated.
+- **Spillover.** Treatment reaches neighboring areas.
+- **Spatial dependence.** Neighboring outcomes are associated.
 
 <div style="font-size:0.6em">Binka et al., 1998. Miguel and Kremer, 2004.</div>
 
@@ -136,9 +137,10 @@ On the right, areas have similar outcomes because of shared conditions. District
 
 ## Spatially restricted assignment keeps treated clusters apart {data-menu-title="I.3"}
 
-<img src="figures/fig_designs.png" alt="Spatially restricted and randomly drawn allocations on the three grids" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:680px!important;object-fit:contain">
+<img src="figures/fig_designs.png" alt="Spatially restricted and randomly drawn allocations on the three grids" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:630px!important;object-fit:contain">
 
-SRS: any balanced assignment. BSS: no two treated clusters share an edge.
+- **SRS.** Any balanced assignment.
+- **BSS.** No two treated clusters share an edge.
 
 ::: {.notes}
 [1.0 min | running 4]
@@ -208,8 +210,11 @@ Mean squared error, or MSE, combines squared bias and variance in repeated sampl
 
 ## BSS lowers mean error with control-only spillover and dependence {data-menu-title="I.7"}
 
-<img src="figures/fig_mse_2x4_controls_means.png" alt="Treatment MSE across SRS assignments and both design means, control-only spillover" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:640px!important;object-fit:contain">
-2×4, ψ=`r co_dep$Psi`. ρ=`r co_dep$Rho`: BSS `r f3(co_dep$BSS_mean)`, SRS `r f3(co_dep$SRS_mean)`. ρ=`r co_ind$Rho`: SRS `r f3(co_ind$SRS_mean)`, BSS `r f3(co_ind$BSS_mean)`.
+<img src="figures/fig_mse_2x4_controls_means.png" alt="Treatment MSE across SRS assignments and both design means, control-only spillover" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:560px!important;object-fit:contain">
+2×4 grid, ψ=`r co_dep$Psi`.
+
+- ρ=`r co_dep$Rho`: BSS `r f3(co_dep$BSS_mean)`, SRS `r f3(co_dep$SRS_mean)`.
+- ρ=`r co_ind$Rho`: SRS `r f3(co_ind$SRS_mean)`, BSS `r f3(co_ind$BSS_mean)`.
 
 ::: {.notes}
 [2.0 min | running 10.5]
@@ -223,8 +228,11 @@ In the other panel, without dependence, SRS has a lower mean of `r f3(co_ind$SRS
 
 ## SRS lowers mean error with spillover into both arms {data-menu-title="I.8"}
 
-<img src="figures/fig_mse_2x4_both_means.png" alt="Treatment MSE across SRS assignments and both design means, spillover into both arms" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:640px!important;object-fit:contain">
-2×4, ψ=`r ci_dep$Psi`. ρ=`r ci_dep$Rho`: SRS `r f3(ci_dep$SRS_mean)`, BSS `r f3(ci_dep$BSS_mean)`. ρ=`r ci_ind$Rho`: SRS `r f3(ci_ind$SRS_mean)`, BSS `r f3(ci_ind$BSS_mean)`.
+<img src="figures/fig_mse_2x4_both_means.png" alt="Treatment MSE across SRS assignments and both design means, spillover into both arms" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:560px!important;object-fit:contain">
+2×4 grid, ψ=`r ci_dep$Psi`.
+
+- ρ=`r ci_dep$Rho`: SRS `r f3(ci_dep$SRS_mean)`, BSS `r f3(ci_dep$BSS_mean)`.
+- ρ=`r ci_ind$Rho`: SRS `r f3(ci_ind$SRS_mean)`, BSS `r f3(ci_ind$BSS_mean)`.
 
 ::: {.notes}
 [1.0 min | running 11.5]
@@ -255,8 +263,11 @@ If asked: `r collinear24` of the `r n24` SRS assignments expose every control un
 
 ## BSS avoids the largest errors in this example {data-menu-title="I.10"}
 
-<img src="figures/fig_risk_2x4_exposure.png" alt="Assignment-level MSE by exposure among controls, with BSS assignments marked" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:675px!important;object-fit:contain">
-Worst SRS MSE: `r f2(co_dep$SRS_max)`. Worst BSS MSE: `r f2(co_dep$BSS_max)`. 2×4 grid, ψ = `r co_dep$Psi`, ρ = `r co_dep$Rho`.
+<img src="figures/fig_risk_2x4_exposure.png" alt="Assignment-level MSE by exposure among controls, with BSS assignments marked" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:600px!important;object-fit:contain">
+2×4 grid, ψ = `r co_dep$Psi`, ρ = `r co_dep$Rho`.
+
+- **Worst SRS MSE.** `r f2(co_dep$SRS_max)`
+- **Worst BSS MSE.** `r f2(co_dep$BSS_max)`
 
 ::: {.notes}
 [1.5 min | running 14.75]
@@ -300,10 +311,10 @@ When separate estimates of treatment and spillover are a goal, check that exposu
 ## Design guidance from the small-grid simulations {data-menu-title="I.13"}
 
 ::: {style="background: var(--unc-blue-tint); border: 1px solid var(--unc-carolina-blue); border-radius: 8px; padding: 0.55em 0.85em; margin: 0.65em 0 1em;"}
-**Which design had lower average error depended on spillover and spatial dependence.**
+**Which design had lower average estimation error depended on the spillover regime.**
 :::
 
-- **Control-only spillover with dependence.** Block stratification had lower average error.
+- **Control-only spillover.** Block stratification had lower average error with dependence. Without dependence, the comparison varied by grid.
 - **Spillover into both arms.** Simple random sampling had lower average error.
 - **Downside risk.** In the 2×4 control-only example (ψ = `r co_dep$Psi`, ρ = `r co_dep$Rho`), the worst MSE was `r f2(co_dep$SRS_max)` under SRS and `r f2(co_dep$BSS_max)` under block stratification.
 
@@ -314,7 +325,7 @@ Walther A, Van Deinse T, Lin F-C. *BMC Med Res Methodol*. 2026. doi:10.1186/s128
 ::: {.notes}
 [1.25 min | running 19]
 
-The mean comparison depends on where spillover reaches and whether outcomes are spatially dependent. Under control-only spillover with dependence on the 2×4 grid at ψ = `r co_dep$Psi` and ρ = `r co_dep$Rho`, the block-stratified mean was below the error of `r pc(co_dep$pct_SRS_worse)` of the SRS assignments. The worst SRS assignment had much higher error than either block-stratified assignment in that setting. A trial uses one assignment, which makes the range of errors relevant alongside the mean. For separate estimates of treatment and spillover under control-only exposure, we would also check that some controls are exposed and others are unexposed.
+The mean comparison depends first on where spillover reaches. When it reached both arms, SRS had lower mean error at both dependence settings. With control-only spillover and dependence, BSS had lower mean error on all three grids. Without dependence, SRS had lower mean error on the 2×4 and 3×4 grids, and BSS had lower mean error on the 3×3 grid. Under control-only spillover with dependence on the 2×4 grid at ψ = `r co_dep$Psi` and ρ = `r co_dep$Rho`, the block-stratified mean was below the error of `r pc(co_dep$pct_SRS_worse)` of the SRS assignments. The worst SRS assignment had much higher error than either block-stratified assignment in that setting. A trial uses one assignment, which makes the range of errors relevant alongside the mean. For separate estimates of treatment and spillover under control-only exposure, we would also check that some controls are exposed and others are unexposed.
 
 The published paper reports the simulation and trial design examples. Part II adds unequal baseline incidence and an exposure measure that varies across clusters.
 
