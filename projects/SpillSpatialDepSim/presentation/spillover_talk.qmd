@@ -83,6 +83,12 @@ reps_large <- grid_info$reps[grid_info$grid == "3x4"]
 rho_res <- read.csv(file.path(p1_root, "results/rho_mse",
                              sub("^beta_", "rho_", reference)))
 rhohat_med <- median(co_dep$Rho + rho_res$bias)
+study_code <- readLines(file.path(p1_root, "code/SpatialSim_NC_DOC.Rmd"))
+n_subjects <- as.integer(sub(".*<- ([0-9]+).*", "\\1",
+                             grep("^points_per_iteration <- ", study_code, value = TRUE)))
+n_clusters <- grid_info$clusters[grid_info$grid == "2x4"]
+stopifnot(length(n_subjects) == 1L, is.finite(n_subjects))
+rho_approx <- co_dep$Rho * range(lengths(sim_neighbors("2x4"))) * n_subjects / n_clusters
 psi_span <- range(rank_tab$Psi)
 ```
 
@@ -98,7 +104,7 @@ This part introduces trials that assign whole places, such as districts. We use 
 
 ## Trials of community programs assign whole areas {data-menu-title="I.1"}
 
-<img src="figures/fig_places.png" alt="Nine areas and their treated neighbors" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:700px!important;object-fit:contain">
+<img src="figures/fig_places.png" alt="Nine areas and their treated neighbors" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:765px!important;object-fit:contain">
 
 Cluster randomized trial (CRT): whole areas are assigned to intervention or control.
 
@@ -110,7 +116,7 @@ An office or district can adopt a new probation supervision practice. A trial as
 <!-- Source: Chapter 2 lines 106–124 and 214–241. -->
 :::
 
-## Spillover and dependence can make neighboring outcomes similar {data-menu-title="I.2"}
+## Neighboring outcomes can be similar for two reasons {data-menu-title="I.2"}
 
 <img src="figures/fig_background_mechanisms.png" alt="Diagrams of spillover and spatial dependence" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:665px!important;object-fit:contain">
 
@@ -148,12 +154,12 @@ Block stratified sampling, or BSS, restricts the choices to allocations that sep
 
 <img src="figures/fig_spill_types.png" alt="Binary exposure under the two spillover regimes" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:690px!important;object-fit:contain">
 
-Exposure begins with one treated neighbor sharing an edge.
+One treated neighbor sharing an edge is enough for exposure.
 
 ::: {.notes}
 [1.0 min | running 5]
 
-The panels use the same treatment assignment and change who can be exposed. We call areas that share an edge rook neighbors. In the control-only regime, exposure requires a control cluster and a treated rook neighbor. Under both-arms spillover, a treated cluster can also be exposed if it has a treated rook neighbor. One treated neighbor is enough in either regime. Additional treated neighbors leave the exposure indicator at one.
+The panels use the same treatment assignment and change who can be exposed. We call areas that share an edge rook neighbors. In the control-only regime, exposure requires a control cluster and a treated rook neighbor. Under both-arms spillover, a treated cluster can also be exposed if it has a treated rook neighbor. One treated neighbor is enough in either regime. Additional treated neighbors leave the exposure indicator at one. Outcomes can still change beyond directly exposed clusters through spatial dependence.
 
 <!-- Source: Chapter 2 lines 243–269 and 330–351. -->
 :::
@@ -173,11 +179,11 @@ $$
 ::: {.notes}
 [2.25 min | running 7.25]
 
-The equation shows the fitted spatial autoregressive model, sometimes called a SAR model. The cluster's outcome is y. Its treatment indicator x is one for intervention and zero for control. Its exposure indicator z follows the regime shown on the preceding slide. The intercept is α. The coefficient β is the structural treatment coefficient and the target of estimation. The coefficient ψ describes spillover, and ε is the residual.
+The equation shows a cluster-level representation of the fitted spatial autoregressive model, or SAR model. The cluster's outcome is y. Its treatment indicator x is one for intervention and zero for control. Its exposure indicator z follows the regime shown on the preceding slide. The intercept is α. We estimate the structural treatment coefficient β. The term ψ describes spillover, and ε is the residual.
 
 The weight matrix gives each rook neighbor an equal share in the fitted average of neighboring outcomes. The coefficient ρ multiplies that average. Neighbor outcomes depend on their own neighbors too, which is why the equation can transmit changes across more than one edge.
 
-The generating model sets β to `r beta_true`, ψ from `r psi_span[1]` to `r psi_span[2]`, and ρ to either `r co_ind$Rho` or `r co_dep$Rho`. The positive value uses binary weights between subjects in nearby clusters. For this example the fitted coefficient with row-standardized weights has median near `r f2(rhohat_med)`. The scales differ because the first model sums over neighbors and the second uses an average.
+The generating model sets β to `r beta_true`, ψ from `r psi_span[1]` to `r psi_span[2]`, and ρ to either `r co_ind$Rho` or `r co_dep$Rho`. The positive value uses binary weights between subjects in nearby clusters. The 2×4 subject-level fit with control-only spillover at ψ = `r co_dep$Psi` has median near `r f2(rhohat_med)` on the row-standardized scale, which represents moderate dependence. The scales differ because the first model sums over neighbors and the second uses an average.
 
 <!-- Sources: Chapter 2 lines 441–525, 580–600. Rho scale note, October 28, lines 16–30. -->
 :::
@@ -195,35 +201,35 @@ $$
 
 The table gives the number of possible assignments at the fixed arm sizes and the subset allowed by BSS. Small grids allow us to enumerate that full set. We simulate the outcomes and estimate β `r reps_small` times per assignment on each smaller grid and `r reps_large` times on the largest grid.
 
-Mean squared error, or MSE, is the mean squared difference between the estimate and the generating coefficient. It combines squared bias and variance. We compute one MSE for every assignment. We then report a design's average over its assignments and how much that error varies. The variation matters because a trial runs one assignment.
+Mean squared error, or MSE, combines squared bias and variance in repeated sampling. We estimate MSE directly by averaging the squared differences from the generating coefficient, separately for each assignment. We then report a design's average over its assignments and how much that error varies. The variation matters because a trial runs one assignment.
 
 <!-- Source: Chapter 2 lines 386–440, 580–600, 639–655 and 690–723. -->
 :::
 
-## With control-only spillover and dependence, BSS has lower mean error {data-menu-title="I.7"}
+## BSS lowers mean error with control-only spillover and dependence {data-menu-title="I.7"}
 
 <img src="figures/fig_mse_2x4_controls_means.png" alt="Treatment MSE across SRS assignments and both design means, control-only spillover" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:640px!important;object-fit:contain">
-2×4 grid, ψ = `r co_dep$Psi`. ρ = `r co_dep$Rho`: BSS `r f3(co_dep$BSS_mean)`, SRS `r f3(co_dep$SRS_mean)`. ρ = `r co_ind$Rho`: SRS `r f3(co_ind$SRS_mean)`, BSS `r f3(co_ind$BSS_mean)`.
+2×4, ψ=`r co_dep$Psi`. ρ=`r co_dep$Rho`: BSS `r f3(co_dep$BSS_mean)`, SRS `r f3(co_dep$SRS_mean)`. ρ=`r co_ind$Rho`: SRS `r f3(co_ind$SRS_mean)`, BSS `r f3(co_ind$BSS_mean)`.
 
 ::: {.notes}
 [2.0 min | running 10.5]
 
-Start with the dependence panel. The boxes summarize assignment-level MSE under SRS. The marked means compare SRS with BSS. BSS has lower mean MSE at each spillover coefficient on this grid. The difference narrows at ψ = `r co_high$Psi`, where the means are `r f3(co_high$BSS_mean)` and `r f3(co_high$SRS_mean)`.
+In the left panel, the boxes summarize assignment-level MSE under SRS. The navy diamonds show the BSS means and the orange crosses show the SRS means. The vertical scales differ between panels. Compare the markers within each panel. BSS has lower mean MSE at each spillover coefficient on this grid. The difference narrows at ψ = `r co_high$Psi`, where the means are `r f3(co_high$BSS_mean)` and `r f3(co_high$SRS_mean)`.
 
 In the other panel, without dependence, SRS has a lower mean of `r f3(co_ind$SRS_mean)` against `r f3(co_ind$BSS_mean)` for BSS at ψ = `r co_ind$Psi`. The SRS median is `r f3(co_ind$SRS_median)` and the maximum is `r f3(co_ind$SRS_max)`. Most assignments have error close to the BSS mean. A smaller group had much lower error, and those were exactly the assignments that left at least one control unexposed. Both checkerboards expose every control. Their estimated MSEs differ even though the layouts are symmetric, since the values summarize finite simulation replications.
 
 <!-- Sources: Chapter 2 lines 724–754 and saved 2×4 treatment MSE results. The exposure classification is documented in the I.7 build report. -->
 :::
 
-## With spillover into both arms, SRS has lower mean error {data-menu-title="I.8"}
+## SRS lowers mean error with spillover into both arms {data-menu-title="I.8"}
 
 <img src="figures/fig_mse_2x4_both_means.png" alt="Treatment MSE across SRS assignments and both design means, spillover into both arms" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:640px!important;object-fit:contain">
-2×4 grid, ψ = `r ci_dep$Psi`. ρ = `r ci_dep$Rho`: SRS `r f3(ci_dep$SRS_mean)`, BSS `r f3(ci_dep$BSS_mean)`. ρ = `r ci_ind$Rho`: SRS `r f3(ci_ind$SRS_mean)`, BSS `r f3(ci_ind$BSS_mean)`.
+2×4, ψ=`r ci_dep$Psi`. ρ=`r ci_dep$Rho`: SRS `r f3(ci_dep$SRS_mean)`, BSS `r f3(ci_dep$BSS_mean)`. ρ=`r ci_ind$Rho`: SRS `r f3(ci_ind$SRS_mean)`, BSS `r f3(ci_ind$BSS_mean)`.
 
 ::: {.notes}
 [1.0 min | running 11.5]
 
-When spillover can reach clusters in both arms, SRS has lower mean MSE in every simulated scenario. In the two rectangular checkerboard assignments, treated clusters have no treated rook neighbors. The exposure pattern for those assignments therefore matches the pattern under spillover into controls only. The 3×3 and 3×4 grids also favor SRS by mean MSE for both-arms spillover. The backup gives the 3×3 exception under control-only spillover without dependence.
+The SRS mean is lower in every simulated scenario with spillover into both arms. Across all three grids, BSS keeps treated clusters apart. The exposure patterns are identical under both spillover regimes for the BSS assignments, and their reported MSEs agree to the displayed precision. The 3×3 and 3×4 grids also favor SRS by mean MSE for both-arms spillover. The backup gives the 3×3 exception under control-only spillover without dependence.
 
 The mean still leaves a range of possible errors. At ψ = `r ci_dep$Psi` with ρ = `r ci_dep$Rho` on the 2×4 grid, the worst SRS assignment has MSE `r f2(ci_risk$SRS_max)`. The worse of the two BSS assignments has MSE `r f2(ci_risk$BSS_max)`.
 
@@ -233,21 +239,21 @@ The mean still leaves a range of possible errors. At ψ = `r ci_dep$Psi` with ρ
 ## Control-only spillover can make treatment and exposure inseparable {data-menu-title="I.9"}
 
 <img src="figures/fig_collinearity_grid.png" alt="Checkerboard with every control exposed and an allocation with unexposed controls" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:650px!important;object-fit:contain">
-Every control exposed: exposure = 1 − treatment. 2×4 checkerboard bias: `r f2(bias_ind)` at ψ = `r co_ind$Psi`, ρ = `r co_ind$Rho`.
+Every control exposed: exposure = 1 − treatment. 2×4 checkerboard bias: `r f2(bias_ind)` at ψ=`r co_ind$Psi`, ρ=`r co_ind$Rho`.
 
 ::: {.notes}
 [1.75 min | running 13.25]
 
 Consider the left panel under control-only spillover. All controls are exposed and all treated clusters have zero exposure. Exposure is therefore one minus the treatment indicator. The model can estimate the combined intercept α + ψ and the difference β − ψ. It has no independent treatment and exposure variation to distinguish β and ψ.
 
-The mean bias in the fitted treatment coefficient at this setting is `r f2(bias_ind)` without dependence and `r f2(bias_dep)` with dependence. In the both-arms regime, treated clusters in some SRS allocations can also be exposed and many more allocations have exposure variation within arms.
+The mean bias in the fitted treatment coefficient at this setting is `r f2(bias_ind)` without dependence and `r f2(bias_dep)` with dependence. In the both-arms regime, exposure variation among treated clusters can also separate the coefficients. Some assignments expose every cluster. Then ψ is aliased with the intercept, and β can still be estimated.
 
 If asked: `r collinear24` of the `r n24` SRS assignments expose every control under the control-only regime. The SRS set includes both checkerboards. A team can check exposure on its adjacency map before restricting the assignment set.
 
-<!-- Sources: Chapter 2 lines 657–668 and 1175–1206. Saved 2×4 scenario table and the simulation's neighbor list. -->
+<!-- Sources: Chapter 2 lines 657–668 and 1175–1206. Saved 2×4 scenario table and the simulation's neighbor list (load_results.R, lines 120–145). -->
 :::
 
-## In this control-only setting, BSS avoids the highest errors {data-menu-title="I.10"}
+## BSS avoids the largest errors in this example {data-menu-title="I.10"}
 
 <img src="figures/fig_risk_2x4_exposure.png" alt="Assignment-level MSE by exposure among controls, with BSS assignments marked" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:675px!important;object-fit:contain">
 Worst SRS MSE: `r f2(co_dep$SRS_max)`. Worst BSS MSE: `r f2(co_dep$BSS_max)`. 2×4 grid, ψ = `r co_dep$Psi`, ρ = `r co_dep$Rho`.
@@ -255,7 +261,7 @@ Worst SRS MSE: `r f2(co_dep$SRS_max)`. Worst BSS MSE: `r f2(co_dep$BSS_max)`. 2�
 ::: {.notes}
 [1.5 min | running 14.75]
 
-Each dot is one assignment's MSE under control-only spillover, with dependence. The horizontal axis uses a square-root scale. The colors distinguish whether at least one control is unexposed. The diamonds mark the two BSS assignments, which are part of the full SRS set.
+Each dot is one assignment's MSE under control-only spillover, with dependence. The horizontal axis uses a square-root scale. The colors distinguish whether at least one control is unexposed. The diamonds mark the two BSS assignments within the full SRS set. The dashed line marks the SRS mean.
 
 The BSS mean is `r f3(co_dep$BSS_mean)`, below the MSE of `r pc(co_dep$pct_SRS_worse)` of the SRS assignments at this setting. Across the three grids and all spillover strengths with this regime and dependence, that share ranges from `r pc(co_dep_rank[1])` to `r pc(co_dep_rank[2])`. The largest SRS error is `r f2(co_dep$SRS_max)` and the largest BSS error is `r f2(co_dep$BSS_max)` here. This is an example of the assignment risk that a mean alone misses.
 
@@ -272,7 +278,7 @@ Illustrative judicial district allocation. Strata are the judicial divisions.
 
 The map illustrates one assignment of judicial districts within divisions for a proposed trial of trauma-informed supervision. It shows different arms in red and blue. The second study would assign counties within managed care organization areas to compare joint team meetings with behavioral health providers against usual practice.
 
-Shared borders are one way to represent spillover. Officers and providers can also work across districts, and labor markets and courts extend beyond individual boundaries. We would use these relationships when deciding which areas to separate. This example is an allocation for an irregular map, and we have not computed a separation measure for it.
+Shared borders are one way to represent spillover. Officers and providers can also work across districts, and labor markets and courts extend beyond individual boundaries. We would use these relationships when deciding which areas to separate. The illustrative allocation was arranged by hand. We group the districts by judicial division before assigning districts within each division.
 
 <!-- Source: Chapter 2 lines 922–1065. -->
 :::
@@ -286,7 +292,7 @@ Shared borders are one way to represent spillover. Officers and providers can al
 
 Start by asking whether spillover primarily reaches controls or reaches both arms. In the small-grid simulations, BSS reduced mean error and avoided the highest-error assignments under control-only spillover with dependence. SRS had lower mean error when spillover reached both arms. The probation recommendation uses the expectation that spillover mainly reaches controls and that districts sharing courts and providers may have dependent outcomes.
 
-A design must also allow treatment and spillover to be estimated separately. Under control-only spillover that requires exposure variation among controls. It does not guarantee low error. The worst SRS assignment in the 2×4 dependence example includes unexposed controls. We used small regular grids, binary exposure from rook neighbors, and a spatial lag model without a separate cluster random effect.
+When separate estimates of treatment and spillover are a goal, check that exposure varies within an arm. Under control-only spillover, that means variation among controls. The checkerboards can have lower treatment MSE in the simulations even though full exposure of controls prevents separate estimation. The worst SRS assignment in the 2×4 dependence example still includes unexposed controls. We therefore check both identifiability and the spread of assignment errors. We used small regular grids, binary exposure from rook neighbors, and a spatial lag model without a separate cluster random effect.
 
 <!-- Sources: Chapter 2 lines 997–1015 and 1173–1277. Saved 2×4 allocation results. -->
 :::
@@ -374,7 +380,7 @@ Use when asked P1-Q09, P1-Q10. The highest-error assignment on this plot include
 ::: {.notes}
 [0.0 min | running 19.0]
 
-Use when asked P1-Q07, P1-Q13. Randomization-based tests compare the observed statistic with its values over the assignment set. Few possible draws give a coarse reference distribution. The simulation analyzes one realized assignment using the spatial lag likelihood. Chapter 2, lines 1246–1260.
+Use when asked P1-Q07, P1-Q13. Randomization-based tests compare the observed statistic with its values over the assignment set. Few possible draws give a coarse reference distribution. The simulation conditions on one realized assignment and uses the spatial lag likelihood. It assesses point estimation. Interval coverage would require a separate study. More subjects in a cluster increase the number of observations under the realized assignment and leave the assignment set and column rank unchanged. Chapter 2, lines 1246–1260.
 :::
 
 ## Generation and fitting use different weight scales {data-menu-title="I-B7"}
@@ -384,7 +390,7 @@ Use when asked P1-Q07, P1-Q13. Randomization-based tests compare the observed st
 ::: {.notes}
 [0.0 min | running 19.0]
 
-Use when asked P1-Q04, P1-Q06, P1-Q14. The generator uses a subject-level binary rook-neighbor matrix. Treatment and exposure are assigned by cluster. The fitted row-standardized weights give a mean over neighbors. The fitted median in the 2×4 example is `r f2(rhohat_med)` for a generating ρ of `r co_dep$Rho`. October 28 rho scale note, lines 14–31.
+Use when asked P1-Q04, P1-Q06, P1-Q14. Subjects in a cluster share the treatment, exposure, and set of neighbors. They have independent errors. The generator uses a subject-level binary matrix, and the subject-level estimator row-standardizes the same neighbor matrix. On the 2×4 grid this gives an approximate scale conversion from generating ρ = `r co_dep$Rho` to `r rho_approx[1]`–`r rho_approx[2]`. The saved fitted median is `r f2(rhohat_med)`. The weighting difference may contribute to the BSS comparison. A matched-weight sensitivity analysis over more conditions would help determine how much. October 28 rho scale note, lines 14–62.
 :::
 
 ## The spatial lag equation has an equilibrium form {data-menu-title="I-B8"}
@@ -409,7 +415,7 @@ $$
 ::: {.notes}
 [0.0 min | running 19.0]
 
-Use when asked P1-Q05. The left argument holds the focal cluster at control. Switching the other clusters changes both their treatment and the focal cluster's exposure. The resulting contrast depends on β, ψ, ρ and W through the spatial multiplier. Chapter 2, lines 507–525.
+Use when asked P1-Q05. The left argument holds the focal cluster at control. The two settings treat all other clusters and keep all other clusters under control, respectively. Their treatment changes the focal cluster's exposure. The resulting contrast depends on β, ψ, ρ and W through the spatial multiplier. Chapter 2, lines 507–525.
 :::
 
 ## Neighbors can share an edge, a corner, or a distance band {data-menu-title="I-B10"}
@@ -439,17 +445,17 @@ Use when asked P1-Q03, P1-Q15, P1-Q16. The district map labels the separate 19A 
 ::: {.notes}
 [0.0 min | running 19.0]
 
-Use when asked P1-Q15, P1-Q16. The four-area map is the archived 2025 snapshot. It illustrates the proposed assignment strata for the behavioral health team-meeting study. Chapter 2, lines 953–995. See the 2025 county-to-area assignment file.
+Use when asked P1-Q15, P1-Q16. The four-area map uses the May 31, 2025 snapshot. It illustrates the proposed assignment strata for the behavioral health team-meeting study. Chapter 2, lines 953–995. See the 2025 county-to-area assignment file.
 :::
 
 ## Dropping exposed controls removes exposure variation {data-menu-title="I-B12"}
 
-<img src="figures/fig_buffer_zone.png" alt="Dropping exposed controls removes exposure variation" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:755px!important;object-fit:contain">
+<img src="figures/fig_buffer_zone_rook.png" alt="Dropping exposed controls removes exposure variation" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:755px!important;object-fit:contain">
 
 ::: {.notes}
 [0.0 min | running 19.0]
 
-Use when asked P1-Q08. In a control-only regime, comparing treated units with unexposed controls gives a comparison for treatment. With all remaining units unexposed, that sample provides no variation to estimate ψ. Model assumptions still govern the interpretation. Chapter 2, lines 1349–1364.
+Use when asked P1-Q08. The dashed cells are the four edge neighbors of the treated cell. A buffer design compares the treated unit with controls beyond those cells. With all remaining units unexposed, that sample provides no variation to estimate ψ. Model assumptions still govern the interpretation. Chapter 2, lines 1349–1364.
 :::
 
 ## Spillover and dependence describe different processes {data-menu-title="I-B13"}
@@ -469,7 +475,7 @@ Use when asked P1-Q02. Spillover changes outcomes through treatment exposure. Sp
 ::: {.notes}
 [0.0 min | running 19.0]
 
-Use when asked P1-Q10. The rows give the mean assignment MSE, its standard deviation, and fitted β bias under each design. Compare designs within one regime, grid, and parameter setting. Source: saved grid tables.
+Use when asked P1-Q10. The rows give the mean assignment MSE, the standard deviation of MSE across assignments, and mean fitted β bias. The standard deviation describes how MSE varies by assignment. Compare designs within one regime, grid, and parameter setting. Source: saved grid tables.
 :::
 
 ## Each scenario repeats and summarizes every eligible allocation {data-menu-title="I-B15"}

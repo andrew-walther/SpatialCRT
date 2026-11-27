@@ -464,11 +464,25 @@ save_prelim("fig_design_guidance", function() {
                   0.05, c(0.72, 0.3), just = "left",
                   gp = grid::gpar(col = navy, fontsize = 23, fontface = "bold"))
   grid::grid.text("→", 0.49, c(0.72, 0.3), gp = grid::gpar(col = navy, fontsize = 26))
-  grid::grid.text(c("BSS: lower error with dependence,\nfewer high-error assignments.",
-                    "SRS: lower mean error in every scenario."),
+  grid::grid.text(c("BSS: lower mean error in these\nsimulations with dependence.",
+                    "SRS: lower mean error in all\nsimulated settings."),
                   0.54, c(0.72, 0.3), just = "left",
                   gp = grid::gpar(col = navy, fontsize = 22, lineheight = 1.12))
 }, 13.8, 4.4)
+
+# 13: buffer-zone design, one treated cluster, excluded edge neighbors, unexposed controls
+g13 <- grid_cells(4, 5) %>%
+  mutate(role = case_when(r == 3 & c == 3 ~ "Intervention",
+                          abs(r - 3) + abs(c - 3) == 1 ~ "Excluded buffer",
+                          TRUE ~ "Unexposed control"),
+         role = factor(role, levels = c("Intervention", "Excluded buffer", "Unexposed control")))
+p13 <- ggplot(g13, aes(px, py, fill = role, colour = role, linetype = role)) +
+  geom_tile(width = 0.92, height = 0.92, linewidth = 1.1) +
+  scale_fill_manual(NULL, values = c("Intervention" = navy, "Excluded buffer" = "white", "Unexposed control" = light)) +
+  scale_colour_manual(NULL, values = c("Intervention" = navy, "Excluded buffer" = "#9aa3ad", "Unexposed control" = light)) +
+  scale_linetype_manual(NULL, values = c("Intervention" = "solid", "Excluded buffer" = "dashed", "Unexposed control" = "solid")) +
+  coord_equal() + theme_grid(24) + theme(legend.position = "right")
+save_prelim("fig_buffer_zone_rook", function() print(p13), 10.8, 6.2)
 
 # B2: mark the author-selected control-only and independence panel.
 p33 <- mse_all_alloc("3x3") +

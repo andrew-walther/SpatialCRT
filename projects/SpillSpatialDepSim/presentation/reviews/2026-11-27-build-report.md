@@ -49,3 +49,30 @@ Counts include the title and visible slide text. They exclude embedded figure la
 | I.11 | 16 |
 | I.12 | 8 |
 | I.13 | 38 |
+
+## Review and polish
+
+Applied all three MUST and ten SHOULD findings. The guidance distinguishes the simulated mean-error comparison from whether treatment and spillover can be estimated separately. The weight backup explains the subject-level generator and fit, reports the approximate scale conversion, and distinguishes that calculation from the saved estimate. The buffer diagram now removes only the four edge neighbors and shows a complete legend.
+
+The writing pass shortened titles and labels, introduced the assignment and exposure terms before using them, distinguished the theoretical MSE decomposition from what the simulation computes, and clarified the backup answers. The polished I.7 and I.8 notes use the saved findings. The full result table remains in the backup I-B14.
+
+One SHOULD remains open. The approved publication credit makes I.13 longer than the text guide when the credit is included. The slide keeps the full credit at the bottom.
+
+The final 31-slide render had no warnings, and the 1920 × 1080 check found no clipping or missing exhibits. The notes sum to 19.0 minutes. Shared theme files match the scaffold.
+
+| Slide | Final words, excluding exhibit labels and display math |
+|---|---:|
+| I.0 | 11 |
+| I.1 | 19 |
+| I.2 | 27 |
+| I.3 | 19 |
+| I.4 | 18 |
+| I.5 | 13 |
+| I.6 | 9 |
+| I.7 | 21 |
+| I.8 | 21 |
+| I.9 | 23 |
+| I.10 | 24 |
+| I.11 | 16 |
+| I.12 | 8 |
+| I.13 | 38 |
