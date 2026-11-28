@@ -16,7 +16,7 @@
 ---
 
 
-The standalone incidence design talk has 23 main slides and is ready for author review.
+The revised standalone incidence design talk has 23 main slides and is ready for rehearsal. The [fix report](presentation/standalone/reviews/2026-11-28-fix-report.md) records the reach-table correction, results wording and visual check.
 The [presentation index](presentation/README.md) records the current talk folders and render commands.
 
 ## How to Use This Document
