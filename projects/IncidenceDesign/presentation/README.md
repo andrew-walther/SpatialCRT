@@ -2,7 +2,7 @@
 
 | Folder | Talk | Date | Status and render source |
 |---|---|---|---|
-| [standalone/](standalone/) | Incidence design practice talk | December 2026 | In preparation. Render `incidence_design_talk.qmd` when available. |
+| [standalone/](standalone/) | Incidence design practice talk | December 2026 | Standalone draft ready for author review. Render `incidence_design_talk.qmd`. |
 | [prelim-slides/](prelim-slides/) | Prelim Part II and rehearsal questions | 2026-12-07 | The trim follows review of the standalone. |
 | [sudden-meeting-2026-10-29/](sudden-meeting-2026-10-29/) | SUDDEN project meeting | 2026-10-29 | Delivered. Open the saved HTML. |
 | [archive/](archive/) | Replaced standalone and prelim drafts, reviews, and outlines | November 2026 | Reference copies. Open the saved HTML. |

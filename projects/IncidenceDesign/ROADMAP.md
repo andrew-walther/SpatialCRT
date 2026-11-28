@@ -16,6 +16,7 @@
 ---
 
 
+The standalone incidence design talk has 23 main slides and is ready for author review.
 The [presentation index](presentation/README.md) records the current talk folders and render commands.
 
 ## How to Use This Document
