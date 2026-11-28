@@ -6,7 +6,7 @@ The grid simulation, the observed-incidence NC application (2026-10-02) and the 
 extensions (2026-10-20/21) are complete. The CTJ paper had its V5 revision on 2026-10-27;
 the CTJ paper, the Supplementary Information (SI) and Chapter 3
 (`paper/thesis_chapter/Thesis_Chapter.qmd`) are complete drafts, not yet submitted. The
-SUDDEN meeting talk (`presentation/sudden_talk_2026-10-29.qmd`) was given on 2026-10-29.
+SUDDEN meeting talk (`presentation/sudden-meeting-2026-10-29/sudden_talk_2026-10-29.qmd`) was given on 2026-10-29.
 Next is the full SI prose review. Open items are in [docs/TODO.md](docs/TODO.md), dated
 progress in the progress log of [ROADMAP.md](ROADMAP.md), and author decisions with their
 reasons in [DECISIONS.md](DECISIONS.md).

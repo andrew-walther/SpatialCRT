@@ -15,6 +15,9 @@
 
 ---
 
+
+The [presentation index](presentation/README.md) records the current talk folders and render commands.
+
 ## How to Use This Document
 
 Each item follows this format:

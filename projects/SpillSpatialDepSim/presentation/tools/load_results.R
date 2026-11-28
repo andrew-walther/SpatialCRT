@@ -17,8 +17,11 @@
 
 suppressMessages(library(dplyr))
 
-# Project root: "." from the project root, ".." from presentation/
-p1_root <- if (dir.exists("presentation")) "." else ".."
+# The figure script runs from the project root. Decks render from presentation/
+# or from a talk folder one level below it.
+p1_root <- c(".", "..", "../..")
+p1_root <- p1_root[dir.exists(file.path(p1_root, "review", "tables"))]
+stopifnot(length(p1_root) == 1L)
 
 # BSS allocations (indices into combn(districts, k)), as in the frozen scripts
 bss_idx <- list(`2x4` = c(28, 43), `3x3` = c(28, 30, 35, 51, 77, 106), `3x4` = c(313, 612))

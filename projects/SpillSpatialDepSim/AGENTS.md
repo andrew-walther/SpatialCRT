@@ -74,27 +74,13 @@ paper (2×4 up to numbering: 24, 47 row-major vs 28, 43).
 | `code/UnifiedSpatialSim/04_run_simulation.R` | Parallel orchestrator (`mclapply`), saves RDS |
 | `code/UnifiedSpatialSim/05_analysis_report.Rmd` | Unified report: all grids + parameters |
 
-### Talk deck (`presentation/`, 2026-10-28)
+### Presentation decks
 
-`presentation/spillover_talk.qmd` is the ~20-minute deck for prelim Part I
-(2026-12-07) and the seed of Dr. Lin's conference talk: Quarto revealjs, renders
-to one self-contained HTML, full speaker script with timing, 13 backup slides.
-Every number is computed at render time from `results/` and `review/` through
-`presentation/tools/load_results.R` (author rule, 2026-10-28: build documents from
-saved results, never hand-typed numbers). `OUTLINE.md` slide entries are
-generated from the deck (`tools/outline_from_deck.py`); `presentation/README.md`
-lists the files, build commands and the steps to adapt the deck into
-`bios-dissertation/slides/prelim/part-1/`, which happens only after Andrew
-approves the deck. Reviews: `presentation/reviews/`. Framing the author wants:
-BSS is a good, not best or worst, design, against rolling the dice with SRS;
-per-scenario "optimal allocation" counts are not the point; the slides never
-mention the correction. Every slide figure is a PNG built by
-`presentation/tools/make_figures.R` into `presentation/figures/`; no HTML/SVG
-figures in the deck (author rule, 2026-11-02, so figures can go into a manuscript).
-
-The separate conference deck for Dr. Lin is `presentation/spillover_lin_talk.qmd`
-(15 minutes). Its shared inputs and standalone rebuild instructions are in
-`presentation/README.md`.
+See `presentation/README.md` for the standalone deck, prelim Part I, and
+Dr. Lin's conference deck. Quarto reads shared figures and theme files from
+the presentation root. Slide results come from `results/` and `review/`
+through `presentation/tools/load_results.R`. The overnight drafts and their
+reviews are under `presentation/archive/`.
 
 ### Post-publication review (`review/`, 2026-10-22)
 

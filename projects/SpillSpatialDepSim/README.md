@@ -113,15 +113,9 @@ BSS group (1 allocation) differs from the paper's (6).
 
 ### Talk deck (`presentation/`)
 
-The ~20-minute deck for prelim Part I and Dr. Lin's conference talk; see
-`presentation/README.md` for every file and the build commands.
-
-| File | Description |
-|------|-------------|
-| `spillover_talk.qmd` / `.html` | Deck source and self-contained render (speaker view: **S**) |
-| `OUTLINE.md` / `outline.html` | Decisions, timing, conference trims, and per-slide entries generated from the deck |
-| `tools/load_results.R` | Loads the saved results that every slide number and figure is computed from |
-| `tools/make_figures.R` | Slide-sized figures: `Rscript presentation/tools/make_figures.R` |
+See the [presentation index](presentation/README.md) for the standalone talk, the
+prelim Part I draft, and Dr. Lin's 15-minute conference deck. The deck and figure
+scripts use the saved simulation results in `results/` and `review/`.
 
 ### Data
 
