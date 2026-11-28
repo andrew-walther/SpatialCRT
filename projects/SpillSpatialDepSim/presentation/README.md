@@ -2,7 +2,7 @@
 
 | Folder | Talk | Date | Status and render source |
 |---|---|---|---|
-| [standalone/](standalone/) | Full spillover talk | December 2026 | In preparation. Render `spillover_talk.qmd` when available. |
+| [standalone/](standalone/) | Full spillover talk | December 2026 | Standalone draft ready for author review. Render `spillover_talk.qmd`. |
 | [prelim-slides/](prelim-slides/) | Prelim Part I | 2026-12-07 | The trim follows review of the standalone. |
 | [fcl-conference-talk/](fcl-conference-talk/) | Dr. Lin's 15-minute conference talk | November 2026 draft | Render `spillover_lin_talk.qmd`. A later revision will use the standalone talk. |
 | [archive/](archive/) | Replaced decks, reviews, and outlines | October–November 2026 | Reference copies. Open the saved HTML. |
@@ -18,3 +18,7 @@ PATH="$HOME/Library/TinyTeX/bin/universal-darwin:$PATH" \
 The talk folders use the shared `figures/`, `theme/`, and `tools/` at this
 level. From the project root, run `Rscript presentation/tools/make_figures.R`
 to rebuild the figures from saved results.
+
+The standalone's setup also checks the control-exposure split from the saved
+2×4 assignments. Its deck-specific CSS is shared with the IncidenceDesign
+SUDDEN deck.

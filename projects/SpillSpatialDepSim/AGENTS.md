@@ -79,7 +79,8 @@ paper (2×4 up to numbering: 24, 47 row-major vs 28, 43).
 See `presentation/README.md` for the standalone deck, prelim Part I, and
 Dr. Lin's conference deck. Quarto reads shared figures and theme files from
 the presentation root. Slide results come from `results/` and `review/`
-through `presentation/tools/load_results.R`. The overnight drafts and their
+through `presentation/tools/load_results.R`. The standalone deck's setup verifies the
+2×4 controls-only assignment counts and MSE ranges. The overnight drafts and their
 reviews are under `presentation/archive/`.
 
 ### Post-publication review (`review/`, 2026-10-22)

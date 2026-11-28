@@ -1,0 +1,111 @@
+# Standalone spillover deck build
+
+Author: Andrew Walther
+
+2026-11-28
+
+The deck has 24 timed slides and 14 backups. The slide timings allot 24 minutes
+30 seconds.
+
+| Slide | Title | Minutes | Running minutes |
+|---:|---|---:|---:|
+| 1 | Title | 0.5 | 0.5 |
+| 2 | Outline | 0.5 | 1 |
+| 3 | Trials of community programs assign whole areas | 1 | 2 |
+| 4 | Neighboring outcomes can be similar for two reasons | 1.25 | 3.25 |
+| 5 | Analysis methods exist, but guidance on which areas to treat is thin | 1 | 4.25 |
+| 6 | Two proposed North Carolina probation trials assign districts and counties | 1 | 5.25 |
+| 7 | We compare two ways to choose the treated areas | 0.5 | 5.75 |
+| 8 | Neighbors can share an edge, a corner, or a distance band | 0.75 | 6.5 |
+| 9 | Spillover can reach controls only or both arms | 1 | 7.5 |
+| 10 | Block stratified sampling keeps treated clusters apart | 1.25 | 8.75 |
+| 11 | The spatial lag model includes treatment, spillover, and dependence | 1.5 | 10.25 |
+| 12 | Generation and fitting use different weight scales | 0.5 | 10.75 |
+| 13 | We simulate every balanced assignment on three small grids | 1 | 11.75 |
+| 14 | BSS lowers mean error with control-only spillover and dependence | 2 | 13.75 |
+| 15 | SRS lowers mean error with spillover into both arms | 1 | 14.75 |
+| 16 | Control-only spillover can make treatment and exposure inseparable | 1.5 | 16.25 |
+| 17 | BSS avoids the largest errors in this example | 1.5 | 17.75 |
+| 18 | The larger grids agree, with one exception without dependence | 0.75 | 18.5 |
+| 19 | Where BSS falls among the SRS assignments depends on the regime | 0.75 | 19.25 |
+| 20 | An illustrative district allocation uses division strata | 1.25 | 20.5 |
+| 21 | The choice depends on expected spillover and dependence | 1.25 | 21.75 |
+| 22 | Which design had lower average error depended on the spillover regime | 1.25 | 23 |
+| 23 | Small grids and binary exposure limit the guidance; irregular maps and incidence come next | 1.25 | 24.25 |
+| 24 | Thank you! | 0.25 | 24.5 |
+| 25 | Backup · Each scenario repeats every eligible allocation | Backup |  |
+| 26 | Backup · Full results for the three grids | Backup |  |
+| 27 | Backup · Without dependence, 3×3 BSS has lower mean error under control-only spillover | Backup |  |
+| 28 | Backup · On the 3×4 grid, dependence changes the comparison | Backup |  |
+| 29 | Backup · An unexposed control does not guarantee low error | Backup |  |
+| 30 | Backup · Collinear assignments carry bias of about −ψ | Backup |  |
+| 31 | Backup · Few BSS allocations give exact randomization tests coarse resolution | Backup |  |
+| 32 | Backup · The spatial lag equation has an equilibrium form | Backup |  |
+| 33 | Backup · Marginal contrasts depend on the change in the full assignment | Backup |  |
+| 34 | Backup · Spillover and dependence describe different processes | Backup |  |
+| 35 | Backup · Dropping exposed controls removes exposure variation | Backup |  |
+| 36 | Backup · An archived four-area map illustrates the county strata | Backup |  |
+| 37 | Backup · Why use a spatial lag model? | Backup |  |
+| 38 | Backup · What to measure before assigning a real trial | Backup |  |
+
+## Source checks and map decisions
+
+The overnight Part I supplied the verified setup, figures, and notes. The
+conference deck supplied collaborators, funding, and the paper title. Dates,
+title, Outline, discussion slides, and the closing layout follow the
+SUDDEN reference. The two probation trial examples stay in Background.
+
+The deck loads the saved results with `presentation/tools/load_results.R`.
+For the 2×4 controls-only scenario at ψ = 0.5 and ρ = 0, the setup joins the
+70 balanced assignments to the rook exposure classification by allocation
+index. It checks uniqueness, matches, finite MSE, group sizes, and the
+displayed endpoints. Both BSS assignments expose all controls.
+
+| Exposure group | Assignments | Saved MSE range | Spoken range |
+|---|---:|---|---|
+| At least one unexposed control | 22 | 0.0005928177–0.0072201951 | 0.0006–0.0072 |
+| All controls exposed | 48 | 0.2438418–0.2682938 | 0.24–0.27 |
+
+The loader checks the both-arms maxima against the saved rank CSV. A
+separate deck assertion verifies the lower SRS mean across all 24
+both-arms scenarios. The fitted median dependence in the 2×4 controls-only
+example is 0.5001568, rounding to 0.50. The largest SRS and BSS errors in
+the controls-only example are 2.39 and 0.19. In the corresponding both-arms
+example they are 1.03 and 0.19.
+
+The deworming notes use the chapter's health and school-attendance wording
+as requested by the archived review. The bed-net example states the
+compound-level distance comparison in Binka et al. The buffer backup describes loss of
+exposure variation and leaves the interpretation of treatment conditional
+on the assignment and model.
+
+## Figures
+
+The deck reuses the saved PNGs under `presentation/figures/`. They are
+generated by `presentation/tools/make_figures.R` with published simulation
+results and the project review tables. No new figure or analysis run was
+needed. The deck reads the shared SUDDEN `deck.css` from IncidenceDesign and
+the identical remaining theme files from the spillover presentation root.
+
+## Verification
+
+Independent enumeration reproduced the numbers of assignments and BSS
+subsets on all three grids, the 22/48 exposure split, and the lower SRS mean
+in all 24 both-arms scenarios. The reviewer confirmed the citation and
+funding and clarified the model's identification and MSE decomposition.
+
+RStudio Quarto rendered the deck without warnings. The HTML contains
+38 slide sections. Speaker-note allocations sum to 24.5 minutes. The
+setup succeeded against the real saved results and rejected a deliberately
+incorrect MSE range in a temporary fixture. The title, Outline, take-home,
+two-column discussion, thank-you, and backup classes follow SUDDEN.
+
+The in-app browser rejected the local reference HTML. Side-by-side visual
+comparison and slide-by-slide 1920 × 1080 clipping and text-size checks
+remain open.
+
+## Open for review
+
+The timed allocations include time to explain the figures. Check the
+result panels and title line breaks on the presentation display before
+trimming this deck for the prelim or conference.
