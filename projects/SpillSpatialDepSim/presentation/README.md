@@ -2,7 +2,7 @@
 
 | Folder | Talk | Date | Status and render source |
 |---|---|---|---|
-| [standalone/](standalone/) | Full spillover talk | December 2026 | Standalone draft ready for author review. Render `spillover_talk.qmd`. |
+| [standalone/](standalone/) | Full spillover talk | December 2026 | Revised standalone deck for rehearsal. Render `spillover_talk.qmd`. |
 | [prelim-slides/](prelim-slides/) | Prelim Part I | 2026-12-07 | The trim follows review of the standalone. |
 | [fcl-conference-talk/](fcl-conference-talk/) | Dr. Lin's 15-minute conference talk | November 2026 draft | Render `spillover_lin_talk.qmd`. A later revision will use the standalone talk. |
 | [archive/](archive/) | Replaced decks, reviews, and outlines | October–November 2026 | Reference copies. Open the saved HTML. |
@@ -20,5 +20,8 @@ level. From the project root, run `Rscript presentation/tools/make_figures.R`
 to rebuild the figures from saved results.
 
 The standalone's setup also checks the control-exposure split from the saved
-2×4 assignments. Its deck-specific CSS is shared with the IncidenceDesign
-SUDDEN deck.
+2×4 assignments. The standalone has a local copy of the SUDDEN deck CSS in its theme folder. Run
+`Rscript presentation/tools/make_standalone_review_figures.R` from the project
+root to regenerate its updated figures from the saved results and cached
+county boundaries. The [fix report](standalone/reviews/2026-11-28-fix-report.md)
+records the revised timing and figure checks.

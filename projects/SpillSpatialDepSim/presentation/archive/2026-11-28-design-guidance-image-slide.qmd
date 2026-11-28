@@ -1,0 +1,13 @@
+## The choice depends on expected spillover and dependence {data-footer-part="Application"}
+
+<img src="../figures/fig_design_guidance.png" alt="Design choice according to spillover regime and dependence" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:760px!important;object-fit:contain">
+
+::: {.notes}
+[1.25 min | running 21.75]
+
+- Start by asking whether spillover primarily reaches controls or reaches both arms. In the small-grid simulations, BSS reduced mean error and avoided the highest-error assignments under control-only spillover with dependence. SRS had lower mean error when spillover reached both arms. The probation recommendation uses the expectation that spillover mainly reaches controls and that districts sharing courts and providers may have dependent outcomes.
+
+- When separate estimates of treatment and spillover are a goal, check that exposure varies within an arm. Under control-only spillover, that means variation among controls. The checkerboards can have lower treatment MSE in the simulations even though full exposure of controls prevents separate estimation. The worst SRS assignment in the 2×4 dependence example still includes unexposed controls. We therefore check both identifiability and the spread of assignment errors. We used small regular grids, binary exposure from rook neighbors, and a spatial lag model without a separate cluster random effect.
+
+<!-- Sources: Chapter 2 lines 997–1015 and 1173–1277. Saved 2×4 allocation results. -->
+:::

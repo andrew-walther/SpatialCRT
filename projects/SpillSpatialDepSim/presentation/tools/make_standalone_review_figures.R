@@ -1,0 +1,210 @@
+# ============================================================
+# Script: make_standalone_review_figures.R
+# Purpose: Build revised slide exhibits from saved simulation results and boundaries.
+# Author: Andrew Walther
+# Created: 2026-11-28
+# Dependencies: dplyr, ggplot2, ragg, sf, tigris
+# ============================================================
+# Run from the SpillSpatialDepSim project directory.
+
+suppressPackageStartupMessages(library(ggplot2))
+source("presentation/tools/load_results.R")
+
+out <- "presentation/figures"
+navy <- "#13294B"
+blue <- "#2875A5"
+amber <- "#E8A33C"
+gray <- "#DFE5EB"
+regimes <- c("Controls only", "Both arms")
+theme_set(theme_minimal(base_size = 19) +
+            theme(legend.position = "bottom", panel.grid.minor = element_blank(),
+                  strip.text = element_text(face = "bold")))
+
+#' Save a standalone figure at slide resolution.
+#' @param plot A ggplot object.
+#' @param name Output stem, without the standalone_ prefix or file extension.
+#' @param width,height Figure size in inches.
+#' @return Output path, invisibly.
+#' @examples
+#' \dontrun{save_slide_plot(last_plot(), "example", 13, 6)}
+save_slide_plot <- function(plot, name, width, height) {
+  path <- file.path(out, paste0("standalone_", name, ".png"))
+  ggsave(path, plot, width = width, height = height, dpi = 150,
+         bg = "white", device = ragg::agg_png)
+  stopifnot(file.size(path) > 0)
+  invisible(path)
+}
+
+# Neighbor definitions and exposure patterns ----
+neighbours <- expand.grid(column = -2:2, row = -2:2,
+                          panel = c("Edge (rook)", "Edge or corner", "Within a distance"))
+neighbours$panel <- factor(neighbours$panel, levels = unique(neighbours$panel))
+x <- abs(neighbours$column)
+y <- abs(neighbours$row)
+adjacent <- (neighbours$panel == "Edge (rook)" & x + y == 1) |
+  (neighbours$panel == "Edge or corner" & pmax(x, y) == 1) |
+  (neighbours$panel == "Within a distance" & x^2 + y^2 <= 4)
+neighbours$type <- ifelse(x + y == 0, "Focal cluster", ifelse(adjacent, "Neighbor", "Other cluster"))
+nb_plot <- ggplot(neighbours, aes(column, row, fill = type)) +
+  geom_tile(colour = "white", linewidth = 1.4) +
+  facet_wrap(vars(panel), nrow = 1) + coord_equal() +
+  scale_fill_manual(NULL, values = c("Focal cluster" = navy, Neighbor = amber, "Other cluster" = gray)) +
+  theme_void(base_size = 23) + theme(legend.position = "bottom", panel.spacing = grid::unit(20, "pt"))
+save_slide_plot(nb_plot, "neighbors", 13, 5.4)
+
+exposure <- expand.grid(column = 1:4, row = 1:2, regime = regimes)
+exposure$regime <- factor(exposure$regime, levels = regimes)
+exposure$arm <- ifelse((exposure$row == 1 & exposure$column %in% c(1, 2, 4)) |
+                       (exposure$row == 2 & exposure$column == 1), "Treated", "Control")
+treated_neighbour <- vapply(seq_len(nrow(exposure)), function(i) {
+  distance <- abs(exposure$column - exposure$column[i]) + abs(exposure$row - exposure$row[i])
+  any(distance == 1 & exposure$regime == exposure$regime[i] & exposure$arm == "Treated")
+}, logical(1))
+exposure$z <- treated_neighbour & (exposure$arm == "Control" | exposure$regime == "Both arms")
+stopifnot(all(table(exposure$regime, exposure$arm) == 4L),
+          sum(exposure$z[exposure$regime == "Controls only"]) == 3L,
+          sum(exposure$z[exposure$regime == "Both arms"]) == 6L)
+xp <- ggplot(exposure, aes(column, -row)) +
+  geom_tile(aes(fill = arm), colour = "white", linewidth = 2.3) +
+  geom_point(data = subset(exposure, z), aes(shape = "Exposed"), size = 10, fill = amber, colour = navy) +
+  facet_wrap(vars(regime), nrow = 1) + coord_equal() +
+  scale_fill_manual(NULL, values = c(Treated = navy, Control = gray)) +
+  scale_shape_manual(NULL, values = c(Exposed = 21)) +
+  theme_void(base_size = 23) + theme(legend.position = "bottom", panel.spacing = grid::unit(22, "pt"))
+save_slide_plot(xp, "spillover_regimes", 13, 4.8)
+
+# Assignment distributions ----
+d <- all_alloc %>%
+  mutate(regime = factor(spill, levels = spill_labels, labels = regimes),
+         dependence = factor(Rho, levels = c(.01, 0), labels = c("Dependence (ρ = 0.01)", "No dependence (ρ = 0)")))
+stopifnot(!anyNA(d[c("regime", "dependence", "MSE")]))
+for (regime_name in regimes) {
+  sample <- subset(d, grid == "2x4" & regime == regime_name)
+  means <- sample %>% summarise(SRS = mean(MSE), BSS = mean(MSE[is_BSS]), .by = c(Psi, dependence))
+  stopifnot(nrow(means) == 8L)
+  plot <- ggplot(sample, aes(factor(Psi), MSE)) +
+    geom_boxplot(fill = gray, colour = "#54606A", outlier.alpha = 0.45) +
+    geom_point(data = means, aes(y = BSS, shape = "BSS mean"), colour = navy, size = 4.5) +
+    geom_point(data = means, aes(y = SRS, shape = "SRS mean"), colour = "#9C4B00", size = 4.5) +
+    facet_wrap(vars(dependence), scales = "free_y") +
+    scale_shape_manual(NULL, values = c("BSS mean" = 18, "SRS mean" = 4)) +
+    labs(x = "Spillover effect ψ", y = "MSE of the treatment estimate")
+  save_slide_plot(plot, if (regime_name == regimes[1]) "mse_controls" else "mse_both", 13, 5.5)
+}
+
+large <- subset(d, grid != "2x4")
+large$panel <- factor(paste(sub("x", "×", large$grid), ifelse(large$Rho == 0, "ρ = 0", "ρ = 0.01")),
+                      levels = c("3×3 ρ = 0.01", "3×3 ρ = 0", "3×4 ρ = 0.01", "3×4 ρ = 0"))
+large_plot <- ggplot(large, aes(factor(Psi), MSE)) +
+  geom_boxplot(fill = gray, colour = "#54606A", outlier.alpha = 0.35) +
+  geom_point(data = subset(large, is_BSS), aes(shape = "BSS assignment"), size = 3.5, colour = navy,
+             position = position_jitter(width = 0.1, height = 0, seed = 3)) +
+  facet_grid(regime ~ panel, scales = "free_y") +
+  scale_shape_manual(NULL, values = c("BSS assignment" = 18)) +
+  scale_y_sqrt() +
+  labs(x = "Spillover effect ψ", y = "MSE (square-root scale)")
+save_slide_plot(large_plot, "mse_larger_grids", 15, 6.5)
+
+rank <- rank_tab %>%
+  mutate(regime = factor(spill, levels = spill_labels, labels = regimes),
+         dependence = factor(Rho, levels = c(0, .01), labels = c("ρ = 0", "ρ = 0.01")),
+         grid = sub("x", "×", grid))
+rank_plot <- ggplot(rank, aes(pct_SRS_worse, dependence, colour = grid,
+                              shape = grid, group = interaction(grid, Psi))) +
+  geom_vline(xintercept = 50, colour = "grey65", linetype = "dashed") +
+  geom_point(size = 4.2, position = position_dodge(width = 0.65)) +
+  facet_wrap(vars(regime), nrow = 1) +
+  scale_colour_manual(values = c(navy, blue, "#9C4B00")) +
+  scale_x_continuous(breaks = seq(0, 100, 25), limits = c(0, 100)) +
+  labs(x = "SRS assignments with higher error than the BSS mean (%)", y = NULL,
+       shape = "Grid", colour = "Grid")
+save_slide_plot(rank_plot, "bss_rank", 13, 5.6)
+
+for (grid_name in c("3x3", "3x4")) {
+  sample <- subset(d, grid == grid_name)
+  sample <- bind_rows(transform(sample, design = "SRS"),
+                      transform(subset(sample, is_BSS), design = "BSS"))
+  plot <- ggplot(sample, aes(design, MSE, fill = factor(Psi))) +
+    geom_boxplot(outlier.alpha = 0.35) +
+    facet_grid(regime ~ dependence, scales = "free_y") +
+    scale_fill_manual(values = c("#C6DBEF", "#6BAED6", "#2171B5", "#08306B")) +
+    labs(x = "Assignment rule", y = "MSE of the treatment estimate", fill = "Spillover ψ")
+  save_slide_plot(plot, paste0("mse_", grid_name), 13, 6.5)
+}
+
+# With no dependence the rectangular BSS assignments are in the high-error group.
+risk <- subset(d, grid == "2x4" & regime == regimes[1] & Psi == 0.5 & Rho == 0) %>%
+  left_join(select(collin, grid, combo, collinear_CO), by = c("grid", "combo")) %>%
+  mutate(exposed = ifelse(collinear_CO, "Every control exposed", "At least one unexposed control"))
+stopifnot(nrow(risk) == 70L, !anyNA(risk$collinear_CO),
+          sum(risk$collinear_CO) == 48L,
+          all(risk$collinear_CO[risk$is_BSS]),
+          max(risk$MSE[risk$is_BSS]) == max(risk$MSE))
+risk_plot <- ggplot(risk, aes(MSE, 0)) +
+  geom_vline(xintercept = mean(risk$MSE), colour = "grey45", linetype = "dashed") +
+  geom_point(aes(colour = exposed), size = 3.8, alpha = 0.8,
+             position = position_jitter(width = 0, height = 0.14, seed = 3)) +
+  geom_point(data = subset(risk, is_BSS), aes(shape = "BSS assignments"), size = 5, colour = navy) +
+  scale_y_continuous(breaks = NULL, limits = c(-0.3, 0.3)) +
+  scale_x_sqrt() +
+  scale_colour_manual(NULL, values = c("Every control exposed" = "#87919A",
+                                       "At least one unexposed control" = blue)) +
+  scale_shape_manual(NULL, values = c("BSS assignments" = 18)) +
+  labs(x = "MSE of the treatment estimate (square-root scale)", y = NULL) +
+  theme(panel.grid.major.y = element_blank())
+save_slide_plot(risk_plot, "risk_independent", 13, 5.6)
+
+# Neighbor-weight illustration. The same two districts and five subjects are
+# used as in the weight schematic for the conference and prelim decks.
+district <- c("A", "A", "B", "B", "B")
+binary <- outer(district, district, "!=") * 1L
+normalized <- binary / rowSums(binary)
+stopifnot(all(rowSums(normalized) == 1))
+weights <- bind_rows(
+  transform(as.data.frame(as.table(binary)), panel = "Generation: binary"),
+  transform(as.data.frame(as.table(normalized)), panel = "Fitting: row-normalized")
+)
+subjects <- c("A1", "A2", "B1", "B2", "B3")
+weights$panel <- factor(weights$panel, levels = c("Generation: binary", "Fitting: row-normalized"))
+weights$subject <- factor(weights$Var1, levels = rev(LETTERS[1:5]), labels = rev(subjects))
+weights$neighbor <- factor(weights$Var2, levels = LETTERS[1:5], labels = subjects)
+weights$label <- c("0", "1", "½", "⅓")[match(weights$Freq, c(0, 1, 1/2, 1/3))]
+stopifnot(!anyNA(weights$label))
+weight_plot <- ggplot(weights, aes(neighbor, subject, fill = Freq > 0)) +
+  geom_tile(colour = "white", linewidth = 1.1) +
+  geom_text(aes(label = label), size = 7, colour = navy) +
+  facet_wrap(vars(panel), nrow = 1) + coord_equal() +
+  scale_fill_manual(values = c("#F2F4F6", "#B6D8F0"), guide = "none") +
+  labs(x = "Neighboring subject", y = "Subject") +
+  theme(panel.grid = element_blank())
+save_slide_plot(weight_plot, "weight_matrices", 12, 5.9)
+
+# Map uses the same TIGRIS boundaries and district assignment as make_figures.R.
+# Place division headings above the district labels.
+options(tigris_use_cache = TRUE)
+county_keys <- read.csv("data/NC_County_Assignments.csv", colClasses = "character") %>%
+  transmute(county = trimws(County), district = trimws(District), division = trimws(Division))
+nc <- tigris::counties(state = "NC", cb = TRUE, year = 2023, progress_bar = FALSE) %>%
+  select(county = NAME, geometry) %>% left_join(county_keys, by = "county")
+stopifnot(nrow(nc) == 100L, !anyNA(nc$district), !anyNA(nc$division))
+districts <- nc %>% group_by(division, district) %>% summarise(geometry = sf::st_union(geometry), .groups = "drop")
+divisions <- nc %>% group_by(division) %>% summarise(geometry = sf::st_union(geometry), .groups = "drop")
+treated <- c("1","3","4","7","10","12","13","15","19A","19B","21","23","24","27","30")
+stopifnot(nrow(districts) == 31L, all(treated %in% districts$district))
+districts$arm <- ifelse(districts$district %in% treated, "Intervention", "Control")
+labels <- cbind(sf::st_drop_geometry(districts),
+                sf::st_coordinates(suppressWarnings(sf::st_point_on_surface(districts))))
+anchors <- cbind(sf::st_drop_geometry(divisions),
+                 sf::st_coordinates(suppressWarnings(sf::st_point_on_surface(divisions))))
+anchors$label_y <- max(sf::st_bbox(nc)[["ymax"]]) + 0.38
+map <- ggplot() +
+  geom_sf(data = districts, aes(fill = arm), colour = "grey55", linewidth = 0.25) +
+  geom_sf(data = divisions, fill = NA, colour = navy, linewidth = 1.2) +
+  geom_text(data = labels, aes(X, Y, label = district), colour = "white", size = 5.3, fontface = "bold") +
+  geom_segment(data = anchors, aes(x = X, xend = X, y = label_y - 0.1, yend = label_y - 0.29),
+               linewidth = .5, colour = navy) +
+  geom_text(data = anchors, aes(X, label_y, label = paste("Division", division)), size = 6.4,
+            fontface = "bold", colour = navy) +
+  scale_fill_manual("Treatment assignment", values = c(Intervention = "red3", Control = "dodgerblue3")) +
+  theme_void(base_size = 22) + theme(legend.position = "bottom")
+save_slide_plot(map, "nc_bss_map", 14, 6.1)

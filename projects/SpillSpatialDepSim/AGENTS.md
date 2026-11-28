@@ -80,8 +80,10 @@ See `presentation/README.md` for the standalone deck, prelim Part I, and
 Dr. Lin's conference deck. Quarto reads shared figures and theme files from
 the presentation root. Slide results come from `results/` and `review/`
 through `presentation/tools/load_results.R`. The standalone deck's setup verifies the
-2×4 controls-only assignment counts and MSE ranges. The overnight drafts and their
-reviews are under `presentation/archive/`.
+2×4 controls-only assignment counts and MSE ranges. The revised standalone
+notes run about 24 minutes and the weight-scale discussion is in backup. See
+`presentation/standalone/reviews/2026-11-28-fix-report.md` for sources and
+checks. The earlier drafts are under `presentation/archive/`.
 
 ### Post-publication review (`review/`, 2026-10-22)
 
