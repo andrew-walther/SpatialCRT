@@ -59,11 +59,12 @@ standalone_distribution <- fig +
   scale_y_discrete(labels = function(x) sub("\u00ad", "-", x, fixed = TRUE)) +
   theme_minimal(base_size = 28) +
   theme(panel.grid.minor = element_blank(), axis.text = element_text(size = 27),
+        axis.text.y = element_text(size = 25),  # slightly smaller design labels leave space between rows
         strip.text = element_text(face = "bold", size = 27),
         strip.text.y = element_text(angle = -90),
         panel.spacing = unit(18, "pt"))
 ggsave("presentation/figures/standalone_allocation_distribution.png",
-       standalone_distribution, width = 18, height = 7.15, dpi = 155, device = ragg::agg_png)
+       standalone_distribution, width = 18, height = 7.6, dpi = 155, device = ragg::agg_png)
 
 ggsave(paste0(OUT, ".pdf"), fig, width = 15, height = 8.2)
 status <- system2("pdftoppm", c("-png", "-r", "150", "-singlefile", shQuote(paste0(OUT, ".pdf")), shQuote(OUT)))
