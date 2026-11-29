@@ -1,6 +1,6 @@
 # ============================================================
 # Script: make_standalone_review_figures.R
-# Purpose: Draw slide-sized figures from the annual accuracy and incidence summaries.
+# Purpose: Draw slide-sized figures from the annual accuracy, incidence and power summaries.
 # Author: Andrew Walther
 # Created: 2026-11-28
 # Dependencies: ggplot2, scales
@@ -35,13 +35,17 @@ annual$ratio <- annual$Ratio_of_Mean_MSE_SRS
 span <- max(abs(log2(annual$ratio)))
 accuracy <- ggplot(annual, aes(factor(Year), design, fill = log2(ratio))) +
   geom_tile(colour = "white", linewidth = 0.7) +
-  geom_text(aes(label = sprintf("%.2f", ratio)), size = 7) +
+  geom_text(aes(label = sprintf("%.2f", ratio)), size = 9.0) +
   facet_wrap(vars(regime), nrow = 1) +
   scale_fill_gradient2(low = "#56B4E9", mid = "#F7F7F7", high = "#D55E00",
                        midpoint = 0, limits = c(-span, span), breaks = log2(c(0.5, 1, 2)),
                        labels = c("0.5", "1", "2"), name = "MSE relative to SRS") +
-  labs(x = "Planning year", y = NULL) + theme(panel.grid = element_blank())
-ggsave(file.path(out, "standalone_annual_accuracy.png"), accuracy, width = 14, height = 5.3, dpi = 160)
+  labs(x = "Planning year", y = NULL) +
+  theme(panel.grid = element_blank(), axis.text = element_text(size = 26),
+        axis.title.x = element_text(size = 27), strip.text = element_text(size = 27, face = "bold"),
+        legend.text = element_text(size = 26), legend.title = element_text(size = 27),
+        legend.key.width = grid::unit(2.3, "in"))
+ggsave(file.path(out, "standalone_annual_accuracy.png"), accuracy, width = 17.5, height = 6.4, dpi = 155)
 
 # Incidence coefficient rejection, independent uniform incidence ----
 inc <- read.csv("results/incidence_coef_2026-11/full/summary/performance.csv")
@@ -70,3 +74,54 @@ rejection <- ggplot(inc, aes(Incidence_Coef, Power_Tdf, group = Design, colour =
   scale_x_continuous(breaks = sort(unique(inc$Incidence_Coef))) +
   labs(x = expression("Incidence coefficient " * tau), y = "Two-sided rejection rate", colour = NULL)
 ggsave(file.path(out, "standalone_incidence_rejection.png"), rejection, width = 13, height = 5.6, dpi = 160)
+
+# Participation and trial power ----
+# Match Chapter 3 Figure 3.11. In the saved file, Tau represents the
+# intervention coefficient β and Beta represents the incidence coefficient τ.
+settings <- read.csv("application/results/methods_ext_2026-10/summaries_v2/a3_settings.csv")
+power_designs <- c(`9` = "SRS", `3` = "Saturation Quadrants",
+                   `8` = "Guided saturation", `1` = "Checkerboard")
+college_counts <- c(15, 20, 25, 29, 30, 35, 40, 45, 50, 58)
+college_ticks <- c(15, 20, 29, 40, 50, 58)
+power <- subset(settings, Mechanism == "random" & Beta == 0 & Rho == 0.5 &
+                  Kappa == 0.8 & Design_ID %in% names(power_designs) & Tau %in% c(1, 1.5))
+stopifnot(nrow(power) == length(power_designs) * 2L * 2L * length(college_counts) * length(years),
+          setequal(power$N, college_counts), setequal(power$Year, years),
+          setequal(power$Regime, names(regimes)),
+          all(table(factor(power$Design_ID, levels = names(power_designs)),
+                    factor(power$Regime, levels = names(regimes)),
+                    factor(power$Tau, levels = c(1, 1.5)),
+                    factor(power$N, levels = college_counts),
+                    factor(power$Year, levels = years)) == 1L),
+          all(is.finite(power$Power_Tdf) & power$Power_Tdf >= 0 & power$Power_Tdf <= 1))
+power_mean <- aggregate(Power_Tdf ~ Design_ID + Regime + Tau + N, power,
+                        function(values) c(mean = mean(values), lo = min(values), hi = max(values)))
+curve <- cbind(power_mean[1:4], as.data.frame(power_mean$Power_Tdf))
+curve$design <- factor(power_designs[as.character(curve$Design_ID)], levels = power_designs)
+panel_labels <- c("Controls only · β = 1", "Both arms · β = 1",
+                  "Controls only · β = 1.5", "Both arms · β = 1.5")
+curve$panel <- factor(paste(regimes[curve$Regime], "· β =", curve$Tau), levels = panel_labels)
+stopifnot(!anyNA(curve[c("design", "panel")]),
+          all(with(curve, lo <= mean & mean <= hi)))
+palette <- setNames(c("#404040", "#00866F", "#0072B2", "#AE4A11"), power_designs)
+participation <- ggplot(curve, aes(N, mean, colour = design, linetype = design, shape = design)) +
+  geom_hline(yintercept = 0.8, linetype = "dashed", colour = "grey50") +
+  geom_ribbon(aes(ymin = lo, ymax = hi, fill = design), alpha = 0.14, colour = NA) +
+  geom_line(linewidth = 0.95) +
+  geom_point(size = 3.2) +
+  facet_wrap(vars(panel), ncol = 2) +
+  scale_colour_manual(values = palette, name = NULL) +
+  scale_fill_manual(values = palette, guide = "none") +
+  scale_linetype_manual(values = c("solid", "longdash", "dotted", "dotdash"), name = NULL) +
+  scale_shape_manual(values = c(16, 17, 15, 4), name = NULL) +
+  scale_x_continuous(breaks = college_ticks) +
+  scale_y_continuous(limits = c(0, 1), breaks = c(0, 0.4, 0.8, 1),
+                     labels = scales::label_percent()) +
+  labs(x = "Participating colleges", y = "Power") +
+  theme(axis.text = element_text(size = 25), axis.title = element_text(size = 27),
+        strip.text = element_text(size = 25, face = "bold"),
+        legend.text = element_text(size = 25), panel.spacing = grid::unit(14, "pt")) +
+  guides(colour = guide_legend(nrow = 2), linetype = guide_legend(nrow = 2),
+         shape = guide_legend(nrow = 2))
+ggsave(file.path(out, "standalone_participation_power.png"), participation,
+       width = 12, height = 8.65, dpi = 155)

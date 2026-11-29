@@ -19,6 +19,15 @@ The talk folders use the shared `figures/`, `theme/`, `data/`, and `tools/`
 at this level. From the project root, run
 `bash presentation/tools/refresh_figures.sh` to refresh the shared deck figures.
 
-The annual accuracy and incidence-coefficient figures can be regenerated from the
-IncidenceDesign directory with `Rscript presentation/tools/make_standalone_review_figures.R`.
-The [fix report](standalone/reviews/2026-11-28-fix-report.md) records the reach-table source and the other review changes.
+From the IncidenceDesign directory, rebuild the standalone exhibits with the
+following scripts. They read saved aggregate results.
+
+```sh
+Rscript presentation/tools/make_standalone_review_figures.R
+Rscript presentation/tools/deck_allocation_figure.R
+Rscript presentation/tools/make_prelim2_main_figures.R
+```
+
+The [first fix report](standalone/reviews/2026-11-28-fix-report.md) records the
+reach-table source. The [second fix report](standalone/reviews/2026-11-28-fix2-report.md)
+covers the slide-size figures and design rules.

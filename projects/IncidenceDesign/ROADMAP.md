@@ -17,7 +17,9 @@
 
 
 The revised standalone incidence design talk has 23 main slides and is ready for rehearsal. The [fix report](presentation/standalone/reviews/2026-11-28-fix-report.md) records the reach-table correction, results wording and visual check.
-The [presentation index](presentation/README.md) records the current talk folders and render commands.
+The [second fix report](presentation/standalone/reviews/2026-11-28-fix2-report.md)
+covers the enlarged accuracy, allocation risk and power figures and the two
+backup design-rule tables. The [presentation index](presentation/README.md) has the render commands.
 
 ## How to Use This Document
 

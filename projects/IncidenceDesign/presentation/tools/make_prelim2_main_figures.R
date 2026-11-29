@@ -178,7 +178,7 @@ reached <- is.finite(n80$N80_Tdf_Mean)
 stopifnot(all(reached == (n80$N80_Tdf_Years_Above58 == 0L)))
 n80$mean_colleges <- ifelse(reached, ceiling(n80$N80_Tdf_Mean), 58)
 n80$label <- ifelse(reached, as.character(n80$mean_colleges),
-                   sprintf(">58 in %d/4 years", n80$N80_Tdf_Years_Above58))
+                   sprintf(">58 (%d/4)", n80$N80_Tdf_Years_Above58))
 n80$label_x <- ifelse(reached, ceiling(n80$N80_Tdf_Max), 58) + 1.4
 n80$threshold <- factor(ifelse(reached, "Reached in all four years", "Below target in at least one year"))
 row_order <- rev(sort(design_ids))
@@ -196,17 +196,18 @@ n80_plot <- ggplot(n80, aes(mean_colleges, Design, fill = threshold)) +
   geom_vline(xintercept = 58, linetype = "dashed", colour = "#5D6872", linewidth = 0.5) +
   geom_errorbar(data = reached_n80, aes(xmin = lo, xmax = hi), orientation = "y",
                 linewidth = 0.55, width = 0.27, colour = navy) +
-  geom_text(aes(x = label_x, label = label), hjust = 0, colour = navy, size = 4.2) +
+  geom_text(aes(x = label_x, label = label), hjust = 0, colour = navy, size = 9.0) +
   facet_wrap(~Regime, labeller = as_labeller(panel_labels)) +
-  scale_x_continuous(breaks = c(0, 20, 40, 58), limits = c(0, 83)) +
+  scale_x_continuous(breaks = c(0, 20, 40, 58), limits = c(0, 88)) +
   scale_fill_manual(values = c("Reached in all four years" = "#8BBADC",
                                "Below target in at least one year" = "#E5E9EE"), name = NULL) +
   labs(x = "Colleges needed for 80% power", y = NULL) +
-  theme_minimal(base_size = 14) +
+  theme_minimal(base_size = 27) +
   theme(legend.position = "bottom", panel.grid.minor = element_blank(),
-        panel.grid.major.y = element_blank(), axis.text.y = element_text(colour = navy),
-        strip.text = element_text(face = "bold", size = 15, colour = navy))
-export_exhibit("colleges_needed", function() print(n80_plot), 14, 5.8)
+        panel.grid.major.y = element_blank(), axis.text = element_text(size = 26, colour = navy),
+        legend.text = element_text(size = 26),
+        strip.text = element_text(face = "bold", size = 27, colour = navy))
+export_exhibit("colleges_needed", function() print(n80_plot), 18, 7.5)
 
 # II.12 · Guidance by expected spillover and recruitment ----
 # Phrasing follows the revised Chapter 3 discussion, lines 597–629.

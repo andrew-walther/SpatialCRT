@@ -550,7 +550,7 @@ Each trial gets one assignment. We average the largest 10% of the assignment-spe
 
 ## Under controls-only spillover, guided saturation reduced worst-decile error {data-menu-title="Allocation risk" data-footer-part="Application"}
 
-<img src="../figures/deck_allocation_distribution.png" alt="Assignment-specific error relative to simple random sampling by design, setting, and spillover regime" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:610px!important;object-fit:contain">
+<img src="../figures/standalone_allocation_distribution.png" alt="Assignment-specific error relative to simple random sampling by design, setting, and spillover regime" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:665px!important;object-fit:contain">
 
 <p class="fig-note">Error across assignments relative to the average SRS assignment. Thin line: 5th–95th percentile. Box: middle half. Circle: mean. Grid above, North Carolina below.</p>
 
@@ -568,7 +568,9 @@ Each trial gets one assignment. We average the largest 10% of the assignment-spe
 
 ## Recruitment and spillover determine how many colleges a trial needs {data-menu-title="Power" data-footer-part="Application"}
 
-<img src="../figures/prelim2_main_colleges_needed.png" alt="Colleges needed for 80% power under two spillover regimes and selected effects" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:645px!important;object-fit:contain">
+<img src="../figures/prelim2_main_colleges_needed.png" alt="Colleges needed for 80% power under two spillover regimes and selected effects" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:705px!important;object-fit:contain">
+
+<p class="fig-note">Parentheses give the number of years out of four in which all 58 colleges fell short.</p>
 
 - At β = 1 under controls-only spillover, power with all `r n_colleges` colleges was `r power_srs` for SRS and `r power_guided` for guided saturation. Neither reached 80%.
 
@@ -585,17 +587,17 @@ Each trial gets one assignment. We average the largest 10% of the assignment-spe
 ## If fewer colleges join, the saturation advantage shrinks {data-menu-title="Participation" data-footer-part="Application"}
 
 ::: {.columns}
-::: {.column width="62%"}
-<img src="../figures/fig_power_vs_n.png" class="fig-full" style="max-height:660px;" alt="Power by number of colleges under the two spillover regimes">
+::: {.column width="67%"}
+<img src="../figures/standalone_participation_power.png" class="fig-full" style="max-height:825px;" alt="Power by number of colleges under the two spillover regimes">
 :::
-::: {.column width="38%"}
+::: {.column width="33%"}
 <table class="deck"><thead><tr><th>Colleges</th><th>Guided saturation error vs SRS</th></tr></thead><tbody>
 <tr><td>`r guide$N[1]`</td><td>`r guide_drop[1]` lower</td></tr>
 <tr><td>`r guide$N[2]`</td><td>`r guide_drop[2]` lower</td></tr>
 <tr><td>`r guide$N[3]`</td><td>`r guide_drop[3]` lower</td></tr>
 <tr><td>`r guide$N[4]`</td><td>`r guide_drop[4]` lower</td></tr>
 </tbody></table>
-<p class="fig-note">Controls only, β = 1. The table averages ρ ∈ {0, 0.5}, two spillover strengths and four planning years. The plot fixes ρ = 0.5 and ψ = 0.8β.</p>
+<p class="fig-note">Controls only, β = 1. The table averages ρ ∈ {0, 0.5}, two spillover strengths and four planning years. The plot fixes ρ = 0.5 and ψ = 0.8β. Bands show the range across years. The dashed line marks 80% power.</p>
 :::
 :::
 
@@ -704,14 +706,39 @@ Earlier work, Walther et al., *BMC Medical Research Methodology* (2026)
 <!-- SUDDEN thank-you slide and Chapter 3 case-study data provenance. -->
 :::
 
-## Backup &middot; Full rules for each design on the grid and the North Carolina map {.backup-slide data-menu-title="B: Design rules" data-footer-part="Backup"}
+## Backup &middot; Design rules for saturation and incidence balance {.backup-slide data-menu-title="B: Design rules, saturation and balance" data-footer-part="Backup"}
 
-<img src="../figures/prelim2_b01.png" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:695px!important;object-fit:contain" alt="Assignment rules and treatment budgets for eight designs and simple random sampling">
+| Design | Grid rule | North Carolina rule | Treated, grid / NC |
+|:-----------------------|:--------------------------------|:-----------------------------------|----------------:|
+| Incidence-Guided Saturation | Rank four quadrants by mean incidence. Randomize at 80%, 60%, 40% and 20% in rank order. | Rank four fixed regions by their mean annual-rate rank. Use the same treatment percentages. | 50 / 29 |
+| Saturation Quadrants | Assign the same percentages to four quadrants in random order. | Assign the same percentages to four fixed regions in random order. | 50 / 29.03 |
+| Balanced Quartiles | Rank incidence and treat half per quartile, with two extra treatments assigned at random. | Stratify by annual-rate quartile. Randomize within strata with 29 treated in all. | 50 / 29 |
+| Balanced Halves | Split by incidence rank and treat 25 at random per half. | Split by annual-rate rank. Treat 14 at random in one half and 15 in the other. | 50 / 29 |
+
+<p class="fig-note">Budgets use queen neighbors. Decimal counts are averages across assignments.</p>
+
+::: {.notes}
+- Use for the differences between guided and unguided saturation and between stratifying in quartiles and halves.
+
+<!-- Chapter 3 lines 101–131, 412–439, 795–799 and 894–895. See also make_prelim_part2_backup_figures.R, B1. -->
+:::
+
+## Backup &middot; Design rules for targeting, spacing and SRS {.backup-slide data-menu-title="B: Design rules, targeting and spacing" data-footer-part="Backup"}
+
+| Design | Grid rule | North Carolina rule | Treated, grid / NC |
+|:-----------------------|:--------------------------------|:-----------------------------------|----------------:|
+| Isolation Buffer | Draw one cluster at a time and exclude its neighbors from later draws. | Use the same rule on the service-area adjacency graph. | 21.4 / 15.89 |
+| High Incidence Focus | Treat the 50 highest incidence ranks. | Treat the 29 highest annual incidence rates. | 50 / 29 |
+| 2×2 Blocking | Form 25 blocks of four. Assign two treatments at random per block. | Form 14 nearby groups using geography, rank and population. Treat about half in each group at random. | 50 / 27–31 |
+| Checkerboard | Treat alternating grid cells. | Visit the most connected clusters first. Assign each cluster to the arm with fewer assigned neighbors. | 50 / 27 |
+| Simple Random Sampling | Treat 50 of 100 at random. | Treat 29 of 58 at random. | 50 / 29 |
+
+<p class="fig-note">Budgets use queen neighbors. Decimal counts are averages across assignments.</p>
 
 ::: {.notes}
 - Use when asked whether designs had equal treatment budgets. These are comparisons of the specified designs, and the number treated is part of each design. Isolation Buffer treats about 21 clusters on the queen grid and about 16 of the North Carolina colleges. Most other rules treat 50 on the grid and about 29 in North Carolina. The North Carolina version of Checkerboard treats 27, and the blocking budget varies by year. An equal-cost comparison would need to hold the number treated fixed.
 
-<!-- II-B1 -->
+<!-- Chapter 3 lines 101–131, 412–439, 795–799 and 894–895. See also make_prelim_part2_backup_figures.R, B1. -->
 :::
 
 ## Backup &middot; Two additional designs vary saturation and balance {.backup-slide data-menu-title="B: Design variants" data-footer-part="Backup"}
