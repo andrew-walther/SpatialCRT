@@ -153,7 +153,7 @@ Department of Biostatistics, University of North Carolina at Chapel Hill<br/>
 <div class="agenda-rows" style="margin-top: 0.8em;">
 <div class="agenda-row"><span class="agenda-num">•</span><span class="agenda-name">Background</span><span>Cluster trials of places, spillover and dependence, and the North Carolina probation trials</span></div>
 <div class="agenda-row"><span class="agenda-num">•</span><span class="agenda-name">Methods</span><span>Neighbor definitions, assignment rules, the spatial lag model, and simulation</span></div>
-<div class="agenda-row"><span class="agenda-num">•</span><span class="agenda-name">Simulation Results</span><span>Mean error, treatment–exposure aliasing, and the risk from one assignment</span></div>
+<div class="agenda-row"><span class="agenda-num">•</span><span class="agenda-name">Simulation Results</span><span>Mean error, the risk from one assignment, and checkerboard exposure</span></div>
 <div class="agenda-row"><span class="agenda-num">•</span><span class="agenda-name">Application</span><span>Assigning North Carolina judicial districts and choosing a design</span></div>
 <div class="agenda-row"><span class="agenda-num">•</span><span class="agenda-name">Discussion</span><span>Take-home, limitations, and next steps</span></div>
 </div>
@@ -506,13 +506,13 @@ Expected MSE = squared bias + variance.
 <!-- Chapter 2 lines 724–754, 793–806 and 846–864. Saved assignment rank CSV. -->
 :::
 
-## In a checkerboard, treatment and spillover cannot be separated {data-menu-title="Aliasing" data-footer-part="Simulation Results"}
+## A design consideration: checkerboards expose every control {data-menu-title="Checkerboard exposure" data-footer-part="Simulation Results"}
 
 <img class="fig-full" src="../figures/fig_collinearity_grid.png" alt="Checkerboard with every control exposed and an assignment with unexposed controls" style="max-height: 650px;">
 
-<p>Every control borders a treated cluster and no two treated clusters share an edge. Under either spillover regime, the model cannot separate treatment from spillover.</p>
+<p>Every control borders a treated cluster, under either spillover regime. The treatment estimate then combines treatment and spillover (β − ψ). A trial that also needs a spillover estimate should keep some controls unexposed.</p>
 
-<p class="fig-note">The fitted treatment coefficient targets β − ψ. Without spatial dependence, BSS bias on the 3×4 grid was `r sub("^-", "−", f3(bss34_bias))` at ψ = `r co34$Psi` under either regime, close to −ψ (Chapter 2, line 863). The right panel shows controls-only spillover.</p>
+<p class="fig-note">Without spatial dependence, BSS bias on the 3×4 grid was `r sub("^-", "−", f3(bss34_bias))` at ψ = `r co34$Psi`, close to −ψ. The right panel shows controls-only spillover.</p>
 
 ::: {.notes}
 [1.25 min | running 15.5]
@@ -521,7 +521,7 @@ Expected MSE = squared bias + variance.
 
 - In the right panel, some controls border treated areas and some are farther away. That difference gives the model a way to estimate spillover separately. Either pattern is possible under simple random sampling.
 
-- Without dependence, the bias on the checkerboard is close to minus psi. Chapter 2 reports minus 0.463 at psi equal to one-half on the three-by-four grid. The squared bias explains most of the error in the two-by-four example on slide 13.
+- This is a property of the checkerboard to keep in mind, not a reason to set BSS aside. It matters when a trial needs the spillover effect itself. Without dependence, the bias on the checkerboard is close to minus psi. Chapter 2 reports minus 0.463 at psi equal to one-half on the three-by-four grid. The squared bias explains most of the error in the two-by-four example on slide 13.
 
 <!-- Chapter 2 lines 657–668, 863 and 1175–1206. The 3×4 example also matches the saved corrected summaries. -->
 :::
@@ -624,7 +624,7 @@ Before restricting assignments, check that exposure varies among controls.
 :::
 :::
 
-<div class="card amber" style="margin-top: 1.4em;"><strong>Check exposure before assigning districts.</strong> On the 2×4 and 3×4 grids, BSS gives checkerboards. Every control borders a treated cluster and no two treated clusters share an edge. Under either spillover regime, the model cannot separate treatment from spillover.</div>
+<div class="card amber" style="margin-top: 1.4em;"><strong>Check exposure before assigning districts.</strong> A checkerboard exposes every control, which ties the treatment estimate to spillover.</div>
 
 ::: {.notes}
 [1.25 min | running 22]
@@ -639,7 +639,13 @@ Before restricting assignments, check that exposure varies among controls.
 
 ## Match the assignment rule to where spillover is expected to reach {data-menu-title="Take-home" data-footer-part="Discussion"}
 
-<div class="take-home">Which assignment rule has lower average error depends on where spillover reaches.<br/>On the 2×4 and 3×4 BSS checkerboards, every control borders a treated cluster and no two treated clusters share an edge. Under either spillover regime, the model cannot separate treatment from spillover. β̂ targets <span style="white-space: nowrap;">β − ψ</span>.</div>
+<div class="take-home">
+<ul>
+<li>Which assignment rule has lower average error depends on where spillover reaches.</li>
+<li>In the 2×4 example with controls-only spillover and dependence, BSS avoided the largest single-assignment errors.</li>
+<li>Consideration: a checkerboard exposes every control, which means β̂ targets <span style="white-space: nowrap;">β − ψ</span>.</li>
+</ul>
+</div>
 
 ::: {.cards .two}
 ::: {.card}
@@ -663,7 +669,7 @@ SRS had lower average error throughout the study.
 
 - The result depends on both spillover and outcome dependence. When spillover reached controls only and outcomes were dependent, block stratification had lower average error on all three grids. The difference was small at the largest spillover strength on the rectangular grids. Without dependence, the comparison varied by grid. When spillover reached both arms, simple random sampling had lower mean error throughout the study.
 
-- On the rectangular grids, the checkerboards expose every control and no treated cluster. Under either regime the fitted treatment coefficient combines treatment and spillover as beta minus psi. For a study with one realized assignment, we would look at the average error, the high-error draws and whether the assignment gives us a way to separate the two effects.
+- One consideration goes with this guidance. On the rectangular grids, the checkerboards expose every control and no treated cluster. Under either regime the fitted treatment coefficient combines treatment and spillover as beta minus psi. For a study with one realized assignment, we would look at the average error, the high-error draws and whether the assignment gives us a way to separate the two effects.
 
 <!-- Chapter 2 lines 1069–1172 and saved assignment ranks. -->
 :::
@@ -674,7 +680,7 @@ SRS had lower average error throughout the study.
 ::: {.column width="50%"}
 ### Limitations
 - Small regular grids and binary rook exposure
-- On a checkerboard, every control borders a treated cluster and no two treated clusters share an edge. Under either spillover regime, the model cannot separate treatment from spillover.
+- Checkerboards expose every control (β̂ targets β − ψ)
 - One neighbor structure for dependence and spillover
 - No separate cluster random effect
 - A fixed range of ψ and ρ
