@@ -74,6 +74,12 @@ xp <- ggplot(exposure, aes(column, -row)) +
 save_slide_plot(xp, "spillover_regimes", 13, 4.8)
 
 # Assignment distributions ----
+# Match the result exhibits' slide regions, using the same scale for annotations
+# in both MSE panels and the one-assignment scatter.
+result_text <- theme(axis.text = element_text(size = 26),
+                     axis.title = element_text(size = 27),
+                     strip.text = element_text(size = 27, face = "bold"),
+                     legend.text = element_text(size = 26))
 d <- all_alloc %>%
   mutate(regime = factor(spill, levels = spill_labels, labels = regimes),
          dependence = factor(Rho, levels = c(.01, 0), labels = c("Dependence (ρ = 0.01)", "No dependence (ρ = 0)")))
@@ -88,8 +94,9 @@ for (regime_name in regimes) {
     geom_point(data = means, aes(y = SRS, shape = "SRS mean"), colour = "#9C4B00", size = 4.5) +
     facet_wrap(vars(dependence), scales = "free_y") +
     scale_shape_manual(NULL, values = c("BSS mean" = 18, "SRS mean" = 4)) +
-    labs(x = "Spillover effect ψ", y = "MSE of the treatment estimate")
-  save_slide_plot(plot, if (regime_name == regimes[1]) "mse_controls" else "mse_both", 13, 5.5)
+    labs(x = "Spillover effect ψ", y = "MSE of the treatment estimate") +
+    result_text
+  save_slide_plot(plot, if (regime_name == regimes[1]) "mse_controls" else "mse_both", 18, 6.5)
 }
 
 large <- subset(d, grid != "2x4")
@@ -153,6 +160,36 @@ risk_plot <- ggplot(risk, aes(MSE, 0)) +
   labs(x = "MSE of the treatment estimate (square-root scale)", y = NULL) +
   theme(panel.grid.major.y = element_blank())
 save_slide_plot(risk_plot, "risk_independent", 13, 5.6)
+
+# Assignment errors with dependence ----
+# Reuse the same saved 2×4 scenario and square-root scale as the shared figure.
+risk_dep <- subset(d, grid == "2x4" & regime == regimes[1] & Psi == 0.5 & Rho == 0.01) %>%
+  left_join(select(collin, grid, combo, collinear_CO), by = c("grid", "combo")) %>%
+  mutate(exposed = ifelse(collinear_CO, "Every control exposed", "At least one unexposed control"))
+stopifnot(nrow(risk_dep) == grid_info$n_alloc[grid_info$grid == "2x4"],
+          !anyDuplicated(risk_dep$combo), !anyNA(risk_dep$collinear_CO),
+          sum(risk_dep$is_BSS) == grid_info$n_bss[grid_info$grid == "2x4"],
+          all(risk_dep$collinear_CO[risk_dep$is_BSS]),
+          !risk_dep$collinear_CO[which.max(risk_dep$MSE)])
+risk_dep_plot <- ggplot(risk_dep, aes(MSE, 0)) +
+  geom_vline(data = data.frame(MSE = mean(risk_dep$MSE)),
+             aes(xintercept = MSE, linetype = "SRS mean"),
+             colour = "#5B6675", linewidth = 1) +
+  geom_point(data = subset(risk_dep, !is_BSS), aes(colour = exposed),
+             position = position_jitter(width = 0, height = 0.18, seed = 10),
+             size = 4.2, alpha = 0.82) +
+  geom_point(data = subset(risk_dep, is_BSS), aes(shape = "BSS assignments"),
+             size = 5.7, fill = navy, colour = navy) +
+  scale_x_sqrt(limits = c(0, NA), breaks = c(0, 0.1, 0.25, 0.5, 1, 1.5, 2, 2.5)) +
+  scale_y_continuous(limits = c(-0.27, 0.27), breaks = NULL) +
+  scale_shape_manual(NULL, values = c("BSS assignments" = 23)) +
+  scale_linetype_manual(NULL, values = c("SRS mean" = "dashed")) +
+  scale_colour_manual(NULL, values = c("Every control exposed" = "#8A9099",
+                                       "At least one unexposed control" = "#0072B2")) +
+  labs(x = "MSE of the intervention effect (square-root scale)", y = NULL) +
+  result_text +
+  theme(panel.grid.major.y = element_blank(), legend.box = "horizontal")
+save_slide_plot(risk_dep_plot, "risk_dependence", 18, 6.6)
 
 # Neighbor-weight illustration. The same two districts and five subjects are
 # used as in the weight schematic for the conference and prelim decks.

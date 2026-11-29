@@ -105,7 +105,17 @@ stopifnot(nrow(both_scenarios) == 24L, all(both_scenarios$SRS_mean < both_scenar
 alpha_true <- as.numeric(sub(".*_A([^_]+)_.*", "\\1", reference)) / 10
 stopifnot(alpha_true == 0.2)
 bss_exposure <- subset(collin, is_BSS)
-stopifnot(all(bss_exposure$collinear_CO[bss_exposure$grid %in% c("2x4", "3x4")]),
+rectangular_exposure <- subset(bss_exposure, grid %in% c("2x4", "3x4"))
+rectangular_ranks <- subset(rank_tab, grid %in% c("2x4", "3x4"))
+bss_by_regime <- merge(subset(rectangular_ranks, spill == CO),
+                       subset(rectangular_ranks, spill == CI), by = c("grid", "Psi", "Rho"))
+bss34_bias <- scenario(summary_tab, "3x4", CO, 0)$BSS_bias
+bss34_bias_both <- scenario(summary_tab, "3x4", CI, 0)$BSS_bias
+stopifnot(nrow(rectangular_exposure) == 4L, nrow(bss_by_regime) == 16L,
+          all(abs(bss_by_regime$BSS_mean.x - bss_by_regime$BSS_mean.y) < 1e-7),
+          all(rectangular_exposure$collinear_CO & rectangular_exposure$collinear_CI),
+          identical(f3(bss34_bias), f3(bss34_bias_both)),
+          f3(bss34_bias) == "-0.463",
           sum(bss_exposure$collinear_CO[bss_exposure$grid == "3x3"]) == 1L,
           co_ind$BSS_max == co_ind$SRS_max,
           is.finite(rhohat_med))
@@ -451,7 +461,7 @@ Expected MSE = squared bias + variance.
 
 ## BSS lowers mean error with control-only spillover and dependence {data-menu-title="Controls-only results" data-footer-part="Simulation Results"}
 
-<img class="fig-full" src="../figures/standalone_mse_controls.png" alt="Treatment MSE across SRS assignments and both design means, control-only spillover" style="max-height: 520px;">
+<img class="fig-full" src="../figures/standalone_mse_controls.png" alt="Treatment MSE across SRS assignments and both design means, control-only spillover" style="max-height: 610px;">
 
 <p class="fig-note">Boxes show the SRS assignment distribution. ◆ BSS mean, × SRS mean. Panels use different vertical scales. The numbers below use ψ = `r co_ind$Psi`.</p>
 
@@ -467,28 +477,28 @@ Expected MSE = squared bias + variance.
 
 - In the left panel, with generating dependence, the diamond is lower than the cross at each spillover strength. At psi equal to `r co_dep$Psi`, the respective MSEs are `r f3(co_dep$BSS_mean)` and `r f3(co_dep$SRS_mean)`. At the strongest spillover shown, the means nearly meet. The right panel has no dependence. There the SRS mean is lower.
 
-- We can explain much of the right panel by splitting the assignments at this first spillover setting. Of the `r n24` eligible draws, `r sum(!i7_exposed)` leave at least one control unexposed. Their errors are close to zero. The remaining `r sum(i7_exposed)` expose every control and have MSE from `r f2(i7_all_exposed[1])` to `r f2(i7_all_exposed[2])`. Both BSS assignments are in that second group. That split is about the realized exposure pattern, and we will see its effect on the fitted coefficient in a moment.
+- We can explain much of the right panel by splitting the assignments at this first spillover setting. Of the `r n24` eligible draws, `r sum(!i7_exposed)` leave at least one control unexposed. Their errors are close to zero. The remaining `r sum(i7_exposed)` expose every control and have MSE from `r f2(i7_all_exposed[1])` to `r f2(i7_all_exposed[2])`. Both BSS assignments are in that second group. We will use those exposure patterns to explain what the treatment coefficient estimates.
 
 <!-- Chapter 2 lines 724–754. Rook classification and saved per-assignment CSV joined by assignment index. -->
 :::
 
 ## SRS lowers mean error with spillover into both arms {data-menu-title="Both-arms results" data-footer-part="Simulation Results"}
 
-<img class="fig-full" src="../figures/standalone_mse_both.png" alt="Treatment MSE across SRS assignments and both design means, spillover into both arms" style="max-height: 555px;">
+<img class="fig-full" src="../figures/standalone_mse_both.png" alt="Treatment MSE across SRS assignments and both design means, spillover into both arms" style="max-height: 630px;">
 
 <p class="fig-note">Boxes show the SRS assignment distribution. ◆ BSS mean, × SRS mean. Panels use different vertical scales. The numbers below use ψ = `r co_ind$Psi`.</p>
 
 - With dependence (ρ = `r ci_dep$Rho`): SRS `r f3(ci_dep$SRS_mean)`, BSS `r f3(ci_dep$BSS_mean)`.
 - Without dependence (ρ = `r ci_ind$Rho`): SRS `r f3(ci_ind$SRS_mean)`, BSS `r f3(ci_ind$BSS_mean)`.
 
-<p class="fig-note">Checkerboards leave treated clusters without treated rook neighbors. Their exposure is the same under both spillover regimes.</p>
+<p class="fig-note">The checkerboard exposure pattern is the same under either spillover regime.</p>
 
 ::: {.notes}
 [1.25 min | running 14.25]
 
 - The axes and symbols are the same, but spillover can now reach both arms. Compare the diamonds and crosses at the same value of psi. The SRS mean is lower in both panels. That pattern holds over the spillover settings on this grid and on the two larger grids.
 
-- The BSS diamonds are identical to those on the last slide. In a checkerboard, treated districts do not have treated rook neighbors. Allowing those districts to receive spillover therefore does not change their exposure. Some SRS assignments put treated districts next to treated districts. That can add exposure variation within the treated arm and changes what the model can estimate.
+- The BSS diamonds are the same as on the previous slide because the exposure pattern is the same under either regime. Some SRS assignments put two treated districts next to each other. When spillover can reach treated districts, that adds exposure variation within the treated arm.
 
 - The means and the extremes can give different impressions. In the dependence example, the largest SRS MSE was `r f2(ci_risk$SRS_max)`, against `r f2(ci_risk$BSS_max)` for BSS. SRS has lower average error here, even though it includes a draw with a larger error than either checkerboard.
 - The width of the boxes does not determine which mean is lower. Some assignments have errors well above the middle half of the SRS distribution. Follow the crosses for the design-average comparison and use the box and the outliers to see what an individual trial could draw.
@@ -496,28 +506,29 @@ Expected MSE = squared bias + variance.
 <!-- Chapter 2 lines 724–754, 793–806 and 846–864. Saved assignment rank CSV. -->
 :::
 
-## Control-only spillover can make treatment and exposure inseparable {data-menu-title="Aliasing" data-footer-part="Simulation Results"}
+## In a checkerboard, treatment and spillover cannot be separated {data-menu-title="Aliasing" data-footer-part="Simulation Results"}
 
 <img class="fig-full" src="../figures/fig_collinearity_grid.png" alt="Checkerboard with every control exposed and an assignment with unexposed controls" style="max-height: 650px;">
 
+<p>Every control borders a treated cluster and no two treated clusters share an edge. Under either spillover regime, the model cannot separate treatment from spillover.</p>
 
-<p class="fig-note">Every control exposed: exposure = 1 − treatment.</p>
+<p class="fig-note">The fitted treatment coefficient targets β − ψ. Without spatial dependence, BSS bias on the 3×4 grid was `r sub("^-", "−", f3(bss34_bias))` at ψ = `r co34$Psi` under either regime, close to −ψ (Chapter 2, line 863). The right panel shows controls-only spillover.</p>
 
 ::: {.notes}
 [1.25 min | running 15.5]
 
-- The left panel shows a checkerboard. Read x as own treatment and z as exposure. Every treated area has x equal to one and z equal to zero. Every control has x equal to zero and z equal to one. That gives z equal to one minus x. In the equation, substituting one minus x for z produces an intercept of alpha plus psi and a coefficient of beta minus psi. A separate treatment and spillover effect cannot be recovered from this assignment.
+- Look at the checkerboard on the left. Every control borders a treated cluster, and no two treated clusters share an edge. That gives exposure to every control and zero exposure to the treated clusters, under either spillover regime. In the model, z is one minus x. Substituting that in the equation gives alpha plus psi for the intercept and beta minus psi for treatment. The model can estimate the combined coefficient, but it cannot tell the treatment and spillover effects apart.
 
-- Compare the right panel, where treated areas sit together. Some controls touch a treated area and some are farther away. The different z values among controls give the model a contrast for estimating spillover. The SRS rule can produce that pattern or the one on the left. The two checkerboards on this rectangular grid both have full control exposure.
+- In the right panel, some controls border treated areas and some are farther away. That difference gives the model a way to estimate spillover separately. Either pattern is possible under simple random sampling.
 
-- With no dependence, the bias for the aliased group is close to minus psi. At psi equal to `r co_ind$Psi`, the square of that bias explains why the high-error group lies near a quarter. With dependence the finite-sample bias need not be exactly minus psi. The identification problem remains.
+- Without dependence, the bias on the checkerboard is close to minus psi. Chapter 2 reports minus 0.463 at psi equal to one-half on the three-by-four grid. The squared bias explains most of the error in the two-by-four example on slide 13.
 
-<!-- Chapter 2 lines 657–668 and 1175–1206; saved scenarios and rook list. -->
+<!-- Chapter 2 lines 657–668, 863 and 1175–1206. The 3×4 example also matches the saved corrected summaries. -->
 :::
 
 ## With dependence, BSS avoided the largest errors on the 2×4 grid {data-menu-title="Largest errors" data-footer-part="Simulation Results"}
 
-<img class="fig-full" src="../figures/fig_risk_2x4_exposure.png" alt="Assignment errors under control-only spillover with dependence" style="max-height: 525px;">
+<img class="fig-full" src="../figures/standalone_risk_dependence.png" alt="Assignment errors under control-only spillover with dependence" style="max-height: 640px;">
 
 <p class="fig-note">2×4 grid, controls-only spillover, ψ = `r co_dep$Psi`, ρ = `r co_dep$Rho`. Each point is one assignment. The horizontal axis uses a square-root scale.</p>
 
@@ -613,14 +624,14 @@ Before restricting assignments, check that exposure varies among controls.
 :::
 :::
 
-<div class="card amber" style="margin-top: 1.4em;"><strong>Check exposure before assigning districts.</strong> On the 2×4 and 3×4 grids every BSS assignment exposes every control. Under controls-only spillover the fitted treatment coefficient targets β − ψ.</div>
+<div class="card amber" style="margin-top: 1.4em;"><strong>Check exposure before assigning districts.</strong> On the 2×4 and 3×4 grids, BSS gives checkerboards. Every control borders a treated cluster and no two treated clusters share an edge. Under either spillover regime, the model cannot separate treatment from spillover.</div>
 
 ::: {.notes}
 [1.25 min | running 22]
 
 - For the probation trials, the first question is where the program is likely to spread. If untreated districts mainly learn from nearby intervention districts, and the districts also share courts or providers, the controls-only scenario with dependence is the closer comparison. We would consider BSS within the divisions with that expectation. If treated districts also benefit from one another’s training, the simulations support SRS as the starting point.
 
-- The third card gives a separate criterion. If the trial needs a treatment effect and a spillover effect, its assignment should leave exposure variation among controls. On the two rectangular grids, every BSS assignment exposes every control. Under controls-only spillover, the fitted treatment coefficient then estimates beta minus psi. That can still give a smaller error in some simulated comparisons, but it cannot distinguish the two effects. For the proposed trial, we would screen allowable assignments for exposure variation and then compare the spread of error among those that remain.
+- The third card gives a separate criterion. If the trial needs a treatment effect and a spillover effect, its assignment should leave exposure variation among controls. On the two rectangular grids BSS gives the checkerboards we saw earlier. Under either spillover regime the fitted treatment coefficient combines the two effects. For the proposed trial, we would screen allowable assignments for exposure variation and then compare the spread of error among those that remain.
 - These cards address design before recruitment. We would write the exposure rule and the target effect into the trial protocol, then simulate candidate assignments using the proposed units and network. That check would let the team see the trade-off before the actual random draw.
 
 <!-- Sources: Chapter 2 lines 997–1015 and 1173–1277. Saved 2×4 assignment results. -->
@@ -628,7 +639,7 @@ Before restricting assignments, check that exposure varies among controls.
 
 ## Match the assignment rule to where spillover is expected to reach {data-menu-title="Take-home" data-footer-part="Discussion"}
 
-<div class="take-home">On these grids, where spillover reaches changes which assignment rule has lower average error.<br/>On the 2×4 and 3×4 grids, BSS exposes every control. Under controls-only spillover, β̂ targets β − ψ.</div>
+<div class="take-home">Which assignment rule has lower average error depends on where spillover reaches.<br/>On the 2×4 and 3×4 BSS checkerboards, every control borders a treated cluster and no two treated clusters share an edge. Under either spillover regime, the model cannot separate treatment from spillover. β̂ targets <span style="white-space: nowrap;">β − ψ</span>.</div>
 
 ::: {.cards .two}
 ::: {.card}
@@ -652,18 +663,18 @@ SRS had lower average error throughout the study.
 
 - The result depends on both spillover and outcome dependence. When spillover reached controls only and outcomes were dependent, block stratification had lower average error on all three grids. The difference was small at the largest spillover strength on the rectangular grids. Without dependence, the comparison varied by grid. When spillover reached both arms, simple random sampling had lower mean error throughout the study.
 
-- The distinction between average error and identification carries through the recommendation. All BSS assignments on the rectangular grids expose every control. In the controls-only regime they identify beta minus psi. An assignment rule can reduce the chance of a very high error under a particular scenario and still leave the treatment and spillover effects inseparable. For a study with one realized assignment, we would look at the expected error, the high-error draws, and the exposure contrasts each design permits. Those are different criteria and can favor different choices.
+- On the rectangular grids, the checkerboards expose every control and no treated cluster. Under either regime the fitted treatment coefficient combines treatment and spillover as beta minus psi. For a study with one realized assignment, we would look at the average error, the high-error draws and whether the assignment gives us a way to separate the two effects.
 
 <!-- Chapter 2 lines 1069–1172 and saved assignment ranks. -->
 :::
 
-## Small grids and binary exposure limit the guidance; irregular maps and incidence come next {data-menu-title="Limitations and next steps" data-footer-part="Discussion"}
+## Small grids and binary exposure limit the guidance {data-menu-title="Limitations and next steps" data-footer-part="Discussion"}
 
 ::: {.columns}
 ::: {.column width="50%"}
 ### Limitations
 - Small regular grids and binary rook exposure
-- Treatment and exposure can be collinear under controls-only spillover
+- On a checkerboard, every control borders a treated cluster and no two treated clusters share an edge. Under either spillover regime, the model cannot separate treatment from spillover.
 - One neighbor structure for dependence and spillover
 - No separate cluster random effect
 - A fixed range of ψ and ρ
@@ -805,11 +816,11 @@ knitr::kable(subset(summary_tab, grid == "2x4" & spill == CI,
 
 ## Backup &middot; Collinear assignments carry bias of about −ψ {.backup-slide data-menu-title="B: Aliasing and bias" data-footer-part="Backup"}
 
-When every control is exposed, $z_i=1-x_i$ and the linear predictor identifies only $\alpha+\psi$ and $\beta-\psi$.
+In a checkerboard under either spillover regime, $z_i=1-x_i$ and the linear predictor identifies only $\alpha+\psi$ and $\beta-\psi$.
 
 | Assignment pattern | Treatment bias in the simulation |
 |---|---|
-| Collinear under controls-only spillover, no dependence | About $-\psi$, or 50–80% of $\beta$ in magnitude |
+| Checkerboard under either regime, no dependence | About $-\psi$, or 50–80% of $\beta$ in magnitude |
 | Identifiable 2×4 both-arms comparison | About 1–3% of $\beta$ in magnitude |
 
 ::: {.notes}

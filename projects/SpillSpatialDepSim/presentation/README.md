@@ -12,7 +12,7 @@ Press **S** in the rendered HTML to open speaker view.
 
 ```sh
 PATH="$HOME/Library/TinyTeX/bin/universal-darwin:$PATH" \
-  /Applications/RStudio.app/Contents/Resources/app/quarto/bin/quarto render spillover_lin_talk.qmd
+  /Applications/RStudio.app/Contents/Resources/app/quarto/bin/quarto render spillover_talk.qmd
 ```
 
 The talk folders use the shared `figures/`, `theme/`, and `tools/` at this
@@ -24,4 +24,6 @@ The standalone's setup also checks the control-exposure split from the saved
 `Rscript presentation/tools/make_standalone_review_figures.R` from the project
 root to regenerate its updated figures from the saved results and cached
 county boundaries. The [fix report](standalone/reviews/2026-11-28-fix-report.md)
-records the revised timing and figure checks.
+records the timing and the saved result sources. The
+[second fix report](standalone/reviews/2026-11-28-fix2-report.md) covers the
+larger MSE plots and the checkerboard explanation for both spillover regimes.
