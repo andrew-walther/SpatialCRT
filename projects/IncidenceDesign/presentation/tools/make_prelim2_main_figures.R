@@ -195,7 +195,7 @@ stopifnot(all(reached_n80$lo <= reached_n80$mean_colleges),
           all(reached_n80$hi >= reached_n80$mean_colleges),
           identical(range(reached_n80$mean_colleges[reached_n80$Regime == "both"]), c(35, 37)),
           identical(range(reached_n80$mean_colleges[reached_n80$Regime == "control_only"]), c(28, 32)))
-panel_labels <- c(both = "Both arms · β = 1", control_only = "Controls only · β = 1.5")
+panel_labels <- c(both = "Both arms (β = 1)", control_only = "Control only (β = 1.5)")
 n80_plot <- ggplot(n80, aes(mean_colleges, Design, fill = threshold)) +
   geom_col(width = 0.70, orientation = "y") +
   geom_vline(xintercept = 58, linetype = "dashed", colour = "#5D6872", linewidth = 0.5) +

@@ -616,13 +616,15 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 <!-- Chapter 3 lines 499–552; downside_by_design.csv. -->
 :::
 
-## Recruitment and spillover determine how many colleges a trial needs {data-menu-title="Power" data-footer-part="Case Study"}
+## Participation and spillover regime determine how many colleges are needed {data-menu-title="Power" data-footer-part="Case Study"}
 
-<img src="../figures/prelim2_main_colleges_needed.png" alt="Colleges needed for 80% power under two spillover regimes and selected effects" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:705px!important;object-fit:contain">
+<img src="../figures/prelim2_main_colleges_needed.png" alt="Colleges needed for 80% power under two spillover regimes and selected effects" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:560px!important;object-fit:contain">
 
-<p class="fig-note">Parentheses give the number of years out of four in which all 58 colleges fell short.</p>
+<p class="fig-note">Numbers in parentheses give the years, out of four, in which all 58 colleges did not reach 80% power.</p>
 
 - At β = 1 under control only spillover, power with all `r n_colleges` colleges was `r power_srs` for SRS and `r power_guided` for guided saturation. Neither reached 80%.
+
+- At β = 1.5 under control only spillover, guided saturation needed `r ceiling(n80_co$N80_Tdf_Mean[n80_co$Design_ID == 8L])` colleges for 80% power and SRS needed `r ceiling(n80_co$N80_Tdf_Mean[n80_co$Design_ID == 9L])`.
 
 ::: {.notes}
 [1.25 min | running 17]
