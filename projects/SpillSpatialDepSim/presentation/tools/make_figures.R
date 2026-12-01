@@ -10,6 +10,8 @@
 #   Rscript presentation/tools/make_figures.R
 # To rebuild only the prelim additions without touching older figures or maps:
 #   Rscript presentation/tools/make_figures.R --prelim-only
+# To rebuild only named figures (comma-separated file names):
+#   Rscript presentation/tools/make_figures.R --only=fig_places.png
 # Inputs are read through presentation/tools/load_results.R (read-only).
 # Outputs go to presentation/figures/. Figures carry no titles or notes; the
 # slide title carries the claim. Sizes are for a 1920x1080 slide.
@@ -19,6 +21,9 @@ source("presentation/tools/load_results.R")
 
 out_dir <- "presentation/figures"
 prelim_only <- "--prelim-only" %in% commandArgs(trailingOnly = TRUE)
+# --only=a.png,b.png writes just those files; every other save_png() call is skipped.
+only_arg <- grep("^--only=", commandArgs(trailingOnly = TRUE), value = TRUE)
+only_files <- if (length(only_arg)) strsplit(sub("^--only=", "", only_arg), ",")[[1]] else character(0)
 navy <- "#13294B"; carolina <- "#4B9CD3"; gray <- "#7D8590"; light <- "#E1E5EA"
 design_cols <- c("Simple random sampling" = gray, "Block stratified sampling" = navy)
 
@@ -28,6 +33,7 @@ design_cols <- c("Simple random sampling" = gray, "Block stratified sampling" = 
 save_png <- function(p, file, w, h) {
   path <- file.path(out_dir, file)
   if (prelim_only) return(invisible(path))
+  if (length(only_files) && !file %in% only_files) return(invisible(path))
   ggsave(path, p, width = w, height = h, dpi = 150, bg = "white", device = ragg::agg_png)
   invisible(path)
 }
@@ -242,7 +248,12 @@ arm_fill <- c("Intervention" = navy, "Control" = light)
 
 # 9: a region of nine areas, four treated, arrows from treated into neighbouring controls
 g9 <- grid_cells(3, 3) %>% mutate(arm = ifelse(id %in% c(1, 3, 5, 7), "Intervention area", "Control area"))
-arrows9 <- data.frame(x = c(1, 2, 2, 1), y = c(-1, -2, -2, -3), dx = c(1, 0, 1, 0), dy = c(0, 1, 0, 1)) %>%
+# One arrow from each treated area into every rook (edge) neighbour that is a
+# control, i.e. every route by which binary rook spillover could reach a control.
+arrows9 <- do.call(rbind, lapply(which(g9$arm == "Intervention area"), function(i) {
+  nb <- which(abs(g9$r - g9$r[i]) + abs(g9$c - g9$c[i]) == 1 & g9$arm == "Control area")
+  data.frame(x = g9$px[i], y = g9$py[i], dx = g9$px[nb] - g9$px[i], dy = g9$py[nb] - g9$py[i])
+})) %>%
   mutate(x0 = x + 0.25 * dx, y0 = y + 0.25 * dy, x1 = x + 0.8 * dx, y1 = y + 0.8 * dy)
 p9 <- ggplot() + geom_tile(data = g9, aes(px, py, fill = arm), colour = "white", linewidth = 3) +
   geom_segment(data = arrows9, aes(x = x0, y = y0, xend = x1, yend = y1, colour = "Possible spillover"),
@@ -343,6 +354,7 @@ if (!cairo_ok) message("Cairo PDF is unavailable. Using the macOS Quartz PDF dev
 save_prelim <- function(stem, draw, w, h) {
   pdf_path <- file.path(out_dir, paste0(stem, ".pdf"))
   png_path <- file.path(out_dir, paste0(stem, ".png"))
+  if (length(only_files) && !basename(png_path) %in% only_files) return(invisible(png_path))
   if (cairo_ok) {
     grDevices::cairo_pdf(pdf_path, width = w, height = h)
   } else {

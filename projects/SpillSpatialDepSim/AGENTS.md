@@ -86,6 +86,8 @@ notes run about 24 minutes and the weight-scale discussion is in backup. See
 checks. The second revision explains why rectangular checkerboards alias
 treatment and spillover under either regime and redraws the MSE exhibits at
 slide size. See `presentation/standalone/reviews/2026-11-28-fix2-report.md`.
+The standalone simulation slide now shows replications nested within allocations
+and defines allocation-level MSE against the true treatment coefficient.
 The earlier drafts are under `presentation/archive/`.
 
 ### Post-publication review (`review/`, 2026-10-22)

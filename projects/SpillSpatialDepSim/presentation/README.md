@@ -27,3 +27,8 @@ county boundaries. The [fix report](standalone/reviews/2026-11-28-fix-report.md)
 records the timing and the saved result sources. The
 [second fix report](standalone/reviews/2026-11-28-fix2-report.md) covers the
 larger MSE plots and the checkerboard explanation for both spillover regimes.
+
+The standalone simulation slide uses a nested flowchart to show replication
+within each allocation and how allocation-level MSE is compared across designs.
+Edit the flowchart and equation in the standalone Quarto source. Its layout is
+in `standalone/theme/deck.css`.

@@ -148,47 +148,51 @@ Department of Biostatistics, University of North Carolina at Chapel Hill<br/>
 <!-- Chapter 2 introduction and published paper title. -->
 :::
 
-## Outline {data-menu-title="Outline" data-footer-part=""}
+## Agenda {#outline data-menu-title="Agenda" data-footer-part=""}
 
 <div class="agenda-rows" style="margin-top: 0.8em;">
-<div class="agenda-row"><span class="agenda-num">•</span><span class="agenda-name">Background</span><span>Cluster trials of places, spillover and dependence, and the North Carolina probation trials</span></div>
-<div class="agenda-row"><span class="agenda-num">•</span><span class="agenda-name">Methods</span><span>Neighbor definitions, assignment rules, the spatial lag model, and simulation</span></div>
-<div class="agenda-row"><span class="agenda-num">•</span><span class="agenda-name">Simulation Results</span><span>Mean error, the risk from one assignment, and checkerboard exposure</span></div>
-<div class="agenda-row"><span class="agenda-num">•</span><span class="agenda-name">Application</span><span>Assigning North Carolina judicial districts and choosing a design</span></div>
-<div class="agenda-row"><span class="agenda-num">•</span><span class="agenda-name">Discussion</span><span>Take-home, limitations, and next steps</span></div>
+<div class="agenda-row"><span class="agenda-num">•</span><span class="agenda-name">Background</span><span>Cluster trials of places, spillover and spatial dependence, and the NC probation studies</span></div>
+<div class="agenda-row"><span class="agenda-num">•</span><span class="agenda-name">Methods</span><span>Neighbor definitions, treatment assignment rules, spatial lag model, and simulation setup</span></div>
+<div class="agenda-row"><span class="agenda-num">•</span><span class="agenda-name">Results</span><span>Average estimation error, treatment allocation risk, and treatment exposure by design</span></div>
+<div class="agenda-row"><span class="agenda-num">•</span><span class="agenda-name">Application</span><span>Assigning North Carolina judicial districts and design recommendation</span></div>
+<div class="agenda-row"><span class="agenda-num">•</span><span class="agenda-name">Discussion</span><span>Takeaways, limitations, and future work</span></div>
 </div>
 
 ::: {.notes}
 [0.5 min | running 1]
 
-- I will start with the North Carolina probation trials that motivated the question. Then I will define the two ways that nearby districts can be related, and explain how we assign districts in the simulations. The results first show the average error across possible assignments. We then look at individual assignments and ask what happens when a trial draws an unfavorable one. I will finish by returning to the probation trials and the information their teams would need before choosing a design.
+- I'll start with background on cluster trials that assign whole areas to a treatment, the two ways neighboring areas can be related, spillover and spatial dependence, and the North Carolina probation studies that motivated this work. In the methods, I'll define neighbors, the two treatment assignment rules we compare, the spatial lag model and the simulation setup. The results look first at average estimation error, then at the risk of drawing a poor allocation, and then at which clusters each design exposes to spillover. After that I'll apply block stratified sampling to the North Carolina judicial districts and close with takeaways, limitations and future work.
 
 <!--  -->
 :::
 
-## Trials of community programs assign whole areas {data-menu-title="Cluster randomization" data-footer-part="Background"}
+## Trials of community programs assign whole areas to a treatment {#trials-of-community-programs-assign-whole-areas data-menu-title="Cluster randomization" data-footer-part="Background"}
 
-<img class="fig-full" src="../figures/fig_places.png" alt="Nine areas and their treated neighbors" style="max-height: 530px;">
-
-::: {.cards .two}
+::: {.columns style="align-items: center;"}
+::: {.column width="48%"}
+<img class="fig-full" src="../figures/fig_places.png" alt="Nine areas and their treated neighbors" style="max-height: 780px;">
+:::
+::: {.column width="50%"}
 ::: {.card}
 <h3>Why clusters</h3>
 
 The program is delivered to an area. Individual assignments could mix the intervention and usual supervision.
 :::
-::: {.card .navy}
+
+::: {.card .navy style="margin-top: 0.8em;"}
 <h3>Cluster randomized trial (CRT)</h3>
 
-Whole areas are assigned to intervention or control.
+Whole areas are randomized to intervention or control. Outcomes can still be measured for individuals.
+:::
 :::
 :::
 
 ::: {.notes}
 [1 min | running 2]
 
-- Consider a program that changes how probation officers supervise people. An office or district can adopt the program, while another district continues usual practice. The district is the unit assigned to treatment. We can still measure outcomes for the individuals served by those districts. A trial that assigns groups in this way is a cluster randomized trial.
+- Consider a program that changes how probation officers supervise people. One district can adopt the program while a neighboring district keeps usual supervision. The district, not the person, is the unit we assign to treatment, although we still measure outcomes for the people each district serves. A trial that assigns whole groups this way is a cluster randomized trial.
 
-- Look at the small map. Dark areas receive the intervention and light areas remain controls. The arrows show possible routes by which a program could reach across the arms. An officer might share a practice with a colleague in the next district, or a provider might serve people from both. Randomizing districts gives us a way to compare the programs, but the outcomes of controls can then depend on which districts receive treatment. We need an assignment and an analysis that let us distinguish the program’s own effect from the effect of being near a treated district.
+- On the map, the dark areas receive the intervention and the light areas are controls. The arrows show how the program could reach across arms: an officer might share a new practice with a colleague in the next district, or one treatment provider might serve people from both. Randomizing districts lets us compare the two arms, but a control district's outcomes can then depend on which of its neighbors were treated. The design and the analysis both need to separate the program's own effect from the effect of being next to a treated district.
 
 <!-- Source: Chapter 2 lines 106–124 and 214–241. -->
 :::
@@ -199,20 +203,22 @@ Whole areas are assigned to intervention or control.
 
 ::: {.cards .two}
 ::: {.card}
-<h3>Spillover</h3>
+<h3>Spillover ($\psi$)</h3>
 
 Bed-net protection and school deworming extended beyond treated clusters.
+
+$\psi$ is the added effect of exposure to at least one treated neighbor.
 :::
 ::: {.card .navy}
-<h3>Spatial dependence</h3>
+<h3>Spatial dependence ($\rho$)</h3>
 
 Neighboring areas can share providers, courts, and labor markets.
+
+$\rho$ scales the contribution of neighboring outcomes in the spatial lag model.
 :::
 :::
 
 <p class="src">Binka et al., 1998. Miguel and Kremer, 2004. Tobler, 1970.</p>
-
-<p class="fig-note">ψ measures spillover from treated neighbors. ρ measures dependence among neighboring outcomes.</p>
 
 ::: {.notes}
 [1 min | running 3]
@@ -426,35 +432,96 @@ $\rho$ scales the average of subject outcomes in rook-neighboring districts in t
 <!-- Chapter 2 lines 441–526 and archived I.5. -->
 :::
 
-## We simulate every balanced assignment on three small grids {data-menu-title="Simulation procedure" data-footer-part="Methods"}
+## Simulation shows how each assignment rule estimates the treatment effect {#we-simulate-every-balanced-assignment-on-three-small-grids .simulation-slide data-menu-title="Simulation procedure" data-footer-part="Methods"}
 
-<img class="fig-full" src="../figures/fig_simulation_algorithm.png" alt="Steps from enumerating balanced assignments to summarizing fitted errors" style="max-height: 560px;">
+::::: {.sim-flow}
+:::: {.sim-row}
+::: {.sim-node}
+<h3>Choose a scenario</h3>
 
-::: {.cards .three}
-::: {.card}
-<h3>Generating parameters</h3>
-
-α = `r alpha_true`, β = `r f1(beta_true)`. ψ = `r paste(sort(unique(rank_tab$Psi)), collapse = ', ')`. ρ = `r co_ind$Rho` or `r co_dep$Rho`.
+Grid, spillover regime, $\psi$ and $\rho$
 :::
+
+<div class="sim-arrow" aria-hidden="true">→</div>
+
+::: {.sim-node}
+<h3>Enumerate balanced allocations</h3>
+
+Mark the block-stratified subset.
+
+<div class="sim-maps" role="img" aria-label="Two balanced 2 by 4 allocations. Dark cells are treated. The outlined checkerboard belongs to the block-stratified subset.">
+  <div class="sim-map" aria-hidden="true"><i class="treated"></i><i class="treated"></i><i></i><i></i><i class="treated"></i><i></i><i class="treated"></i><i></i></div>
+  <div class="sim-map sim-bss" aria-hidden="true"><i class="treated"></i><i></i><i class="treated"></i><i></i><i></i><i class="treated"></i><i></i><i class="treated"></i></div>
+</div>
+:::
+::::
+
+:::: {.sim-loop}
+<h3>For each balanced allocation <em>a</em></h3>
+
+::: {.sim-row}
+<div class="sim-replication">
+<h4>For each replication <em>r</em></h4>
+<div class="sim-node">
+<p>Simulate outcomes and fit the spatial lag model</p>
+<p>$Y_{a,r} \longrightarrow \widehat{\beta}_{a,r}$</p>
+</div>
+</div>
+
+<div class="sim-arrow" aria-hidden="true">→</div>
+
+<div class="sim-node">
+<h4>Calculate error for the allocation</h4>
+<p>$\widehat{\beta}_{a,1}, \ldots, \widehat{\beta}_{a,R} \longrightarrow \widehat{\mathrm{MSE}}_{a}$</p>
+<p>Also compute bias and variance.</p>
+</div>
+:::
+::::
+
+<div class="sim-arrow" aria-hidden="true">↓</div>
+
+::: {.sim-node}
+<h3>Compare the assignment rules</h3>
+
+Summarize MSE and bias for SRS (all balanced allocations) and BSS (the block-stratified subset).
+:::
+:::::
+
+:::: {.cards .three .sim-callouts}
+::: {.card}
+<h3>Simulation parameters</h3>
+
+- $\alpha$ (intercept) = `r alpha_true`
+- $\beta$ (treatment effect) = `r f1(beta_true)`
+- $\psi$ (spillover effect) = `r paste(sort(unique(rank_tab$Psi)), collapse = ', ')`
+- $\rho$ (spatial dependence) = `r co_ind$Rho` or `r co_dep$Rho`
+:::
+
 ::: {.card .navy}
 <h3>Replications</h3>
 
-`r reps_small` per assignment on each smaller grid and `r reps_large` on the largest. About `r round(n_subjects/n_clusters)` subjects per cluster.
+10-50 per allocation depending on grid size
 :::
-::: {.card}
-<h3>Error</h3>
 
-Expected MSE = squared bias + variance.
+::: {.card .sim-error}
+<h3>Error Estimation</h3>
+
+$$
+\widehat{\mathrm{MSE}}_{a}
+= \frac{1}{R}\,\sum\limits_{r=1}^{R}
+  \left(\widehat{\beta}_{a,r}-\beta\right)^2
+$$
+
+$R$ is the number of replications for allocation $a$.
 :::
-:::
+::::
 
 ::: {.notes}
 [1.25 min | running 11.75]
 
-- The figure lists the steps for one scenario. Choose the grid, the spillover regime and the two strengths. Enumerate the balanced assignments. For each assignment, generate outcomes repeatedly and fit the spatial lag model. We save the spillover estimate when the exposure pattern identifies it. To get the error for an assignment, subtract the true beta from each fitted beta, square the difference and average it over the simulated outcomes.
-
-- The cards give the parameter settings and the number of replicates. The smaller grids have more replicates per assignment than the largest grid. The mean squared error combines squared bias and the variance of the treatment estimate. When we average over all balanced assignments we get the SRS mean. Averaging over just the checkerboards or near-checkerboards gives the BSS mean. The per-assignment numbers also let us see whether one rule has a wider error distribution, or whether its largest errors would rule it out for a trial that draws one assignment.
-- The repeated outcomes for one assignment answer a conditional question. They tell us how the estimator performs with that particular exposure pattern fixed. Only after that calculation do we average over the two assignment sets. We use those same conditional errors to compare the tails.
+- Choose the grid, the spillover regime and the two strengths. Enumerate the balanced allocations and mark those allowed under BSS. The outlined map shows a checkerboard on the 2×4 grid.
+- For each allocation, generate outcomes repeatedly and fit the spatial lag model each time. Subtract the true beta from each fitted beta, square the difference and average over the replications. The resulting MSE measures estimation error with that allocation and its exposure pattern fixed.
+- Average over all balanced allocations for SRS and over the allowed subset for BSS. The same allocation-level errors show how widely performance can vary across the individual draws a trial could make.
 
 <!-- Chapter 2 lines 580–723; saved grid settings and loader. -->
 :::
