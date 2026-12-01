@@ -1405,41 +1405,50 @@ display:block!important;
 }</style></aside>
 </section>
 <section id="the-spatial-lag-model-includes-treatment-spillover-and-dependence" class="slide level2" data-menu-title="Outcome model" data-footer-part="Methods">
-<h2>The spatial lag model includes treatment, spillover, and dependence</h2>
+<h2>The Spatial Autoregressive (SAR) lag model estimates the intervention effect</h2>
+<div style="font-size: 0.82em;">
 <p><span class="math display">\[
 y_i=\underbrace{\alpha}_{\text{intercept}}+
 \underbrace{\beta x_i}_{\text{treatment}}+
 \underbrace{\psi z_i}_{\text{spillover}}+
 \underbrace{\rho\sum_{j\in\mathcal N(i)}w_{ij}y_j}_{\text{weighted neighbor outcomes}}+
-\underbrace{\varepsilon_i}_{\text{error}}
+\underbrace{\varepsilon_i}_{\text{error}},
+\qquad \varepsilon_i \overset{\text{iid}}{\sim} \mathrm N(0,\sigma^2)
 \]</span></p>
-<div class="cards three">
+</div>
+<div class="cards two" style="margin-top: 0.6em;">
 <div class="card">
 <h3>
 Intervention effect
 </h3>
-<p><span class="math inline">\(\beta\)</span> is the structural treatment effect and the target. The indicator <span class="math inline">\(x_i\)</span> marks treatment.</p>
+<p><span class="math inline">\(\beta\)</span> is the treatment effect and the estimand of interest. <span class="math inline">\(x_i\)</span> indicates treatment exposure.</p>
 </div>
 <div class="card navy">
 <h3>
-Spillover
+Spillover effect
 </h3>
-<p><span class="math inline">\(\psi\)</span> is the added effect for exposed clusters, marked by <span class="math inline">\(z_i=1\)</span>.</p>
+<p><span class="math inline">\(\psi\)</span> is an added effect for clusters neighboring other treated clusters (depending on the spillover mechanism), where <span class="math inline">\(z_i\)</span> indicates exposure.</p>
 </div>
 <div class="card">
 <h3>
-Dependence
+Spatial dependence
 </h3>
-<p><span class="math inline">\(\rho\)</span> scales the average of subject outcomes in rook-neighboring districts in the fitted model.</p>
+<p><span class="math inline">\(\rho\)</span> scales the average outcomes in rook-neighbor regions in the fitted model.</p>
+</div>
+<div class="card amber">
+<h3>
+Neighbor weights
+</h3>
+<p><span class="math inline">\(w_{ij}\)</span> weights neighbor <span class="math inline">\(j\)</span>’s outcome for cluster <span class="math inline">\(i\)</span>. In the fitted model, <span class="math inline">\(w_{ij} = 1/|\mathcal N(i)|\)</span> for each rook neighbor and 0 otherwise.</p>
 </div>
 </div>
 <aside class="notes">
 <p>[1.25 min | running 10.5]</p>
 <ul>
-<li><p>The outcome equation separates own treatment, exposure and dependence. Read it from left to right. Alpha is the intercept. The indicator x marks a district’s own treatment, and beta is the structural intervention effect we target. The indicator z records exposure to at least one treated neighbor under the regime just defined. Its coefficient psi is the additional effect for an exposed unit.</p></li>
-<li><p>The term with rho links an outcome to the outcomes of its neighbors. Each y is an individual outcome. The fitted weights average over individuals in rook-neighboring districts. An outcome can therefore change through its neighbors, whose own outcomes depend on their neighbors in turn. Beta describes the direct intervention term in the equation, before this propagation. It is different from the mean change in outcomes after assigning a whole map. Epsilon is the remaining error. The key issue for the assignment comparison is whether x and z supply distinct information. If one can be written in terms of the other and the intercept, the model cannot identify both coefficients separately.</p></li>
+<li><p>This is the model we use to generate and to analyze the outcomes. Read the equation from left to right. Alpha is the intercept. The indicator x marks whether a cluster is treated, and beta is the intervention effect, which is the estimand of interest. The indicator z marks exposure to spillover, meaning the cluster has at least one treated neighbor, under whichever spillover mechanism we are using, and psi is the added effect for an exposed cluster.</p></li>
+<li><p>The term with rho links a cluster’s outcome to the outcomes of its neighbors. The weight w sub i j is one over the number of rook neighbors for each neighbor of cluster i and zero otherwise, which means rho multiplies the average outcome among a cluster’s rook neighbors in the fitted model. A change can spread through the map, since each neighbor’s outcome depends on its own neighbors. The errors are independent and normally distributed with mean zero and variance sigma squared.</p></li>
+<li><p>The key issue for the assignment comparison is whether x and z carry different information. If one can be written in terms of the other and the intercept, the model cannot separate beta from psi.</p></li>
 </ul>
-<!-- Chapter 2 lines 441–526 and archived I.5. -->
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;

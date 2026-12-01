@@ -410,42 +410,52 @@ The number of allocations is $\binom{N}{\lfloor N/2 \rfloor}$ for $N$ clusters. 
 <!-- Chapter 2 lines 353–440 and 600–606. Counts read from presentation loader; SRS counts checked against choose(N, floor(N/2)). -->
 :::
 
-## The spatial lag model includes treatment, spillover, and dependence {data-menu-title="Outcome model" data-footer-part="Methods"}
+## The Spatial Autoregressive (SAR) lag model estimates the intervention effect {#the-spatial-lag-model-includes-treatment-spillover-and-dependence data-menu-title="Outcome model" data-footer-part="Methods"}
 
+::: {style="font-size: 0.82em;"}
 $$
 y_i=\underbrace{\alpha}_{\text{intercept}}+
 \underbrace{\beta x_i}_{\text{treatment}}+
 \underbrace{\psi z_i}_{\text{spillover}}+
 \underbrace{\rho\sum_{j\in\mathcal N(i)}w_{ij}y_j}_{\text{weighted neighbor outcomes}}+
-\underbrace{\varepsilon_i}_{\text{error}}
+\underbrace{\varepsilon_i}_{\text{error}},
+\qquad \varepsilon_i \overset{\text{iid}}{\sim} \mathrm N(0,\sigma^2)
 $$
+:::
 
-::: {.cards .three}
+::: {.cards .two style="margin-top: 0.6em;"}
 ::: {.card}
 <h3>Intervention effect</h3>
 
-$\beta$ is the structural treatment effect and the target. The indicator $x_i$ marks treatment.
+$\beta$ is the treatment effect and the estimand of interest. $x_i$ indicates treatment exposure.
 :::
 ::: {.card .navy}
-<h3>Spillover</h3>
+<h3>Spillover effect</h3>
 
-$\psi$ is the added effect for exposed clusters, marked by $z_i=1$.
+$\psi$ is an added effect for clusters neighboring other treated clusters (depending on the spillover mechanism), where $z_i$ indicates exposure.
 :::
 ::: {.card}
-<h3>Dependence</h3>
+<h3>Spatial dependence</h3>
 
-$\rho$ scales the average of subject outcomes in rook-neighboring districts in the fitted model.
+$\rho$ scales the average outcomes in rook-neighbor regions in the fitted model.
+:::
+::: {.card .amber}
+<h3>Neighbor weights</h3>
+
+$w_{ij}$ weights neighbor $j$'s outcome for cluster $i$. In the fitted model, $w_{ij} = 1/|\mathcal N(i)|$ for each rook neighbor and 0 otherwise.
 :::
 :::
 
 ::: {.notes}
 [1.25 min | running 10.5]
 
-- The outcome equation separates own treatment, exposure and dependence. Read it from left to right. Alpha is the intercept. The indicator x marks a district’s own treatment, and beta is the structural intervention effect we target. The indicator z records exposure to at least one treated neighbor under the regime just defined. Its coefficient psi is the additional effect for an exposed unit.
+- This is the model we use to generate and to analyze the outcomes. Read the equation from left to right. Alpha is the intercept. The indicator x marks whether a cluster is treated, and beta is the intervention effect, which is the estimand of interest. The indicator z marks exposure to spillover, meaning the cluster has at least one treated neighbor, under whichever spillover mechanism we are using, and psi is the added effect for an exposed cluster.
 
-- The term with rho links an outcome to the outcomes of its neighbors. Each y is an individual outcome. The fitted weights average over individuals in rook-neighboring districts. An outcome can therefore change through its neighbors, whose own outcomes depend on their neighbors in turn. Beta describes the direct intervention term in the equation, before this propagation. It is different from the mean change in outcomes after assigning a whole map. Epsilon is the remaining error. The key issue for the assignment comparison is whether x and z supply distinct information. If one can be written in terms of the other and the intercept, the model cannot identify both coefficients separately.
+- The term with rho links a cluster's outcome to the outcomes of its neighbors. The weight w sub i j is one over the number of rook neighbors for each neighbor of cluster i and zero otherwise, which means rho multiplies the average outcome among a cluster's rook neighbors in the fitted model. A change can spread through the map, since each neighbor's outcome depends on its own neighbors. The errors are independent and normally distributed with mean zero and variance sigma squared.
 
-<!-- Chapter 2 lines 441–526 and archived I.5. -->
+- The key issue for the assignment comparison is whether x and z carry different information. If one can be written in terms of the other and the intercept, the model cannot separate beta from psi.
+
+
 :::
 
 ## Simulation shows how each assignment rule estimates the treatment effect {#we-simulate-every-balanced-assignment-on-three-small-grids .simulation-slide data-menu-title="Simulation procedure" data-footer-part="Methods"}
