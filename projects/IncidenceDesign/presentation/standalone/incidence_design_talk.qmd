@@ -243,18 +243,16 @@ Department of Biostatistics, University of North Carolina at Chapel Hill<br/>
 ::: {.card}
 <h3>Bed nets, northern Ghana</h3>
 
-Children living near households with insecticide-treated bed nets had lower mortality, even when their own household had none.
+Children living near households with insecticide-treated bed nets had lower mortality, even when their own household had none. <span class="cite">(Binka et al., 1998)</span>
 :::
 ::: {.card}
 <h3>School deworming, western Kenya</h3>
 
-Untreated children attending schools near treated schools had fewer worm infections.
+Untreated children attending schools near treated schools had fewer worm infections. <span class="cite">(Miguel and Kremer, 2004)</span>
 :::
 :::
 
 <div class="take-home" style="margin-top: 1.4em;">When spillover occurs, treating one group affects outcomes in nearby groups</div>
-
-<p class="src">Binka et al., 1998. Miguel and Kremer, 2004.</p>
 
 ::: {.notes}
 [0.75 min | running 3.25]
@@ -266,26 +264,36 @@ Untreated children attending schools near treated schools had fewer worm infecti
 <!-- Chapter 3 background and source studies in SUDDEN slide 5. -->
 :::
 
-## Analysis methods exist, but guidance on which clusters to treat is thin {data-menu-title="Design gap" data-footer-part="Background"}
+## Spatial CRT analysis methods exist, but guidance is lacking for treatment allocation {data-menu-title="Design gap" data-footer-part="Background"}
 
-::: {.columns}
+::: {.columns .big-cols}
 ::: {.column width="50%"}
-### After the trial
-- Fit a spatial model for treatment and spillover.
+::: {.card}
+<h3>After the trial (post-hoc analysis)</h3>
+
+- Spatial models separate an intervention's direct effect from any effect of treated neighbors
+:::
 :::
 ::: {.column width="50%"}
-### Before the trial
-- Decide whether to balance incidence, vary treatment shares, or separate treated clusters.
-- Few studies compare these rules under both spillover and uneven incidence.
+::: {.card .amber}
+<h3>Before the trial (study design)</h3>
+
+- Decide whether to balance incidence, vary treatment shares, or isolate treated clusters
+- Few studies compare these rules under both spillover and heterogeneous incidence
+:::
 :::
 :::
 
-<div class="card navy">Our earlier study compared random and stratified assignment on small grids (Walther et al., <i>BMC Medical Research Methodology</i>, 2026). Here we add uneven incidence, more designs, a 100-cluster grid and the North Carolina map.</div>
+<div class="card navy big-note"><b>Prior work:</b> compared random and stratified assignment on small grids (Walther et al., <i>BMC Medical Research Methodology</i>, 2026).<br><b>Extension:</b> we add heterogeneous incidence, additional candidate treatment allocations, a larger simulation grid, and a case study with historical incidence rates.</div>
 
 ::: {.notes}
 [0.5 min | running 3.75]
 
-- The analysis can separate treatment and spillover when the assignment creates enough contrast. Our earlier work compared two rules on small grids. Here we add unequal incidence, more designs, and the North Carolina map.
+- After the trial, a spatial model can separate the intervention's direct effect from the effect of treated neighbors, when the assignment creates enough contrast.
+
+- Before the trial, the design question is whether to balance incidence, vary treatment shares, or isolate treated clusters. Few studies compare these rules under both spillover and heterogeneous incidence.
+
+- Our earlier work compared random and stratified assignment on small grids. Here we add heterogeneous incidence, additional candidate treatment allocations, a larger simulation grid, and a case study with historical incidence rates.
 
 <!-- Chapter 3 lines 53–61. -->
 :::
