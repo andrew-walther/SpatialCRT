@@ -666,7 +666,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 
 ## Investigators should consider saturation designs when spillover primarily reaches control clusters {.long-title data-menu-title="Take-home" data-footer-part="Discussion"}
 
-<div class="take-blue">When most colleges participate and spillover reaches mainly control clusters, both saturation designs reduce average error and allocation risk.</div>
+<div class="take-blue">When most colleges participate and spillover primarily reaches controls, both saturation designs reduce average error and allocation risk relative to simple random sampling.</div>
 
 ::: {.cards .two .take-cards}
 ::: {.card}
@@ -705,33 +705,34 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 <!-- Chapter 3 lines 488 and 597–605. -->
 :::
 
-## Key assumptions remain, and the next step is to define the endpoint and size the trial {data-menu-title="Limitations and next steps" data-footer-part="Discussion"}
+## Design guidance depends on model assumptions and an intermediate endpoint {data-menu-title="Limitations and next steps" data-footer-part="Discussion"}
 
-::: {.columns}
-::: {.column width="50%"}
-### Limitations
-- The main fit includes the true spillover form. Omitting spillover biases treatment estimates in the identifiable comparisons.
-- Past incidence is treated as fixed.
-- Borders approximate professional contacts.
-- Designs have different treatment budgets.
-- Each estimated worst decile has ten draws.
-- Outcomes are simulated education scores.
+::: {.cards .two .lim-cards}
+::: {.card}
+<h3>Limitations</h3>
+
+- Treatment estimates are biased if the model is mis-specified without a spillover parameter.
+- Historical incidence data is treated as fixed, and the case study outcome (an education score) is an intermediate endpoint without observed data.
+- Cluster borders require consideration for how the intervention propagates.
 :::
-::: {.column width="50%"}
-### Next steps
-- Define the education endpoint and eligible professionals.
-- Specify the contact network and plausible spillover.
-- Size the trial for participation, effect size, and intraclass correlation.
-- Consider a count endpoint in later work.
+::: {.card .navy}
+<h3>Future Work</h3>
+
+- Define the education endpoint, how it is assessed, and trial participants.
+- Specify how spillover of the intervention propagates among nearby clusters in practice.
+- Assess the trial expansion for treatment budgets and intervention effect size.
+- Follow up with lagging SUD rate response for long-term impact.
 :::
 :::
 
-<p class="fig-note">The guidance largely held under CAR models, Bayesian spatial lag, and rook neighbors. A misspecified Bayesian CAR fit lost the saturation advantage.</p>
+<p class="fig-note">The guidance largely held under conditional autoregressive (CAR) models, Bayesian spatial lag, and rook neighbors. A misspecified Bayesian CAR fit lost the saturation advantage.</p>
 
 ::: {.notes}
 [0.75 min | running 19.5]
 
-- The trial needs an education endpoint and a recruitment plan before we can size it.
+- The main fit includes the true spillover term, so treatment estimates are biased if a model omits it. Historical incidence is treated as fixed, and no outcome data were available, so the education score is an intermediate endpoint. Cluster borders only approximate how the intervention propagates, and some candidate designs treat more or fewer colleges than others.
+
+- Future work starts with the education endpoint, who participates, and how the score is assessed. We also need to specify how spillover propagates among nearby colleges, size the trial for treatment budgets and effect size, and follow the lagging SUD rate response for long-term impact.
 
 - CAR generation and fitting, Bayesian spatial lag, and rook sensitivity analyses largely preserved the guidance. A Bayesian CAR fit to strongly dependent spatial-lag data lost the saturation advantage. The estimated tail uses relatively few allocations.
 
