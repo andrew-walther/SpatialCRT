@@ -276,12 +276,14 @@ anchors <- cbind(sf::st_drop_geometry(divisions),
 anchors$label_y <- max(sf::st_bbox(nc)[["ymax"]]) + 0.38
 map <- ggplot() +
   geom_sf(data = districts, aes(fill = arm), colour = "grey55", linewidth = 0.25) +
-  geom_sf(data = divisions, fill = NA, colour = navy, linewidth = 1.2) +
-  geom_text(data = labels, aes(X, Y, label = district), colour = "white", size = 5.3, fontface = "bold") +
+  geom_sf(data = divisions, fill = NA, colour = "#F0D9A8", linewidth = 1.0) +
+  geom_text(data = labels, aes(X, Y, label = district, colour = arm), size = 5.6, fontface = "bold",
+            show.legend = FALSE) +
   geom_segment(data = anchors, aes(x = X, xend = X, y = label_y - 0.1, yend = label_y - 0.29),
                linewidth = .5, colour = navy) +
   geom_text(data = anchors, aes(X, label_y, label = paste("Division", division)), size = 6.4,
             fontface = "bold", colour = navy) +
-  scale_fill_manual("Treatment assignment", values = c(Intervention = "red3", Control = "dodgerblue3")) +
-  theme_void(base_size = 22) + theme(legend.position = "bottom")
+  scale_fill_manual("Treatment assignment", values = c(Intervention = navy, Control = "#A9D1EE")) +
+  scale_colour_manual(values = c(Intervention = "white", Control = navy)) +
+  theme_void(base_size = 22) + theme(legend.position = "bottom", plot.margin = margin(4, 4, 12, 4))
 save_slide_plot(map, "nc_bss_map", 14, 6.1)

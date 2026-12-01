@@ -59,6 +59,11 @@ co33 <- scenario(rank_tab, "3x3", CO, 0)
 co34 <- scenario(rank_tab, "3x4", CO, 0)
 co34_high <- scenario(rank_tab, "3x4", CO, 0.01, 0.8)
 co34_dep <- scenario(rank_tab, "3x4", CO, 0.01)
+# District and division counts for the probation-trial slide, from the county assignment file.
+nc_keys <- read.csv("../../data/NC_County_Assignments.csv", colClasses = "character")
+n_districts <- length(unique(trimws(nc_keys$District)))
+n_divisions <- length(unique(trimws(nc_keys$Division)))
+stopifnot(n_districts == 31L, n_divisions == 4L)
 # Claims on the larger-grid slide: with spatial dependence, BSS has the lower mean under
 # controls-only spillover and SRS under both-arms spillover, on both larger grids and every psi.
 larger_dep <- subset(rank_tab, grid != "2x4" & Rho == 0.01)
@@ -703,7 +708,8 @@ $R$ is the number of replications for allocation $a$.
 <img class="fig-full" src="../figures/standalone_bss_rank.png" alt="The position of BSS among SRS assignments varies by regime" style="max-height: 560px;">
 
 ::: {.card style="margin-top: 0.3em; font-size: 0.95em;"}
-- Each point is one spillover strength on one grid. A point to the right of the dashed line means the BSS mean is below the median SRS error.
+- Each point is one spillover strength on one grid.
+- A point to the right of the dashed line means the BSS mean is below the median SRS error.
 - Controls only, with spatial dependence: `r sprintf('%.0f', rank_co_dep[1])`% to `r sprintf('%.0f', rank_co_dep[2])`% of SRS assignments have higher error than the BSS mean. Both arms: at most `r sprintf('%.0f', ci_rank_max)`%.
 :::
 
@@ -718,21 +724,43 @@ $R$ is the number of replications for allocation $a$.
 <!-- Saved bss_rank_among_srs.csv and loader rank calculation. -->
 :::
 
-## An illustrative district assignment uses division strata {data-menu-title="District assignment" data-footer-part="Application"}
+## Block stratified sampling on the judicial district map attempts to isolate same-arm districts {#an-illustrative-district-assignment-uses-division-strata data-menu-title="District assignment" data-footer-part="Application"}
 
-<img class="fig-full" src="../figures/standalone_nc_bss_map.png" alt="Illustrative assignment of North Carolina judicial districts stratified by division" style="max-height: 725px;">
+::: {.columns style="gap: 0.8em; align-items: center;"}
+::: {.column width="67%"}
+<img class="fig-full" src="../figures/standalone_nc_bss_map.png" alt="Illustrative assignment of North Carolina judicial districts stratified by division" style="max-height: 760px;">
+:::
+::: {.column width="31%" style="font-size: 0.72em; line-height: 1.25;"}
+::: {.card}
+<h3>Sampling allocation</h3>
 
-<p class="fig-note">Best-effort block stratification within the four judicial divisions. Same-arm districts share as few borders as the irregular map allows.</p>
+Trauma-informed supervision assigns `r n_districts` judicial districts within `r n_divisions` judicial divisions.
+:::
+
+::: {.card .navy style="margin-top: 0.5em;"}
+<h3>Design implications on irregular map</h3>
+
+Potential block stratified sampling allocation across the NC map of judicial districts. Same-arm districts cannot be perfectly isolated from each other.
+:::
+
+::: {.card .amber style="margin-top: 0.5em;"}
+<h3>Study context</h3>
+
+- **Intervention:** Intensive training for probation officers supervising specialty caseloads.
+- **Need:** Officers cannot be randomized individually, so whole districts are assigned to a treatment.
+- **Consideration:** The assignment rule (and spillover mechanism) affect how well the intervention effect can be estimated.
+:::
+:::
+:::
 
 ::: {.notes}
 [1.5 min | running 20.75]
 
-- The map returns us to the proposed trauma-informed supervision trial. The labels over the map identify judicial divisions, the heavy lines separate them, and the smaller labels identify districts. Red districts illustrate treatment and blue districts illustrate control. The map shows one best-effort block stratified assignment within the divisions.
+- This map applies block stratified sampling to the proposed trauma-informed supervision trial. The intervention is intensive training and follow-up for probation officers who supervise specialty caseloads. Randomizing individual officers is not feasible because of spillover within a county office, so the study assigns whole districts, and the choice between SRS and BSS affects how accurately we can estimate the intervention and spillover effects. The study assigns `r n_districts` judicial districts, and the `r n_divisions` judicial divisions, outlined in pale gold, serve as strata. Navy districts illustrate the intervention and light blue districts illustrate control. The map shows one potential block stratified allocation within the divisions.
 
-- On a regular grid, the checkerboard construction is easy to state. Some treated districts here share borders because an irregular district graph does not allow perfect alternation with the prescribed groups. The illustration places treatment and control to limit same-arm borders where possible. It is a candidate pattern for discussing feasibility, with no outcomes attached to it.
+- On a regular grid, a checkerboard keeps every treated cluster apart from the others. The district map is irregular, so some districts in the same arm still share a border, and same-arm districts cannot be perfectly isolated from each other. The illustration places treatment and control to limit same-arm borders where possible. It is a candidate pattern for discussing feasibility, with no outcomes attached to it.
 
-- In a real trial we would ask whether the borders on this map capture the contacts that matter. If a provider serves districts on both sides of a boundary, or officers share a court across divisions, the contact graph may differ from the map. We can use those relationships to check the proposed assignment rule before choosing which districts receive treatment.
-- Judicial divisions are administrative units, and the randomization has to respect the way supervision is organized. Within each division, we would first discuss which patterns the agency could implement. Then we could use the expected contacts to decide how much to restrict those patterns.
+- In a real trial we would ask whether the borders on this map capture the contacts that matter. If a provider serves districts on both sides of a boundary, or officers share a court across divisions, the contact graph may differ from the map. We can use those relationships to check the proposed assignment rule before choosing which districts receive treatment. Judicial divisions are administrative units, and the randomization has to respect how supervision is organized, so we would first discuss which patterns the agency could implement.
 
 <!-- Source: Chapter 2 lines 922–1065. -->
 :::
