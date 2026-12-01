@@ -1891,31 +1891,39 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="small-grids-and-binary-exposure-limit-the-guidance" class="slide level2" data-menu-title="Limitations and next steps" data-footer-part="Discussion">
-<h2>Small grids and binary exposure limit the guidance</h2>
-<div class="columns">
-<div class="column" style="width:50%;">
-<h3 id="limitations">Limitations</h3>
+<section id="small-grids-and-binary-exposure-limit-the-guidance" class="slide level2" data-menu-title="Limitations and future work" data-footer-part="Discussion">
+<h2>Design guidance is limited by binary exposure setup and small study regions</h2>
+<div class="cards two" style="font-size: 1.2em; margin-top: 0.6em; align-items: stretch;">
+<div class="card">
+<h3>
+Limitations
+</h3>
 <ul>
-<li>Small regular grids and binary rook exposure</li>
-<li>Checkerboards expose every control (β̂ targets β − ψ)</li>
-<li>One neighbor structure for dependence and spillover</li>
-<li>No separate cluster random effect</li>
-<li>A fixed range of ψ and ρ</li>
+<li>Small regions considered for simulation</li>
+<li>Checkerboards expose every control cluster</li>
+<li>Only one neighbor structure considered for spatial dependence and spillover</li>
+<li>Binary exposure ignores potential accumulation across treated neighbors</li>
+<li>Spillover (ψ) and spatial dependence (ρ) considered on limited values</li>
 </ul>
-</div><div class="column" style="width:50%;">
-<h3 id="next-steps">Next steps</h3>
+</div>
+<div class="card navy">
+<h3>
+Future Work
+</h3>
 <ul>
-<li>Study additive and distance-decay exposure</li>
+<li>Study additive and distance-decay exposure; other neighbor structures</li>
 <li>Compare rules on irregular maps and under unequal incidence</li>
-<li>Check exposure variation before restricting assignments</li>
+<li>Evaluate buffer-zone designs</li>
+<li>Test robustness to alternative spatial models</li>
+<li>Add cluster-level random effects (intracluster correlation)</li>
 </ul>
-</div></div>
+</div>
+</div>
 <aside class="notes">
 <p>[1 min | running 23]</p>
 <ul>
-<li><p>These simulations use small regular grids, one graph for spillover and dependence, and a binary exposure indicator. In that exposure model, once one neighbor is treated, a second treated neighbor adds nothing. A real intervention might spread more strongly when several nearby districts receive the program, or more weakly across longer distances. The spatial lag model also leaves out a separate cluster-level random effect.</p></li>
-<li><p>A next step is to compare these rules under exposure definitions that count treated neighbors or down-weight more distant ones. On an irregular map, we can also check whether the available patterns leave the model enough exposure variation. The incidence design study asks a related question. If baseline rates differ across areas, could the trial send more treatment to higher-incidence regions while retaining useful exposure contrasts? That question still requires a choice of exposure rule, and a design whose resulting estimates answer the trial’s scientific question.</p></li>
+<li><p>These simulations cover small regions, all of them regular grids, with one neighbor structure for both spillover and spatial dependence and a binary exposure indicator. In that exposure model, once one neighbor is treated, a second treated neighbor adds nothing, so exposure cannot accumulate across treated neighbors. A real intervention might spread more strongly when several nearby districts receive the program, or more weakly across longer distances. Checkerboards expose every control cluster, and spillover and spatial dependence were varied over a limited set of values.</p></li>
+<li><p>Future work starts with exposure definitions that count treated neighbors or down-weight distant ones, and with neighbor structures beyond rook contiguity. We also want to compare the rules on irregular maps and under unequal incidence, which is the question Part II takes up. Chapter 2 lists three further directions: buffer-zone designs, in which exposed controls are left out of the main analysis; robustness to analysis models other than the spatial lag model; and individual-level outcomes with a cluster-level random effect, which would let us parameterize intracluster correlation alongside the spatial terms.</p></li>
 </ul>
 <!-- Chapter 2 lines 1173–1348. -->
 <style type="text/css">

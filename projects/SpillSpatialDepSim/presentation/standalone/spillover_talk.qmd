@@ -809,31 +809,35 @@ Potential block stratified sampling allocation across the NC map of judicial dis
 <!-- Merges the former probation-guidance and take-home slides (source kept in reviews/2026-12-01-dropped-slides-20-21.md). Chapter 2 lines 997–1172. -->
 :::
 
-## Small grids and binary exposure limit the guidance {data-menu-title="Limitations and next steps" data-footer-part="Discussion"}
+## Design guidance is limited by binary exposure setup and small study regions {#small-grids-and-binary-exposure-limit-the-guidance data-menu-title="Limitations and future work" data-footer-part="Discussion"}
 
-::: {.columns}
-::: {.column width="50%"}
-### Limitations
-- Small regular grids and binary rook exposure
-- Checkerboards expose every control (β̂ targets β − ψ)
-- One neighbor structure for dependence and spillover
-- No separate cluster random effect
-- A fixed range of ψ and ρ
+::: {.cards .two style="font-size: 1.2em; margin-top: 0.6em; align-items: stretch;"}
+::: {.card}
+<h3>Limitations</h3>
+
+- Small regions considered for simulation
+- Checkerboards expose every control cluster
+- Only one neighbor structure considered for spatial dependence and spillover
+- Binary exposure ignores potential accumulation across treated neighbors
+- Spillover (ψ) and spatial dependence (ρ) considered on limited values
 :::
-::: {.column width="50%"}
-### Next steps
-- Study additive and distance-decay exposure
+::: {.card .navy}
+<h3>Future Work</h3>
+
+- Study additive and distance-decay exposure; other neighbor structures
 - Compare rules on irregular maps and under unequal incidence
-- Check exposure variation before restricting assignments
+- Evaluate buffer-zone designs
+- Test robustness to alternative spatial models
+- Add cluster-level random effects (intracluster correlation)
 :::
 :::
 
 ::: {.notes}
 [1 min | running 23]
 
-- These simulations use small regular grids, one graph for spillover and dependence, and a binary exposure indicator. In that exposure model, once one neighbor is treated, a second treated neighbor adds nothing. A real intervention might spread more strongly when several nearby districts receive the program, or more weakly across longer distances. The spatial lag model also leaves out a separate cluster-level random effect.
+- These simulations cover small regions, all of them regular grids, with one neighbor structure for both spillover and spatial dependence and a binary exposure indicator. In that exposure model, once one neighbor is treated, a second treated neighbor adds nothing, so exposure cannot accumulate across treated neighbors. A real intervention might spread more strongly when several nearby districts receive the program, or more weakly across longer distances. Checkerboards expose every control cluster, and spillover and spatial dependence were varied over a limited set of values.
 
-- A next step is to compare these rules under exposure definitions that count treated neighbors or down-weight more distant ones. On an irregular map, we can also check whether the available patterns leave the model enough exposure variation. The incidence design study asks a related question. If baseline rates differ across areas, could the trial send more treatment to higher-incidence regions while retaining useful exposure contrasts? That question still requires a choice of exposure rule, and a design whose resulting estimates answer the trial’s scientific question.
+- Future work starts with exposure definitions that count treated neighbors or down-weight distant ones, and with neighbor structures beyond rook contiguity. We also want to compare the rules on irregular maps and under unequal incidence, which is the question Part II takes up. Chapter 2 lists three further directions: buffer-zone designs, in which exposed controls are left out of the main analysis; robustness to analysis models other than the spatial lag model; and individual-level outcomes with a cluster-level random effect, which would let us parameterize intracluster correlation alongside the spatial terms.
 
 <!-- Chapter 2 lines 1173–1348. -->
 :::
