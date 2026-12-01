@@ -144,8 +144,8 @@ spill_z <- function(trt, nr = 2, nc = 4) {
 }
 checker <- outer(1:2, 1:4, function(r, c) as.integer((r + c) %% 2 == 0))
 blocked <- matrix(c(1, 1, 0, 0, 1, 1, 0, 0), nrow = 2, byrow = TRUE)
-d5 <- bind_rows(mutate(spill_z(checker), allocation = "Checkerboard (block stratified)"),
-                mutate(spill_z(blocked), allocation = "Treated clusters together (one random allocation)")) %>%
+d5 <- bind_rows(mutate(spill_z(checker), allocation = "Block Stratified (Checkerboard)"),
+                mutate(spill_z(blocked), allocation = "Random Allocation")) %>%
   mutate(cell = case_when(x == 1 ~ "Intervention (x = 1)",
                           z == 1 ~ "Control, exposed to spillover (z = 1)",
                           TRUE ~ "Control, not exposed (z = 0)"))

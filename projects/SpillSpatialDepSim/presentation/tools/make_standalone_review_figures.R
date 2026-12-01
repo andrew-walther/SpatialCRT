@@ -203,7 +203,7 @@ risk_dep_plot <- ggplot(risk_dep, aes(MSE, 0)) +
   scale_linetype_manual(NULL, values = c("SRS mean" = "dashed")) +
   scale_colour_manual(NULL, values = c("Every control exposed" = "#8A9099",
                                        "At least one unexposed control" = "#0072B2")) +
-  labs(x = "MSE of the intervention effect (square-root scale)", y = NULL) +
+  labs(x = "MSE - Intervention Effect (square-root scale)", y = NULL) +
   result_text +
   theme(panel.grid.major.y = element_blank(), legend.box = "horizontal")
 save_slide_plot(risk_dep_plot, "risk_dependence", 18, 6.6)

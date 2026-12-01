@@ -616,13 +616,18 @@ $R$ is the number of replications for allocation $a$.
 <!-- Chapter 2 lines 724–754, 793–806 and 846–864. Saved assignment rank CSV. -->
 :::
 
-## A design consideration: checkerboards expose every control {data-menu-title="Checkerboard exposure" data-footer-part="Simulation Results"}
+## BSS allocations ("checkerboards") expose every control cluster {#a-design-consideration-checkerboards-expose-every-control data-menu-title="Checkerboard exposure" data-footer-part="Simulation Results"}
 
-<img class="fig-full" src="../figures/fig_collinearity_grid.png" alt="Checkerboard with every control exposed and an assignment with unexposed controls" style="max-height: 650px;">
+<img class="fig-full" src="../figures/fig_collinearity_grid.png" alt="Checkerboard with every control exposed and an assignment with unexposed controls" style="max-height: 500px;">
 
-<p>Every control borders a treated cluster, under either spillover regime. The treatment estimate then combines treatment and spillover (β − ψ). A trial that also needs a spillover estimate should keep some controls unexposed.</p>
+::: {.card style="margin-top: 0.4em; font-size: 1.0em; line-height: 1.25;"}
+- Every control borders a treated cluster, under either spillover regime.
+- The treatment estimate then combines treatment and spillover (β − ψ).
+- Without spatial dependence, the BSS bias was `r sub("^-", "−", f3(bss34_bias))` at ψ = `r co34$Psi` on the 3×4 grid, close to −ψ.
+- A trial that also needs a spillover estimate should keep some controls unexposed.
+:::
 
-<p class="fig-note">Without spatial dependence, BSS bias on the 3×4 grid was `r sub("^-", "−", f3(bss34_bias))` at ψ = `r co34$Psi`, close to −ψ. The right panel shows controls-only spillover.</p>
+<p class="fig-note">2×4 grid. Exposure (z) is shown under controls-only spillover.</p>
 
 ::: {.notes}
 [1.25 min | running 15.5]
@@ -631,14 +636,14 @@ $R$ is the number of replications for allocation $a$.
 
 - In the right panel, some controls border treated areas and some are farther away. That difference gives the model a way to estimate spillover separately. Either pattern is possible under simple random sampling.
 
-- This is a property of the checkerboard to keep in mind, not a reason to set BSS aside. It matters when a trial needs the spillover effect itself. Without dependence, the bias on the checkerboard is close to minus psi. Chapter 2 reports minus 0.463 at psi equal to one-half on the three-by-four grid. The squared bias explains most of the error in the two-by-four example on slide 13.
+- This is a property of the checkerboard to keep in mind, not a reason to set BSS aside. It matters when a trial needs the spillover effect itself. Without spatial dependence, the bias on the checkerboard is close to minus psi. On the three-by-four grid it is minus `r f3(abs(bss34_bias))` at psi equal to `r co34$Psi`. The squared bias explains most of the error in the two-by-four example on slide 13.
 
 <!-- Chapter 2 lines 657–668, 863 and 1175–1206. The 3×4 example also matches the saved corrected summaries. -->
 :::
 
-## With dependence, BSS avoided the largest errors on the 2×4 grid {data-menu-title="Largest errors" data-footer-part="Simulation Results"}
+## Under spatial dependence, BSS avoids the worst error allocations in the 2×4 grid {#with-dependence-bss-avoided-the-largest-errors-on-the-2x4-grid data-menu-title="Largest errors" data-footer-part="Simulation Results"}
 
-<img class="fig-full" src="../figures/standalone_risk_dependence.png" alt="Assignment errors under control-only spillover with dependence" style="max-height: 640px;">
+<img class="fig-full" src="../figures/standalone_risk_dependence.png" alt="Assignment errors under control-only spillover with spatial dependence" style="max-height: 640px;">
 
 <p class="fig-note">2×4 grid, controls-only spillover, ψ = `r co_dep$Psi`, ρ = `r co_dep$Rho`. Each point is one assignment. The horizontal axis uses a square-root scale.</p>
 
@@ -654,11 +659,11 @@ $R$ is the number of replications for allocation $a$.
 ::: {.notes}
 [1.25 min | running 16.75]
 
-- Now look at individual assignments in the dependence example on the two-by-four grid. Each point is an assignment eligible under SRS. The horizontal axis is its mean squared error on a square-root scale. The vertical displacement only helps separate points that would otherwise overlap. Blue shows assignments with at least one unexposed control. Gray shows the assignments without that contrast. The dashed line is the SRS mean and the diamonds mark the two BSS assignments.
+- Now look at individual assignments in the spatial dependence example on the two-by-four grid. Each point is an assignment eligible under SRS. The horizontal axis is its mean squared error on a square-root scale. The vertical displacement only helps separate points that would otherwise overlap. Blue shows assignments with at least one unexposed control. Gray shows the assignments without that contrast. The dashed line is the SRS mean and the diamonds mark the two BSS assignments.
 
 - The far-right SRS point gives the first card. Its MSE is `r f2(co_dep$SRS_max)`, compared with `r f2(co_dep$BSS_max)` for the worse BSS assignment. The point is blue. An unexposed control gives useful exposure variation, but an assignment with that variation can still estimate the treatment effect poorly. The cards show the extreme outcomes; the means alone do not show this difference.
 
-- This comparison pertains to generating rho equal to `r co_dep$Rho`. Without dependence, a checkerboard was one of the largest-error SRS assignments. That is why the scenario matters when we describe an assignment rule as controlling the upper end of the error distribution.
+- This comparison pertains to generating rho equal to `r co_dep$Rho`. Without spatial dependence, a checkerboard was one of the largest-error SRS assignments. That is why the scenario matters when we describe an assignment rule as controlling the upper end of the error distribution.
 
 <!-- Chapter 2 lines 690–754; saved assignment ranks. -->
 :::
