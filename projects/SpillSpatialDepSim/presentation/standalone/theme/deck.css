@@ -35,34 +35,35 @@
 .reveal .big-num { font-size: 1.7em; font-weight: 700; color: var(--unc-navy); line-height: 1.1; }
 
 /* Nested workflow on the simulation slide --------------------------------- */
-.reveal .sim-flow { font-size: 0.8em; line-height: 1.2; }
+.reveal .sim-flow { font-size: 0.74em; line-height: 1.15; }
 .reveal .sim-row {
   display: grid; grid-template-columns: 1fr auto 1fr; gap: 0.55em;
 }
 .reveal .sim-arrow { align-self: center; text-align: center; color: var(--unc-navy); }
 .reveal .sim-flow .sim-arrow p { margin: 0; }
 .reveal .sim-loop, .reveal .sim-node, .reveal .sim-replication {
-  border: 2px solid var(--unc-navy-tint); border-radius: 6px; padding: 0.35em 0.65em;
+  border: 2px solid var(--unc-navy-tint); border-radius: 6px; padding: 0.25em 0.6em;
 }
 .reveal .sim-node { background: var(--unc-blue-tint); }
-.reveal .sim-flow > .sim-loop { margin-top: 0.4em; }
+.reveal .sim-flow > .sim-loop { margin-top: 0.25em; }
+.reveal .sim-flow h4 { text-transform: none; letter-spacing: 0; }
 .reveal .sim-replication { background: #f7fbfe; }
 .reveal .sim-replication .sim-node { border-color: var(--unc-carolina-blue); }
 .reveal .sim-flow h3, .reveal .sim-flow h4 { font-size: 1em; margin: 0 0 0.2em; }
-.reveal .sim-flow p { margin: 0.15em 0; }
+.reveal .sim-flow p { margin: 0.1em 0; }
 .reveal .sim-maps { display: flex; gap: 0.4em; margin-top: 0.25em; }
 .reveal .sim-map {
-  display: grid; grid-template-columns: repeat(4, 0.4em); gap: 0.08em;
+  display: grid; grid-template-columns: repeat(4, 0.75em); gap: 0.1em;
   padding: 0.12em; border: 2px solid var(--unc-navy-tint); background: white;
 }
 .reveal .sim-map.sim-bss { border-color: var(--unc-carolina-blue); }
-.reveal .sim-map i { height: 0.4em; background: var(--unc-navy-tint); }
+.reveal .sim-map i { height: 0.75em; background: var(--unc-navy-tint); }
 .reveal .sim-map .treated { background: var(--unc-navy); }
 .reveal .cards.sim-callouts {
-  grid-template-columns: 1fr 0.8fr 1.2fr; font-size: 0.76em; margin-top: 0.65em;
+  grid-template-columns: 1fr 0.8fr 1.2fr; font-size: 0.72em; margin-top: 0.4em;
 }
 .reveal .sim-callouts li { margin: 0; }
-.reveal .sim-error .math.display { display: block; padding: 0.35em 0; }
+.reveal .sim-error .math.display { display: block; padding: 0.1em 0; margin: 0 !important; }
 
 /* Glossary for the model slide --------------------------------------------- */
 .reveal .glossary {

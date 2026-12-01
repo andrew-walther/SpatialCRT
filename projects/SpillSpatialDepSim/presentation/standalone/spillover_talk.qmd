@@ -104,6 +104,11 @@ both_scenarios <- subset(rank_tab, spill == CI)
 stopifnot(nrow(both_scenarios) == 24L, all(both_scenarios$SRS_mean < both_scenarios$BSS_mean))
 alpha_true <- as.numeric(sub(".*_A([^_]+)_.*", "\\1", reference)) / 10
 stopifnot(alpha_true == 0.2)
+# Error SD from the shared simulation core (read-only); sigma^2 = sd^2.
+core_code <- readLines(file.path(p1_root, "code/UnifiedSpatialSim/02_simulation_core.R"))
+sd_true <- as.numeric(sub(".*sd = ([0-9.]+).*", "\\1", grep("alpha = 0.2, beta = 1.0, sd = ", core_code, value = TRUE)[1]))
+stopifnot(is.finite(sd_true))
+sigma2 <- sd_true^2
 bss_exposure <- subset(collin, is_BSS)
 rectangular_exposure <- subset(bss_exposure, grid %in% c("2x4", "3x4"))
 rectangular_ranks <- subset(rank_tab, grid %in% c("2x4", "3x4"))
@@ -521,12 +526,20 @@ Summarize MSE and bias for SRS (all balanced allocations) and BSS (the block-str
 - $\beta$ (treatment effect) = `r f1(beta_true)`
 - $\psi$ (spillover effect) = `r paste(sort(unique(rank_tab$Psi)), collapse = ', ')`
 - $\rho$ (spatial dependence) = `r co_ind$Rho` or `r co_dep$Rho`
+- $\sigma^2$ (error variance) = `r sigma2`
 :::
 
 ::: {.card .navy}
-<h3>Replications</h3>
+<h3>Replications per allocation</h3>
 
-10-50 per allocation depending on grid size
+```{r}
+#| echo: false
+#| results: asis
+# One bullet per grid, read from the saved grid settings.
+cat(sprintf("- %s grid: %d\n", sub("x", "×", grid_info$grid), grid_info$reps), sep = "")
+```
+
+Fewer replications on the 3×4 grid limit compute time, since it has `r grid_info$n_alloc[grid_info$grid == "3x4"]` allocations.
 :::
 
 ::: {.card .sim-error}
@@ -545,11 +558,16 @@ $R$ is the number of replications for allocation $a$.
 ::: {.notes}
 [1.25 min | running 11.75]
 
-- Choose the grid, the spillover regime and the two strengths. Enumerate the balanced allocations and mark those allowed under BSS. The outlined map shows a checkerboard on the 2×4 grid.
-- For each allocation, generate outcomes repeatedly and fit the spatial lag model each time. Subtract the true beta from each fitted beta, square the difference and average over the replications. The resulting MSE measures estimation error with that allocation and its exposure pattern fixed.
-- Average over all balanced allocations for SRS and over the allowed subset for BSS. The same allocation-level errors show how widely performance can vary across the individual draws a trial could make.
+- The flowchart follows one simulation from top to bottom. We first choose a scenario, which is a grid, a spillover mechanism, a value of ψ and a value of ρ. Then we list every balanced allocation of treatment on that grid and mark the ones that block stratified sampling allows. The outlined map is a checkerboard on the 2×4 grid.
 
-<!-- Chapter 2 lines 580–723; saved grid settings and loader. -->
+- For each balanced allocation, we repeat a simulation. Each replication generates outcomes from the spatial lag model, fits the model and records the estimated treatment effect. After the replications, we subtract the true β from each estimate, square the difference and average over the replications. That average is the mean squared error for that allocation, and the allocation's exposure pattern stays fixed throughout.
+
+- Every scenario uses an intercept of `r alpha_true`, a treatment effect of `r f1(beta_true)` and an error variance of `r sigma2`. The spillover effect takes the values `r paste(sort(unique(rank_tab$Psi)), collapse = ', ')`, spatial dependence is `r co_ind$Rho` or `r co_dep$Rho`, and each allocation gets `r grid_info$reps[1]` replications on the 2×4 and 3×3 grids and `r grid_info$reps[3]` on the 3×4 grid. The 3×4 grid has the most allocations, so we used fewer replications there to limit compute time.
+
+- Last, we average the allocation-level errors over all balanced allocations for SRS and over the allowed subset for BSS. The allocation-level errors also show how widely performance can vary across the individual allocations a trial could draw.
+
+
+<!-- Chapter 2 lines 580–723; saved grid settings and loader; error SD from code/UnifiedSpatialSim/02_simulation_core.R. -->
 :::
 
 ## BSS lowers mean error with control-only spillover and dependence {data-menu-title="Controls-only results" data-footer-part="Simulation Results"}
