@@ -81,7 +81,7 @@ Dr. Lin's conference deck. Quarto reads shared figures and theme files from
 the presentation root. Slide results come from `results/` and `review/`
 through `presentation/tools/load_results.R`. The standalone deck's setup verifies the
 2×4 controls-only assignment counts and MSE ranges. The revised standalone
-notes run about 24 minutes and the weight-scale discussion is in backup. See
+notes run about 23 minutes and the weight-scale discussion is in backup. See
 `presentation/standalone/reviews/2026-11-28-fix-report.md` for sources and
 checks. The second revision explains why rectangular checkerboards alias
 treatment and spillover under either regime and redraws the MSE exhibits at
