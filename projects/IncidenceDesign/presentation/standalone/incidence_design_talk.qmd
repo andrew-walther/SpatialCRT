@@ -475,7 +475,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 <!-- Chapter 3 lines 91–97 and 160. -->
 :::
 
-## On the grid, the spillover regime decides which design has the lowest error {data-menu-title="Grid accuracy" data-footer-part="Simulation Results"}
+## In simulation, the spillover regime dictates which design has lowest error {data-menu-title="Grid accuracy" data-footer-part="Simulation Results"}
 
 ::: {.columns}
 ::: {.column width="56%"}
@@ -488,7 +488,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 <tr><td style="text-align:left">`r display_names[6]`</td><td class="`r grid_classes[6, 1]`">`r sprintf("%.2f", grid_values[6, 1])`</td><td class="`r grid_classes[6, 2]`">`r sprintf("%.2f", grid_values[6, 2])`</td></tr>
 <tr><td style="text-align:left">SRS (MSE)</td><td>`r sprintf("%.3f", grid_srs[1])`</td><td>`r sprintf("%.3f", grid_srs[2])`</td></tr>
 </tbody></table>
-<p class="fig-note">Ratios of MSE to SRS at β = 1 with queen weights. Blue is lower, orange is higher, and grey means the paired 95% interval includes 1. Pooled coverage was 0.946–0.950 across designs.</p>
+<p class="fig-note">Ratios of MSE to SRS at β = 1 with queen weights. Each design is paired with SRS on the same incidence surface and parameter setting; the 95% interval is for the mean ratio over the 50 pairs. Blue is lower, orange is higher, and grey means the interval includes 1. Pooled coverage was 0.946–0.950 across designs.</p>
 :::
 ::: {.column width="44%"}
 <div class="card"><strong>Controls only</strong><br/>Guided saturation and Saturation Quadrants had `r grid_reduction` and 36.7% lower paired MSE than SRS.</div>
@@ -505,6 +505,24 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 - In the paired comparison under both-arms spillover, guided saturation had `r grid_increase` higher MSE. No design was detectably better than SRS. Pooling regimes, the six designs and SRS had t-interval coverage from 0.946 to 0.950. Across individual regime cells the range was 0.942 to 0.951.
 
 <!-- Chapter 3 lines 285 and 599, tab:grid-srs and fig:vs-srs; manuscript_paired_ratios.csv and manuscript_regime_means.csv. -->
+:::
+
+## On the grid, guided saturation reduced worst-decile error under controls-only spillover {data-menu-title="Grid allocation risk" data-footer-part="Simulation Results"}
+
+<img src="../figures/standalone_allocation_grid.png" alt="Assignment-specific error relative to simple random sampling on the grid, by design and spillover regime" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:600px!important;object-fit:contain">
+
+<p class="fig-note">Error across assignments relative to the average SRS assignment. Thin line: 5th–95th percentile. Box: middle half. Circle: mean.</p>
+
+- Under controls-only spillover, the worst-decile error of guided saturation was `r sprintf('%.2f', tail$Worst10_Ratio_SRS[1])` times that of SRS across grid settings with $\rho = 0$ or $0.5$ and $\psi = 0.5$ or $0.8$.
+
+::: {.notes}
+[0.75 min | running 11.75]
+
+- A trial draws one assignment, so the spread across assignments matters as well as the average. The plot shows each design's error across its possible assignments, relative to the average SRS assignment.
+
+- Under controls-only spillover on the grid, the worst tenth of guided saturation assignments had `r sprintf('%.2f', tail$Worst10_Ratio_SRS[1])` times the error of the worst tenth of SRS assignments.
+
+<!-- Chapter 3 lines 499–552, CTJ Figure 3 (grid half); downside_by_design.csv. -->
 :::
 
 ## SUD deaths were identified from death certificates with a validated algorithm {data-menu-title="SUD case identification" data-footer-part="Case Study"}
@@ -580,11 +598,11 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 
 ## Under controls-only spillover, guided saturation reduced worst-decile error {data-menu-title="Allocation risk" data-footer-part="Case Study"}
 
-<img src="../figures/standalone_allocation_distribution.png" alt="Assignment-specific error relative to simple random sampling by design, setting, and spillover regime" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:705px!important;object-fit:contain">
+<img src="../figures/standalone_allocation_nc.png" alt="Assignment-specific error relative to simple random sampling in the North Carolina case study, by design and spillover regime" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:705px!important;object-fit:contain">
 
-<p class="fig-note">Error across assignments relative to the average SRS assignment. Thin line: 5th–95th percentile. Box: middle half. Circle: mean. Grid above, North Carolina below.</p>
+<p class="fig-note">Error across assignments relative to the average SRS assignment. Thin line: 5th–95th percentile. Box: middle half. Circle: mean.</p>
 
-- Worst-decile error relative to SRS’s own worst decile was `r sprintf('%.2f', tail$Worst10_Ratio_SRS[1])` in the extreme grid settings and `r sprintf('%.2f', tail$Worst10_Ratio_SRS[2])` in the two refined NC settings.
+- Worst-decile error relative to SRS’s own worst decile was `r sprintf('%.2f', tail$Worst10_Ratio_SRS[2])` in the two refined NC settings.
 
 ::: {.notes}
 [1 min | running 15.75]

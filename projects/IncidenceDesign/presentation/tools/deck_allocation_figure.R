@@ -66,6 +66,27 @@ standalone_distribution <- fig +
 ggsave("presentation/figures/standalone_allocation_distribution.png",
        standalone_distribution, width = 18, height = 7.6, dpi = 155, device = ragg::agg_png)
 
+# The two halves of Figure 3 as separate slide figures: the grid half follows the grid
+# accuracy slide, and the North Carolina half stays with the case study.
+for (study in c("Simulation grid", "North Carolina")) {
+  half <- standalone_distribution %+% subset(f, Study == study) + facet_grid(. ~ Regime)
+  {
+    # Highlight box on the result each half calls out: Incidence-Guided Saturation
+    # under controls-only spillover (the row's 5th-95th percentile span, with a margin).
+    hit <- subset(f, Study == study & Design_ID == 8 & Regime == "Spillover to controls only")
+    stopifnot(nrow(hit) == 1L)
+    row_pos <- as.integer(hit$Label)
+    box <- data.frame(Regime = hit$Regime, xmin = hit$Q05 / 1.12, xmax = hit$Q95 * 1.12,
+                      ymin = row_pos - 0.5, ymax = row_pos + 0.5)
+    half <- half + geom_rect(data = box, inherit.aes = FALSE,
+                             aes(xmin = xmin, xmax = xmax, ymin = ymin, ymax = ymax),
+                             fill = NA, color = "#D55E00", linewidth = 1.6)
+  }
+  stem <- if (study == "Simulation grid") "grid" else "nc"
+  ggsave(sprintf("presentation/figures/standalone_allocation_%s.png", stem),
+         half, width = 18, height = 5.6, dpi = 155, device = ragg::agg_png)
+}
+
 ggsave(paste0(OUT, ".pdf"), fig, width = 15, height = 8.2)
 status <- system2("pdftoppm", c("-png", "-r", "150", "-singlefile", shQuote(paste0(OUT, ".pdf")), shQuote(OUT)))
 stopifnot(status == 0, file.exists(paste0(OUT, ".png")))
