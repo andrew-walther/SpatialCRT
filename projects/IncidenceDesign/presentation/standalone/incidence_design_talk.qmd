@@ -507,13 +507,13 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 <!-- Chapter 3 lines 285 and 599, tab:grid-srs and fig:vs-srs; manuscript_paired_ratios.csv and manuscript_regime_means.csv. -->
 :::
 
-## On the grid, guided saturation reduced worst-decile error under controls-only spillover {data-menu-title="Grid allocation risk" data-footer-part="Simulation Results"}
+## On the grid, guided saturation reduced downside allocation risk under control only spillover {data-menu-title="Grid allocation risk" data-footer-part="Simulation Results"}
 
 <img src="../figures/standalone_allocation_grid.png" alt="Assignment-specific error relative to simple random sampling on the grid, by design and spillover regime" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:600px!important;object-fit:contain">
 
 <p class="fig-note">Error across assignments relative to the average SRS assignment. Thin line: 5th–95th percentile. Box: middle half. Circle: mean.</p>
 
-- Under controls-only spillover, the worst-decile error of guided saturation was `r sprintf('%.2f', tail$Worst10_Ratio_SRS[1])` times that of SRS across grid settings with $\rho = 0$ or $0.5$ and $\psi = 0.5$ or $0.8$.
+- Under control only spillover, the worst-decile error of guided saturation was `r sprintf('%.2f', tail$Worst10_Ratio_SRS[1])` times that of SRS across the extreme grid settings, $\rho = 0$ or $0.5$ and $\psi = 0.5$ or $0.8$.
 
 ::: {.notes}
 [0.75 min | running 11.75]
@@ -598,13 +598,13 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 <!-- Chapter 3 lines 480–488 and yearly_primary_design_means.csv. The figure script checks the six designs in all four years and both regimes. -->
 :::
 
-## Under controls-only spillover, guided saturation reduced worst-decile error {data-menu-title="Allocation risk" data-footer-part="Case Study"}
+## Under control only spillover, guided saturation reduced downside allocation risk {data-menu-title="Allocation risk" data-footer-part="Case Study"}
 
 <img src="../figures/standalone_allocation_nc.png" alt="Assignment-specific error relative to simple random sampling in the North Carolina case study, by design and spillover regime" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:705px!important;object-fit:contain">
 
 <p class="fig-note">Error across assignments relative to the average SRS assignment. Thin line: 5th–95th percentile. Box: middle half. Circle: mean.</p>
 
-- Worst-decile error relative to SRS’s own worst decile was `r sprintf('%.2f', tail$Worst10_Ratio_SRS[2])` in the two refined NC settings.
+- Worst-decile error relative to SRS’s own worst decile was `r sprintf('%.2f', tail$Worst10_Ratio_SRS[2])` in the refined settings ($\rho = 0$ and $0.5$, $\psi = 0.8$), which were simulated further to tighten the estimates.
 
 ::: {.notes}
 [1 min | running 15.75]
@@ -669,7 +669,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 ::: {.card}
 <h3>Controls only</h3>
 
-Guided saturation reduced paired grid MSE by `r grid_reduction`. NC annual reductions were `r paste(nc_igs_drop, collapse = ' to ')`. The worst-decile ratio to SRS was `r sprintf('%.2f', tail$Worst10_Ratio_SRS[2])` in the two refined NC settings.
+Guided saturation reduced paired grid MSE by `r grid_reduction`. NC annual reductions were `r paste(nc_igs_drop, collapse = ' to ')`. The worst-decile ratio to SRS was `r sprintf('%.2f', tail$Worst10_Ratio_SRS[2])` in the refined settings ($\rho = 0$ and $0.5$, $\psi = 0.8$), which were simulated further to tighten the estimates.
 :::
 ::: {.card .navy}
 <h3>Both arms</h3>
