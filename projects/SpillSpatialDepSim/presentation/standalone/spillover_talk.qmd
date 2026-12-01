@@ -570,46 +570,45 @@ $R$ is the number of replications for allocation $a$.
 <!-- Chapter 2 lines 580–723; saved grid settings and loader; error SD from code/UnifiedSpatialSim/02_simulation_core.R. -->
 :::
 
-## BSS lowers mean error with control-only spillover and dependence {data-menu-title="Controls-only results" data-footer-part="Simulation Results"}
+## Block stratified sampling lowers average error under control-only spillover and spatial dependence {#bss-lowers-mean-error-with-control-only-spillover-and-dependence data-menu-title="Controls-only results" data-footer-part="Simulation Results"}
 
-<img class="fig-full" src="../figures/standalone_mse_controls.png" alt="Treatment MSE across SRS assignments and both design means, control-only spillover" style="max-height: 610px;">
+<img class="fig-full" src="../figures/standalone_mse_controls.png" alt="Treatment MSE across SRS assignments and both design means, control-only spillover" style="max-height: 520px;">
 
-<p class="fig-note">Boxes show the SRS assignment distribution. ◆ BSS mean, × SRS mean. Panels use different vertical scales. The numbers below use ψ = `r co_ind$Psi`.</p>
+<p class="fig-note">2×4 grid. Boxes show the SRS assignment distribution. ◆ BSS mean, × SRS mean. Panels use different vertical scales. The numbers below use ψ = `r co_ind$Psi`.</p>
 
-- With dependence (ρ = `r co_dep$Rho`): BSS `r f3(co_dep$BSS_mean)`, SRS `r f3(co_dep$SRS_mean)`.
-- Without dependence (ρ = `r co_ind$Rho`): SRS `r f3(co_ind$SRS_mean)`, BSS `r f3(co_ind$BSS_mean)`.
+- With spatial dependence (ρ = `r co_dep$Rho`): BSS `r f3(co_dep$BSS_mean)`, SRS `r f3(co_dep$SRS_mean)`.
+- Without spatial dependence (ρ = `r co_ind$Rho`): SRS `r f3(co_ind$SRS_mean)`, BSS `r f3(co_ind$BSS_mean)`.
 
-<p class="fig-note">Without dependence, `r sum(!i7_exposed)` of `r n24` assignments leave a control unexposed (MSE up to `r f3(i7_some_unexposed[2])`). The other `r sum(i7_exposed)`, including both BSS assignments, have MSE `r paste(f2(i7_all_exposed), collapse = "–")`.</p>
+<p class="fig-note">Without spatial dependence, `r sum(!i7_exposed)` of `r n24` assignments leave a control unexposed (MSE up to `r f3(i7_some_unexposed[2])`). The other `r sum(i7_exposed)`, including both BSS assignments, have MSE `r paste(f2(i7_all_exposed), collapse = "–")`.</p>
 
 ::: {.notes}
 [1.25 min | running 13]
 
-- Start with the result on the two-by-four grid under controls-only spillover. Along the horizontal axis we increase the spillover effect, psi. The vertical axis is mean squared error for the intervention coefficient. Each box summarizes the spread across SRS-eligible assignments. The navy diamonds give the BSS means. The crosses give the SRS means. Read the two panels separately because their vertical scales differ.
+- Start with the result on the two-by-four grid under controls-only spillover; the larger grids come later. Along the horizontal axis we increase the spillover effect, psi. The vertical axis is mean squared error for the intervention coefficient. Each box summarizes the spread across SRS-eligible assignments. The navy diamonds give the BSS means. The crosses give the SRS means. Read the two panels separately because their vertical scales differ.
 
-- In the left panel, with generating dependence, the diamond is lower than the cross at each spillover strength. At psi equal to `r co_dep$Psi`, the respective MSEs are `r f3(co_dep$BSS_mean)` and `r f3(co_dep$SRS_mean)`. At the strongest spillover shown, the means nearly meet. The right panel has no dependence. There the SRS mean is lower.
+- In the left panel, with spatial dependence in the generating model, the diamond is lower than the cross at each spillover strength. At psi equal to `r co_dep$Psi`, the respective MSEs are `r f3(co_dep$BSS_mean)` and `r f3(co_dep$SRS_mean)`. At the strongest spillover shown, the means nearly meet. The right panel has no spatial dependence. There the SRS mean is lower.
 
 - We can explain much of the right panel by splitting the assignments at this first spillover setting. Of the `r n24` eligible draws, `r sum(!i7_exposed)` leave at least one control unexposed. Their errors are close to zero. The remaining `r sum(i7_exposed)` expose every control and have MSE from `r f2(i7_all_exposed[1])` to `r f2(i7_all_exposed[2])`. Both BSS assignments are in that second group. We will use those exposure patterns to explain what the treatment coefficient estimates.
 
 <!-- Chapter 2 lines 724–754. Rook classification and saved per-assignment CSV joined by assignment index. -->
 :::
 
-## SRS lowers mean error with spillover into both arms {data-menu-title="Both-arms results" data-footer-part="Simulation Results"}
+## Random sampling has smaller average error when spillover affects both arms {#srs-lowers-mean-error-with-spillover-into-both-arms data-menu-title="Both-arms results" data-footer-part="Simulation Results"}
 
-<img class="fig-full" src="../figures/standalone_mse_both.png" alt="Treatment MSE across SRS assignments and both design means, spillover into both arms" style="max-height: 630px;">
+<img class="fig-full" src="../figures/standalone_mse_both.png" alt="Treatment MSE across SRS assignments and both design means, spillover into both arms" style="max-height: 620px;">
 
-<p class="fig-note">Boxes show the SRS assignment distribution. ◆ BSS mean, × SRS mean. Panels use different vertical scales. The numbers below use ψ = `r co_ind$Psi`.</p>
+<p class="fig-note">2×4 grid. Boxes show the SRS assignment distribution. ◆ BSS mean, × SRS mean. Panels use different vertical scales. The numbers below use ψ = `r co_ind$Psi`.</p>
 
-- With dependence (ρ = `r ci_dep$Rho`): SRS `r f3(ci_dep$SRS_mean)`, BSS `r f3(ci_dep$BSS_mean)`.
-- Without dependence (ρ = `r ci_ind$Rho`): SRS `r f3(ci_ind$SRS_mean)`, BSS `r f3(ci_ind$BSS_mean)`.
+- With spatial dependence (ρ = `r ci_dep$Rho`): SRS `r f3(ci_dep$SRS_mean)`, BSS `r f3(ci_dep$BSS_mean)`.
+- Without spatial dependence (ρ = `r ci_ind$Rho`): SRS `r f3(ci_ind$SRS_mean)`, BSS `r f3(ci_ind$BSS_mean)`.
 
-<p class="fig-note">The checkerboard exposure pattern is the same under either spillover regime.</p>
 
 ::: {.notes}
 [1.25 min | running 14.25]
 
 - The axes and symbols are the same, but spillover can now reach both arms. Compare the diamonds and crosses at the same value of psi. The SRS mean is lower in both panels. That pattern holds over the spillover settings on this grid and on the two larger grids.
 
-- The BSS diamonds are the same as on the previous slide because the exposure pattern is the same under either regime. Some SRS assignments put two treated districts next to each other. When spillover can reach treated districts, that adds exposure variation within the treated arm.
+- The BSS diamonds are the same as on the previous slide, because a checkerboard has the same exposure pattern under either regime. Some SRS assignments put two treated districts next to each other. When spillover can reach treated districts, that adds exposure variation within the treated arm.
 
 - The means and the extremes can give different impressions. In the dependence example, the largest SRS MSE was `r f2(ci_risk$SRS_max)`, against `r f2(ci_risk$BSS_max)` for BSS. SRS has lower average error here, even though it includes a draw with a larger error than either checkerboard.
 - The width of the boxes does not determine which mean is lower. Some assignments have errors well above the middle half of the SRS distribution. Follow the crosses for the design-average comparison and use the box and the outliers to see what an individual trial could draw.

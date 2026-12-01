@@ -97,19 +97,21 @@ result_text <- theme(axis.text = element_text(size = 26),
                      legend.text = element_text(size = 26))
 d <- all_alloc %>%
   mutate(regime = factor(spill, levels = spill_labels, labels = regimes),
-         dependence = factor(Rho, levels = c(.01, 0), labels = c("Dependence (ρ = 0.01)", "No dependence (ρ = 0)")))
+         dependence = factor(Rho, levels = c(.01, 0), labels = c("Spatial dependence (ρ = 0.01)", "No spatial dependence (ρ = 0)")))
 stopifnot(!anyNA(d[c("regime", "dependence", "MSE")]))
 for (regime_name in regimes) {
   sample <- subset(d, grid == "2x4" & regime == regime_name)
   means <- sample %>% summarise(SRS = mean(MSE), BSS = mean(MSE[is_BSS]), .by = c(Psi, dependence))
   stopifnot(nrow(means) == 8L)
+  # Colour: SRS assignment distribution in light blue, BSS mean as a navy diamond,
+  # SRS mean as an amber cross, so the two design means stand apart from the boxes.
   plot <- ggplot(sample, aes(factor(Psi), MSE)) +
-    geom_boxplot(fill = gray, colour = "#54606A", outlier.alpha = 0.45) +
-    geom_point(data = means, aes(y = BSS, shape = "BSS mean"), colour = navy, size = 4.5) +
-    geom_point(data = means, aes(y = SRS, shape = "SRS mean"), colour = "#9C4B00", size = 4.5) +
+    geom_boxplot(fill = "#BFDDF1", colour = blue, outlier.colour = blue, outlier.alpha = 0.55) +
+    geom_point(data = means, aes(y = SRS, shape = "SRS mean"), colour = "#C77700", size = 6, stroke = 1.8) +
+    geom_point(data = means, aes(y = BSS, shape = "BSS mean"), colour = navy, size = 6) +
     facet_wrap(vars(dependence), scales = "free_y") +
     scale_shape_manual(NULL, values = c("BSS mean" = 18, "SRS mean" = 4)) +
-    labs(x = "Spillover effect ψ", y = "MSE of the treatment estimate") +
+    labs(x = "Spillover effect ψ", y = "MSE (treatment estimate)") +
     result_text
   save_slide_plot(plot, if (regime_name == regimes[1]) "mse_controls" else "mse_both", 18, 6.5)
 }
