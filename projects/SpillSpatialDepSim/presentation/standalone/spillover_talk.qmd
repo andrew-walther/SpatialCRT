@@ -801,37 +801,39 @@ Before restricting assignments, check that exposure varies among controls. A che
 <!-- Sources: Chapter 2 lines 997–1015 and 1173–1277. Saved 2×4 assignment results. -->
 :::
 
-## Match the assignment rule to where spillover is expected to reach {data-menu-title="Take-home" data-footer-part="Discussion"}
+## The expected spillover mechanism should guide the assignment rule {#match-the-assignment-rule-to-where-spillover-is-expected-to-reach data-menu-title="Take-home" data-footer-part="Discussion"}
 
-<div class="take-home">
+<div class="take-home light" style="font-size: 0.85em; padding: 0.3em 0.9em; margin: 0.2em 0 0.4em;">
 <ul>
-<li>Which assignment rule has lower average error depends on where spillover reaches.</li>
-<li>In the 2×4 example with controls-only spillover and dependence, BSS avoided the largest single-assignment errors.</li>
-<li>Consideration: a checkerboard exposes every control, which means β̂ targets <span style="white-space: nowrap;">β − ψ</span>.</li>
+<li>The assignment rule with lower average error depends on which clusters spillover reaches.</li>
+<li>In the 2×4 grid with control-only spillover and spatial dependence, BSS avoided the largest single-allocation errors.</li>
+<li>Consideration: a pure “checkerboard” design exposes every control, meaning β̂ ≈ <span style="white-space: nowrap;">β − ψ</span> without spatial dependence.</li>
 </ul>
 </div>
 
-::: {.cards .two}
+::: {.cards .two style="margin-top: 0.3em; font-size: 0.88em; line-height: 1.25;"}
 ::: {.card}
 <h3>Controls only</h3>
 
-With dependence, BSS had lower average error on all three grids. At ψ = `r co_high$Psi`, the means were nearly equal on the rectangular grids. Without dependence, the comparison varied by grid.
+- Under spatial dependence, BSS had lower average error on all three grids.
+- At ψ = `r co_high$Psi`, the means were nearly equal on the rectangular grids.
+- Without spatial dependence, the comparison varied by grid.
 :::
 ::: {.card .navy}
 <h3>Both arms</h3>
 
-SRS had lower average error throughout the study.
+- SRS had lower average estimation error in all settings considered.
 :::
 :::
 
-- Worst MSE in the 2×4 controls-only example at ψ = `r co_dep$Psi`, generating ρ = `r co_dep$Rho`: `r f2(co_dep$SRS_max)` SRS, `r f2(co_dep$BSS_max)` BSS.
+<div class="callout-center" style="font-size: 0.85em; margin-top: 0.4em;">Worst MSE in the 2×4 controls-only example at ψ = `r co_dep$Psi`, generating ρ = `r co_dep$Rho`: `r f2(co_dep$SRS_max)` SRS, `r f2(co_dep$BSS_max)` BSS</div>
 
 <p class="src">Walther, Van Deinse, and Lin. <em>BMC Medical Research Methodology</em>, 2026. doi:10.1186/s12874-026-02968-0.</p>
 
 ::: {.notes}
 [1 min | running 23]
 
-- The result depends on both spillover and outcome dependence. When spillover reached controls only and outcomes were dependent, block stratification had lower average error on all three grids. The difference was small at the largest spillover strength on the rectangular grids. Without dependence, the comparison varied by grid. When spillover reached both arms, simple random sampling had lower mean error throughout the study.
+- The result depends on both spillover and spatial dependence. When spillover reached controls only and outcomes were spatially dependent, block stratification had lower average error on all three grids. The difference was small at the largest spillover strength on the rectangular grids. Without spatial dependence, the comparison varied by grid. When spillover reached both arms, simple random sampling had lower mean error in all settings.
 
 - One consideration goes with this guidance. On the rectangular grids, the checkerboards expose every control and no treated cluster. Under either regime the fitted treatment coefficient combines treatment and spillover as beta minus psi. For a study with one realized assignment, we would look at the average error, the high-error draws and whether the assignment gives us a way to separate the two effects.
 
