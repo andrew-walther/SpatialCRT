@@ -653,6 +653,17 @@ p15 <- ggplot(nc) + geom_sf(aes(fill = lme_mco), colour = "#6b7178", linewidth =
   theme_void(base_size = 22) + theme(legend.position = "bottom") + guides(fill = guide_legend(nrow = 2))
 save_png(p15, "fig_nc_mco.png", 14, 6.6)
 
+# 14b / 15b: the same two maps at slide-6 size (half the slide width each), without
+# county names and with larger legend text so both stay readable side by side.
+p14b <- p14 + geom_blank() + theme(legend.text = element_text(size = 22), legend.title = element_text(size = 22))
+save_png(p14b, "fig_nc_dcs_districts_half.png", 9, 5.2)
+p15b <- ggplot(nc) + geom_sf(aes(fill = lme_mco), colour = "#6b7178", linewidth = 0.25) +
+  scale_fill_manual("Managed care", values = c("Alliance Health" = "#D9A8D2", "Partners Health Management" = "#7FA6CE",
+                                          "Trillium Health Resources" = "#BFE0B1", "Vaya Health" = "#C9E3F3"),
+                    labels = c("Alliance", "Partners", "Trillium", "Vaya")) +
+  theme_void(base_size = 22) + theme(legend.position = "bottom") + guides(fill = guide_legend(nrow = 1))
+save_png(p15b, "fig_nc_mco_half.png", 9, 5.2)
+
 # 16: the example best-effort BSS allocation of the 31 districts (manuscript figure).
 # Treated districts as hard-coded in code/NCTrtMaps.Rmd (treatment_districts_list).
 treated16 <- c("1", "3", "4", "7", "10", "12", "13", "15", "19A", "19B", "21", "23", "24", "27", "30")
