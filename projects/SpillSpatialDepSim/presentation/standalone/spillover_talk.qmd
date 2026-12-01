@@ -59,6 +59,14 @@ co33 <- scenario(rank_tab, "3x3", CO, 0)
 co34 <- scenario(rank_tab, "3x4", CO, 0)
 co34_high <- scenario(rank_tab, "3x4", CO, 0.01, 0.8)
 co34_dep <- scenario(rank_tab, "3x4", CO, 0.01)
+# Claims on the larger-grid slide: with spatial dependence, BSS has the lower mean under
+# controls-only spillover and SRS under both-arms spillover, on both larger grids and every psi.
+larger_dep <- subset(rank_tab, grid != "2x4" & Rho == 0.01)
+stopifnot(all(larger_dep$BSS_mean[larger_dep$spill == CO] < larger_dep$SRS_mean[larger_dep$spill == CO]),
+          all(larger_dep$SRS_mean[larger_dep$spill == CI] < larger_dep$BSS_mean[larger_dep$spill == CI]),
+          co33$BSS_mean < co33$SRS_mean, co34$SRS_mean < co34$BSS_mean)
+# Ranges for the rank slide: share of SRS assignments above the BSS mean.
+rank_co_dep <- range(rank_tab$pct_SRS_worse[rank_tab$spill == CO & rank_tab$Rho == 0.01])
 
 # I.8 uses the saved assignment-rank CSV for the maxima and cross-checks it
 # against the ranks computed by the shared result loader.
@@ -668,34 +676,44 @@ $R$ is the number of replications for allocation $a$.
 <!-- Chapter 2 lines 690–754; saved assignment ranks. -->
 :::
 
-## The larger grids agree, with one exception without dependence {data-menu-title="Larger grids" data-footer-part="Simulation Results"}
+## Findings are consistent across the larger grid settings {#the-larger-grids-agree-with-one-exception-without-dependence data-menu-title="Larger grids" data-footer-part="Simulation Results"}
 
-<img class="fig-full" src="../figures/standalone_mse_larger_grids.png" alt="Mean-error comparisons on larger grids" style="max-height: 700px;">
+<img class="fig-full" src="../figures/standalone_mse_larger_grids.png" alt="Mean-error comparisons on larger grids" style="max-height: 590px;">
+
+::: {.card style="margin-top: 0.2em; font-size: 0.88em; line-height: 1.25;"}
+- With spatial dependence on the larger grids:
+    - BSS has the lower mean error under control-only spillover
+    - SRS has the lower mean error under both-arms spillover
+- **Exception:** without spatial dependence and with controls-only spillover, BSS is lower on 3×3 and SRS is lower on 3×4.
+:::
 
 ::: {.notes}
 [1.25 min | running 18]
 
-- The top row shows controls-only spillover and the bottom row shows spillover into both arms. The columns separate the two larger grids and dependence settings. Boxes show the SRS distribution for each psi, and each navy diamond is a BSS assignment. The vertical axis uses a square-root scale and can differ by row. Look at the position of the diamonds within the distributions, rather than comparing heights across unrelated panels.
+- The top row shows controls-only spillover and the bottom row shows spillover into both arms. The columns separate the two larger grids and the spatial dependence settings, with blue boxes for spatial dependence and amber boxes for none. Boxes show the SRS distribution for each psi, and each navy diamond is a BSS assignment. The vertical axis uses a square-root scale and can differ by row. Look at the position of the diamonds within the distributions, rather than comparing heights across unrelated panels.
 
-- With dependence and spillover into controls only, BSS has lower mean error on both larger grids. With both arms exposed, the SRS mean is lower. Without dependence and with controls-only spillover, the grids differ. On the three-by-three grid at psi equal to `r co33$Psi` the BSS mean is `r f3(co33$BSS_mean)` and the SRS mean is `r f3(co33$SRS_mean)`. The odd grid allows near-checkerboards that leave an unexposed control. On the three-by-four grid every checkerboard exposes all controls and the SRS mean is lower there.
+- With spatial dependence and spillover into controls only, BSS has lower mean error on both larger grids. With both arms exposed, the SRS mean is lower. Without spatial dependence and with controls-only spillover, the grids differ. On the three-by-three grid at psi equal to `r co33$Psi` the BSS mean is `r f3(co33$BSS_mean)` and the SRS mean is `r f3(co33$SRS_mean)`. The odd grid allows near-checkerboards that leave an unexposed control. On the three-by-four grid every checkerboard exposes all controls and the SRS mean is lower there.
 - There is another reason to keep the rows separate. Both-arms exposure can change the fitted spillover contrast in the SRS set. For the BSS diamonds, treatment separation keeps the treated districts unexposed in either row. What changes across rows is the comparison set around those diamonds.
 
 <!-- Chapter 2 lines 793–907; saved assignment ranks. -->
 :::
 
-## Where BSS falls among the SRS assignments depends on the regime {data-menu-title="Where BSS ranks" data-footer-part="Simulation Results"}
+## BSS tends to outperform SRS under the control-only spillover mechanism {#where-bss-falls-among-the-srs-assignments-depends-on-the-regime data-menu-title="Where BSS ranks" data-footer-part="Simulation Results"}
 
-<img class="fig-full" src="../figures/standalone_bss_rank.png" alt="The position of BSS among SRS assignments varies by regime" style="max-height: 680px;">
+<img class="fig-full" src="../figures/standalone_bss_rank.png" alt="The position of BSS among SRS assignments varies by regime" style="max-height: 560px;">
 
-<p class="fig-note">The dashed line marks half of the SRS-eligible assignments. Each point represents one spillover strength for one grid.</p>
+::: {.card style="margin-top: 0.3em; font-size: 0.95em;"}
+- Each point is one spillover strength on one grid. A point to the right of the dashed line means the BSS mean is below the median SRS error.
+- Controls only, with spatial dependence: `r sprintf('%.0f', rank_co_dep[1])`% to `r sprintf('%.0f', rank_co_dep[2])`% of SRS assignments have higher error than the BSS mean. Both arms: at most `r sprintf('%.0f', ci_rank_max)`%.
+:::
 
 ::: {.notes}
 [1.25 min | running 19.25]
 
-- This plot asks where the BSS mean falls within the set of individual SRS errors. On the horizontal axis we report the percentage of SRS-eligible assignments whose MSE is larger than that BSS mean. Each color and shape identifies a grid. There is one point for each value of psi in each grid and panel. The dashed reference marks half of the assignments.
+- This plot asks where the BSS mean falls within the set of individual SRS errors. On the horizontal axis we report the percentage of SRS-eligible assignments whose MSE is larger than that BSS mean. Each color and shape identifies a grid. There is one point for each value of psi in each grid and panel. The dashed reference marks 50 percent, which is where the BSS mean equals the median SRS error.
 
-- In the controls-only panel with dependence, the shares range from `r sprintf('%.1f%%', co_dep_rank[1])` to `r sprintf('%.1f%%', co_dep_rank[2])` over the three grids and four spillover strengths. In the both-arms panel, the share is at most `r sprintf('%.1f%%', ci_rank_max)`. In that regime the BSS mean is usually above most individual SRS errors. The plot compares a design average with individual draws. It tells us how much of the SRS distribution lies on each side of the BSS mean. To compare the two rules in a trial, we also need the errors within the BSS subset and the probability of drawing each eligible pattern.
-- A point near the right edge means that most random assignments are worse than the BSS average. A point near the left edge means the opposite. The line at half is a reading aid for this percentage. It is not a significance threshold.
+- In the controls-only panel with spatial dependence, the shares range from `r sprintf('%.1f%%', co_dep_rank[1])` to `r sprintf('%.1f%%', co_dep_rank[2])` over the three grids and four spillover strengths. In the both-arms panel, the share is at most `r sprintf('%.1f%%', ci_rank_max)`. In that regime the BSS mean is usually above most individual SRS errors. The plot compares a design average with individual draws. It tells us how much of the SRS distribution lies on each side of the BSS mean. To compare the two rules in a trial, we also need the errors within the BSS subset and the probability of drawing each eligible pattern.
+- A point near the right edge means that most random assignments are worse than the BSS average. A point near the left edge means the opposite. The dashed line at 50 percent marks the median of the SRS assignments. It is a reading aid and not a significance threshold.
 
 <!-- Saved bss_rank_among_srs.csv and loader rank calculation. -->
 :::

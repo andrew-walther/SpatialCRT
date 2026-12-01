@@ -119,14 +119,26 @@ for (regime_name in regimes) {
 large <- subset(d, grid != "2x4")
 large$panel <- factor(paste(sub("x", "×", large$grid), ifelse(large$Rho == 0, "ρ = 0", "ρ = 0.01")),
                       levels = c("3×3 ρ = 0.01", "3×3 ρ = 0", "3×4 ρ = 0.01", "3×4 ρ = 0"))
+# Colour the SRS boxes by the spatial dependence setting (blue with, amber without) and draw
+# each BSS assignment as a navy diamond with a white outline so it stands out from the boxes.
+dep_cols <- c("Spatial dependence (ρ = 0.01)" = "#BFDDF1", "No spatial dependence (ρ = 0)" = "#F6DDB0")
+dep_edge <- c("Spatial dependence (ρ = 0.01)" = blue, "No spatial dependence (ρ = 0)" = "#9C6A00")
 large_plot <- ggplot(large, aes(factor(Psi), MSE)) +
-  geom_boxplot(fill = gray, colour = "#54606A", outlier.alpha = 0.35) +
-  geom_point(data = subset(large, is_BSS), aes(shape = "BSS assignment"), size = 3.5, colour = navy,
+  geom_boxplot(aes(fill = dependence, colour = dependence), outlier.alpha = 0.35, linewidth = 0.6) +
+  geom_point(data = subset(large, is_BSS), aes(shape = "BSS assignment"), size = 4.2,
+             fill = navy, colour = "white", stroke = 0.9,
              position = position_jitter(width = 0.1, height = 0, seed = 3)) +
   facet_grid(regime ~ panel, scales = "free_y") +
-  scale_shape_manual(NULL, values = c("BSS assignment" = 18)) +
+  scale_fill_manual(NULL, values = dep_cols) +
+  scale_colour_manual(NULL, values = dep_edge, guide = "none") +
+  scale_shape_manual(NULL, values = c("BSS assignment" = 23)) +
   scale_y_sqrt() +
-  labs(x = "Spillover effect ψ", y = "MSE (square-root scale)")
+  guides(fill = guide_legend(order = 1, override.aes = list(shape = NA)),
+         shape = guide_legend(order = 2)) +
+  labs(x = "Spillover effect ψ", y = "MSE (square-root scale)") +
+  theme(axis.text = element_text(size = 20), axis.title = element_text(size = 22),
+        strip.text = element_text(size = 20, face = "bold"), legend.text = element_text(size = 20),
+        panel.spacing = grid::unit(12, "pt"))
 save_slide_plot(large_plot, "mse_larger_grids", 15, 6.5)
 
 rank <- rank_tab %>%
@@ -135,13 +147,24 @@ rank <- rank_tab %>%
          grid = sub("x", "×", grid))
 rank_plot <- ggplot(rank, aes(pct_SRS_worse, dependence, colour = grid,
                               shape = grid, group = interaction(grid, Psi))) +
-  geom_vline(xintercept = 50, colour = "grey65", linetype = "dashed") +
-  geom_point(size = 4.2, position = position_dodge(width = 0.65)) +
+  geom_vline(aes(xintercept = 50, linetype = "Median of SRS assignments"),
+             colour = "grey45", linewidth = 1) +
+  geom_point(size = 4.6, position = position_dodge(width = 0.65)) +
   facet_wrap(vars(regime), nrow = 1) +
   scale_colour_manual(values = c(navy, blue, "#9C4B00")) +
+  scale_linetype_manual(NULL, values = c("Median of SRS assignments" = "dashed")) +
   scale_x_continuous(breaks = seq(0, 100, 25), limits = c(0, 100)) +
   labs(x = "SRS assignments with higher error than the BSS mean (%)", y = NULL,
-       shape = "Grid", colour = "Grid")
+       shape = "Grid", colour = "Grid") +
+  # Each regime is boxed as its own panel with a wide gap, so the two horizontal axes
+  # read as separate scales rather than one continuous axis.
+  theme(panel.border = element_rect(colour = "grey55", fill = NA, linewidth = 0.9),
+        panel.background = element_rect(fill = "#F6F8FB", colour = NA),
+        panel.spacing = grid::unit(46, "pt"),
+        axis.text = element_text(size = 20), axis.title = element_text(size = 22),
+        strip.text = element_text(size = 22, face = "bold"),
+        legend.text = element_text(size = 20), legend.title = element_text(size = 20),
+        legend.box = "horizontal")
 save_slide_plot(rank_plot, "bss_rank", 13, 5.6)
 
 for (grid_name in c("3x3", "3x4")) {
