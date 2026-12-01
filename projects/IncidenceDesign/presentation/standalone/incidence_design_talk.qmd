@@ -43,6 +43,14 @@ annual_rates <- with(annual_total, 100000 * deaths / person_years)
 college_rates <- range(pooled$rate_per_100k)
 counts <- format(c(deaths, person_years), big.mark = ",", scientific = FALSE, trim = TRUE)
 
+# Incidence-surface dependence values come from the grid simulation script.
+sim_src <- readLines("../../code/05_run_simulation.R")
+rho_x_line <- grep("^rho_incidence_vals *<-", sim_src, value = TRUE)
+stopifnot(length(rho_x_line) == 1L)
+rho_x <- eval(parse(text = sub("^rho_incidence_vals *<- *", "", sub("#.*$", "", rho_x_line))))
+stopifnot(is.numeric(rho_x), length(rho_x) == 2L)
+rho_x_txt <- paste(format(rho_x, nsmall = 1), collapse = ", ")
+
 # A3 uses Tau for the paper's intervention coefficient β and Beta for τ.
 power <- read.csv("../../application/results/methods_ext_2026-10/summaries_v2/a3_settings.csv")
 primary <- subset(power, Mechanism == "random" & N == n_colleges &
@@ -444,13 +452,13 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 <!-- Chapter 3 lines 101–150 and 1190–1210. -->
 :::
 
-## The grid study varied each condition a trial cannot fix in advance {data-menu-title="Grid scenarios" data-footer-part="Simulation Results"}
+## Simulation parameters are varied for sensitivity analysis {data-menu-title="Grid scenarios" data-footer-part="Simulation Results"}
 
-<table class="deck" style="font-size: 0.8em; margin-top: 0.4em;">
+<table class="deck param-table" style="font-size: 0.88em; margin-top: 0.5em;">
 <thead><tr><th style="text-align:left">Condition</th><th style="text-align:left">Values</th></tr></thead>
 <tbody>
 <tr><td style="text-align:left">Study region</td><td style="text-align:left">10 × 10 grid of 100 clusters; queen neighbors (rook, edges only, as a sensitivity)</td></tr>
-<tr><td style="text-align:left">How incidence varies across space</td><td style="text-align:left">Independent, spatially smooth (2 strengths), Poisson death counts (2 strengths)</td></tr>
+<tr><td style="text-align:left">How incidence varies across space</td><td style="text-align:left">Independent; spatially smooth ($\rho_X$ = `r rho_x_txt`); Poisson counts ($\rho_X$ = `r rho_x_txt`)</td></tr>
 <tr><td style="text-align:left">Spatial dependence of outcomes, $\rho$</td><td style="text-align:left">0, 0.01, 0.2, 0.5</td></tr>
 <tr><td style="text-align:left">Spillover magnitude, $\psi$</td><td style="text-align:left">0.5, 0.6, 0.7, 0.8</td></tr>
 <tr><td style="text-align:left">Spillover regime</td><td style="text-align:left">Controls only, both arms</td></tr>
