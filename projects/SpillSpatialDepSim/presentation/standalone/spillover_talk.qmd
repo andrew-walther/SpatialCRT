@@ -339,39 +339,37 @@ Restrict intervention assignment so that treated areas are separated from each o
 
 :::
 
-## Neighbors can share an edge, a corner, or a distance band {data-menu-title="Neighbor definitions" data-footer-part="Methods"}
+## Neighboring clusters are classified by levels of proximity {#neighbors-can-share-an-edge-a-corner-or-a-distance-band data-menu-title="Neighbor definitions" data-footer-part="Methods"}
 
-<img class="fig-full" src="../figures/standalone_neighbors.png" alt="Neighbors can share an edge, a corner, or a distance band" style="max-height: 720px;">
+<img class="fig-full" src="../figures/standalone_neighbors.png" alt="Rook, queen and distance-based neighbors of a reference cluster" style="max-height: 640px;">
 
-<p class="fig-note">The simulations use edge (rook) neighbors.</p>
+<div class="callout-center" style="font-size: 1.15em; font-weight: 600;">The simulations use Rook (edge) neighbors</div>
 
 ::: {.notes}
 [1 min | running 6.75]
 
-- Before defining exposure, we need to decide which regions count as neighbors. Each panel shows the same focal cluster in navy. Amber cells are the neighbors under that panel’s rule. In the left panel neighbors share an edge with the focal cell. This is rook contiguity. The middle panel adds the diagonal cells whose corners touch. The right panel uses distance, which can include cells that neither share an edge nor touch a corner.
+- Before we can define exposure, we have to decide which clusters count as neighbors. Each panel shows the same reference cluster in navy, and the amber clusters are its neighbors under that panel's rule. In the left panel, neighbors share an edge with the reference cluster. This is the rook definition. The middle panel is the queen definition, which adds the clusters that touch only at a corner. The right panel is distance-based, so it can include clusters that share neither an edge nor a corner.
 
-- We use the rule on the left throughout the grid simulations. A treated district can directly expose a control through a shared edge. The same rook graph determines which outcomes enter a district’s spatial lag. This is a convenient way to enumerate exposures on a grid. For a probation trial, the corresponding rule would have to reflect how officers, courts, and providers actually interact.
+- All of the grid simulations use the rook definition on the left. A treated cluster can directly expose a control through a shared edge, and the same rook neighbors determine which outcomes enter a cluster's spatial lag. This makes it simple to count exposures on a grid. For a probation trial, the neighbor definition would have to reflect how officers, courts and treatment providers actually interact.
 
 <!-- Chapter 2 lines 243–270. -->
 :::
 
-## Spillover can reach controls only or both arms {data-menu-title="Spillover regimes" data-footer-part="Methods"}
+## The spillover mechanism determines which clusters are affected {#spillover-can-reach-controls-only-or-both-arms data-menu-title="Spillover regimes" data-footer-part="Methods"}
 
-<img class="fig-full" src="../figures/standalone_spillover_regimes.png" alt="Binary exposure under the two spillover regimes" style="max-height: 680px;">
+<img class="fig-full" src="../figures/standalone_spillover_regimes.png" alt="Binary exposure under the two spillover regimes" style="max-height: 620px;">
 
-<p class="fig-note">One treated neighbor sharing an edge is enough for exposure.</p>
+<div class="callout-center" style="font-size: 1.1em; font-weight: 600;">For binary exposure, any treated neighbor sharing an edge is enough for spillover exposure</div>
 
 ::: {.notes}
 [1.25 min | running 8]
 
-- The two panels use the same assignment. Navy marks treated districts and gray marks controls. Amber circles mark exposure. Start with the controls-only panel. Three of the gray cells share an edge with a navy cell, and each has an exposure marker. The gray cell in the bottom row, third from the left, has no treated rook neighbor. None of the navy cells can receive spillover in this regime.
+- Both panels use the same assignment of treatment, with navy for treated clusters and gray for controls. An amber circle marks a cluster that is exposed to spillover. In the controls-only panel, three of the gray clusters share an edge with a treated cluster, and each has an amber circle. The gray cluster in the bottom row, third from the left, has no treated neighbor and is unexposed. No treated cluster can be exposed under this mechanism.
 
-- Now look at the both-arms panel. The same gray cells are exposed. The three navy cells that touch one another also get exposure markers. The isolated navy cell at the top right stays unexposed. This is an example of exposure variation within the treated arm. Both panels have exactly the same treatment assignments. Only the exposure rule changed.
+- In the both-arms panel, the same three controls are exposed, and so are three treated clusters, the ones that touch another treated cluster. The treated cluster at the top right has no treated neighbor and stays unexposed. Only the exposure rule changed between the two panels, not the assignment.
 
-- Exposure is binary. Once a district has one treated rook neighbor, another treated neighbor leaves its indicator at one. Changing how we spread out treatment changes which districts receive those markers at a fixed treatment count. That is how the design can create exposure contrasts for the analysis.
+- Exposure is binary: once a cluster has one treated neighbor, a second treated neighbor does not change its indicator. This means that, at a fixed number of treated clusters, how we spread out the treatment changes which clusters are exposed. That is how an assignment rule can create exposure differences that the analysis can use.
 
-
-<!-- Chapter 2 lines 271–351. -->
 :::
 
 ## Block stratified sampling keeps treated clusters apart {data-menu-title="Assignment rules" data-footer-part="Methods"}

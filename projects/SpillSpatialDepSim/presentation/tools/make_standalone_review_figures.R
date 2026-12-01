@@ -6,11 +6,15 @@
 # Dependencies: dplyr, ggplot2, ragg, sf, tigris
 # ============================================================
 # Run from the SpillSpatialDepSim project directory.
+# To rebuild only named figures (stems without the standalone_ prefix):
+#   Rscript presentation/tools/make_standalone_review_figures.R --only=neighbors,spillover_regimes
 
 suppressPackageStartupMessages(library(ggplot2))
 source("presentation/tools/load_results.R")
 
 out <- "presentation/figures"
+only_arg <- grep("^--only=", commandArgs(trailingOnly = TRUE), value = TRUE)
+only_names <- if (length(only_arg)) strsplit(sub("^--only=", "", only_arg), ",")[[1]] else character(0)
 navy <- "#13294B"
 blue <- "#2875A5"
 amber <- "#E8A33C"
@@ -29,6 +33,7 @@ theme_set(theme_minimal(base_size = 19) +
 #' \dontrun{save_slide_plot(last_plot(), "example", 13, 6)}
 save_slide_plot <- function(plot, name, width, height) {
   path <- file.path(out, paste0("standalone_", name, ".png"))
+  if (length(only_names) && !name %in% only_names) return(invisible(path))
   ggsave(path, plot, width = width, height = height, dpi = 150,
          bg = "white", device = ragg::agg_png)
   stopifnot(file.size(path) > 0)
@@ -37,19 +42,23 @@ save_slide_plot <- function(plot, name, width, height) {
 
 # Neighbor definitions and exposure patterns ----
 neighbours <- expand.grid(column = -2:2, row = -2:2,
-                          panel = c("Edge (rook)", "Edge or corner", "Within a distance"))
+                          panel = c("Rook (edge)", "Queen (edge & vertex)", "Distance-based (N-clusters)"))
 neighbours$panel <- factor(neighbours$panel, levels = unique(neighbours$panel))
 x <- abs(neighbours$column)
 y <- abs(neighbours$row)
-adjacent <- (neighbours$panel == "Edge (rook)" & x + y == 1) |
-  (neighbours$panel == "Edge or corner" & pmax(x, y) == 1) |
-  (neighbours$panel == "Within a distance" & x^2 + y^2 <= 4)
-neighbours$type <- ifelse(x + y == 0, "Focal cluster", ifelse(adjacent, "Neighbor", "Other cluster"))
+adjacent <- (neighbours$panel == "Rook (edge)" & x + y == 1) |
+  (neighbours$panel == "Queen (edge & vertex)" & pmax(x, y) == 1) |
+  (neighbours$panel == "Distance-based (N-clusters)" & x^2 + y^2 <= 4)
+neighbours$type <- factor(ifelse(x + y == 0, "Reference", ifelse(adjacent, "Neighbor", "Other cluster")),
+                          levels = c("Reference", "Neighbor", "Other cluster"))
 nb_plot <- ggplot(neighbours, aes(column, row, fill = type)) +
   geom_tile(colour = "white", linewidth = 1.4) +
   facet_wrap(vars(panel), nrow = 1) + coord_equal() +
-  scale_fill_manual(NULL, values = c("Focal cluster" = navy, Neighbor = amber, "Other cluster" = gray)) +
-  theme_void(base_size = 23) + theme(legend.position = "bottom", panel.spacing = grid::unit(20, "pt"))
+  scale_fill_manual(NULL, values = c("Reference" = navy, Neighbor = amber, "Other cluster" = gray)) +
+  theme_void(base_size = 23) +
+  theme(legend.position = "bottom", panel.spacing = grid::unit(20, "pt"),
+        strip.text = element_text(margin = margin(t = 6, b = 14)),
+        plot.margin = margin(8, 8, 8, 8))
 save_slide_plot(nb_plot, "neighbors", 13, 5.4)
 
 exposure <- expand.grid(column = 1:4, row = 1:2, regime = regimes)
@@ -70,7 +79,13 @@ xp <- ggplot(exposure, aes(column, -row)) +
   facet_wrap(vars(regime), nrow = 1) + coord_equal() +
   scale_fill_manual(NULL, values = c(Treated = navy, Control = gray)) +
   scale_shape_manual(NULL, values = c(Exposed = 21)) +
-  theme_void(base_size = 23) + theme(legend.position = "bottom", panel.spacing = grid::unit(22, "pt"))
+  guides(fill = guide_legend(order = 1, override.aes = list(shape = NA)),
+         shape = guide_legend(order = 2)) +
+  theme_void(base_size = 23) +
+  theme(legend.position = "bottom", panel.spacing = grid::unit(22, "pt"),
+        legend.key.size = grid::unit(1.5, "lines"),
+        strip.text = element_text(margin = margin(t = 6, b = 14)),
+        plot.margin = margin(8, 8, 8, 8))
 save_slide_plot(xp, "spillover_regimes", 13, 4.8)
 
 # Assignment distributions ----
