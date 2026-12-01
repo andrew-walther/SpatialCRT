@@ -388,25 +388,31 @@ $$
 <!-- Chapter 3 lines 73–87 and 146; archived II.4. -->
 :::
 
-## We judge each design by its average error, its intervals and its worst allocations {data-menu-title="Design criteria" data-footer-part="Methods"}
+## Candidate designs are judged by their average error, coverage intervals, and downside risk {data-menu-title="Design criteria" data-footer-part="Methods"}
 
-We estimate β by maximum likelihood in a spatial lag model that includes the true spillover term.
+<div class="callout-center" style="margin-top:0.2em;">We estimate $\beta$ by maximum likelihood in a spatial autoregressive (SAR) lag model with a spillover term</div>
 
-::: {.cards .three}
+::: {.cards .three .crit-cards}
 ::: {.card}
 <h3>Mean squared error</h3>
 
-Average $(\hat\beta-\beta)^2$ across simulated trials. Lower is better.
+$$\mathrm{MSE}=E\left[(\hat\beta-\beta)^2\right]$$
+
+Average squared error across simulated trials. Lower is better.
 :::
 ::: {.card .navy}
 <h3>Coverage</h3>
 
-Share of 95% intervals containing $\beta$. We use $N-p$ degrees of freedom and multiply the SE by $\sqrt{N/(N-p)}$.
+Share of 95% intervals containing $\beta$. Intervals use the $t$-distribution for nominal coverage, with a standard error correction <span class="cite">(MacKinnon and White, 1985; Leyrat et al., 2018)</span>
+
+$$\hat\beta \pm t_{0.975,\,N-p}\,\widehat{\mathrm{SE}}\sqrt{\tfrac{N}{N-p}}$$
 :::
 ::: {.card}
 <h3>Allocation risk</h3>
 
-Each trial gets one assignment. We average the largest 10% of the assignment-specific expected squared errors $m(a)$.
+Each trial gets a single assignment out of many possible allocations. We average the largest 10% of the assignment-specific expected squared errors $m(a)$.
+
+$$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\right]$$
 :::
 :::
 
@@ -417,7 +423,7 @@ Each trial gets one assignment. We average the largest 10% of the assignment-spe
 
 - We simulate 25 assignments per incidence surface on ten grid surfaces. The grid comparisons pair 50 configuration-by-surface units. The allocation-risk work examines the error for individual fixed allocations. In North Carolina we sampled 100 assignments and initially simulated 100 outcomes per distinct randomized assignment. The refinement reused those assignments and ran at least 400 outcomes per randomized assignment or 1,000 for one-assignment designs.
 
-- The adjusted t intervals generally cover more often than Wald intervals. On the grid, the difference is about a percentage point.
+- The adjusted t intervals generally cover more often than Wald intervals. On the grid, the difference is about a percentage point. N is the number of clusters and p is the number of fitted coefficients including rho; the factor square root of N over N minus p is the standard error correction.
 
 <!-- Chapter 3 lines 150–170 and interval comparison. -->
 :::
