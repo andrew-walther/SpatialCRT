@@ -4,7 +4,7 @@
 |---|---|---|---|
 | [standalone/](standalone/) | Full spillover talk | December 2026 | Revised standalone deck for rehearsal. Render `spillover_talk.qmd`. |
 | [prelim-slides/](prelim-slides/) | Prelim Part I | 2026-12-07 | The trim follows review of the standalone. |
-| [fcl-conference-talk/](fcl-conference-talk/) | Dr. Lin's 15-minute conference talk | November 2026 draft | Render `spillover_lin_talk.qmd`. A later revision will use the standalone talk. |
+| [fcl-conference-talk/](fcl-conference-talk/) | Dr. Lin's 15-minute conference talk (no backup slides) | December 2026 | Built from the standalone talk by `tools/make_fcl_talk.py` (rerun after fixing the standalone). Exports to PowerPoint and PDF: `tools/make_fcl_exports.py`. |
 | [archive/](archive/) | Replaced decks, reviews, and outlines | October–November 2026 | Reference copies. Open the saved HTML. |
 
 From a talk folder, run the command below with the talk's source filename.
