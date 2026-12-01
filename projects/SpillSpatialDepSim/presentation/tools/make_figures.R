@@ -185,6 +185,22 @@ p6 <- ggplot(d6, aes(c, -r, fill = arm)) + geom_tile(colour = "white", linewidth
         strip.text.y.left = element_text(face = "bold", angle = 0, hjust = 1, margin = margin(r = 10)))
 save_png(p6, "fig_designs.png", 12, 7.4)
 
+# Figure 6b: the same example allocations arranged for the assignment-rules slide:
+# one row per grid (2x4, 3x3, 3x4), columns Block Stratified and Random Sampling.
+# The slide's table beside it gives the allocation counts.
+d6b <- d6 %>%
+  mutate(design = factor(ifelse(grepl("^Block", design), "Block Stratified", "Random Sampling"),
+                         levels = c("Block Stratified", "Random Sampling")),
+         grid = factor(sub(" grid", "", grid), levels = c("2×4", "3×3", "3×4")))
+p6b <- ggplot(d6b, aes(c, -r, fill = arm)) + geom_tile(colour = "white", linewidth = 2) +
+  scale_fill_manual(NULL, values = c(Intervention = navy, Control = light)) +
+  facet_grid(grid ~ design, switch = "y", scales = "free", space = "free") + coord_equal() +
+  theme_void(base_size = 26) +
+  theme(legend.position = "bottom", panel.spacing = grid::unit(18, "pt"), plot.margin = margin(4, 4, 14, 4),
+        strip.text.x = element_text(face = "bold", margin = margin(b = 8)),
+        strip.text.y.left = element_text(face = "bold", angle = 0, hjust = 1, margin = margin(r = 12)))
+save_png(p6b, "fig_designs_grid_by_rule.png", 8, 7.6)
+
 # Figures 7a/7b: every 3x3 and 3x4 allocation (backup slides) ----
 # Slide-sized redraw of the chapter's box-plot figure (review/code/build_tables_figures.R,
 # plot_grid()) from the same corrected data: "Random" = all balanced allocations,

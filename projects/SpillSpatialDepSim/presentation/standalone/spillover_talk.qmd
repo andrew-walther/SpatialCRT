@@ -372,39 +372,42 @@ Restrict intervention assignment so that treated areas are separated from each o
 
 :::
 
-## Block stratified sampling keeps treated clusters apart {data-menu-title="Assignment rules" data-footer-part="Methods"}
+## Block stratified sampling isolates treated clusters from each other {#block-stratified-sampling-keeps-treated-clusters-apart data-menu-title="Assignment rules" data-footer-part="Methods"}
 
-<img class="fig-full" src="../figures/fig_designs.png" alt="Block stratified and simple random assignments on three grids" style="max-height: 590px;">
-
-<p class="fig-note">Dark cells receive treatment. Each BSS assignment is a checkerboard. The odd dimensions of the 3×3 grid yield near-checkerboards.</p>
-
-::: {.cards .three}
-::: {.card}
-<h3>2×4</h3>
-
-<span class='big-stat'>`r grid_info$n_alloc[grid_info$grid == '2x4']` → `r grid_info$n_bss[grid_info$grid == '2x4']`</span><br/>SRS-eligible → BSS assignments
+::: {.columns style="align-items: center; gap: 1.5em;"}
+::: {.column width="60%"}
+<img class="fig-full" src="../figures/fig_designs_grid_by_rule.png" alt="Block stratified and random example allocations on the 2×4, 3×3 and 3×4 grids" style="max-height: 830px;">
 :::
-::: {.card .navy}
-<h3>3×3</h3>
+::: {.column width="38%"}
 
-<span class='big-stat'>`r grid_info$n_alloc[grid_info$grid == '3x3']` → `r grid_info$n_bss[grid_info$grid == '3x3']`</span><br/>SRS-eligible → BSS assignments
-:::
-::: {.card}
-<h3>3×4</h3>
+```{r}
+#| echo: false
+#| results: asis
+# Allocation counts per grid. SRS-eligible allocations are the balanced
+# assignments, N choose floor(N/2); the check ties the saved counts to that formula.
+stopifnot(all(grid_info$n_alloc == choose(grid_info$clusters, floor(grid_info$clusters / 2))))
+rows <- sprintf("<tr><td>%s</td><td>%d</td><td>%d</td></tr>",
+                sub("x", "×", grid_info$grid), grid_info$n_alloc, grid_info$n_bss)
+cat("<table class='alloc-table'><thead><tr><th>Grid Dimension</th><th>SRS allocations</th><th>BSS allocations</th></tr></thead><tbody>",
+    paste(rows, collapse = ""), "</tbody></table>")
+```
 
-<span class='big-stat'>`r grid_info$n_alloc[grid_info$grid == '3x4']` → `r grid_info$n_bss[grid_info$grid == '3x4']`</span><br/>SRS-eligible → BSS assignments
+<div class="card" style="margin-top: 0.9em; font-size: 0.78em;">
+The number of allocations is $\binom{N}{\lfloor N/2 \rfloor}$ for $N$ clusters. BSS assignments are the allocations in which no treated cluster is adjacent to another treated cluster.
+</div>
 :::
 :::
 
 ::: {.notes}
 [1.25 min | running 9.25]
 
-- The figure shows one example of each rule on each grid. Compare the top and bottom within a column. The bottom is one possible SRS draw, which happens to put several treated districts together. SRS can also draw the arrangement shown above it. BSS restricts its draws to checkerboards. The rectangular grids alternate treatment and control across every edge. On the three-by-three grid the odd dimensions leave an extra control and allow only near-checkerboards under the study’s rule.
+- The figure shows one example of each rule on each grid. The left column is block stratified sampling, and it is always a checkerboard: treatment and control alternate across every shared edge. The right column is one possible random draw, which here happens to put several treated clusters next to each other. Simple random sampling can also produce the checkerboard, but it is only one of many allocations it can draw. On the three-by-three grid, the odd dimensions leave one extra control, so the block stratified allocations there are near-checkerboards.
 
-- The cards tell us how much the restriction changes the number of eligible assignments. Read each arrow from the full balanced SRS set to the BSS subset. The middle grid assigns four of nine clusters to treatment. On the rectangular grids, each arm contains half of the clusters. Every SRS-eligible assignment in a given grid has the same probability under SRS. BSS draws uniformly from the smaller subset. This restriction is what creates the different exposure patterns we will compare.
-- The illustration also makes clear what the block restriction means here. The numbers are counts of whole-grid assignments. We draw one eligible pattern for the whole grid, rather than treating each square as a separate random draw.
+- The table shows how much the restriction shrinks the set of allocations. Each grid assigns half of the clusters to treatment, rounded down, so the number of balanced allocations is N choose floor of N over 2. That gives 70 on the two-by-four grid, 126 on the three-by-three grid and 924 on the three-by-four grid. Block stratified sampling keeps only the allocations in which no treated cluster is adjacent to another treated cluster, which leaves 2, 6 and 2. Under simple random sampling every balanced allocation is equally likely, and block stratified sampling draws uniformly from the smaller set. This restriction creates the different exposure patterns that we compare.
 
-<!-- Chapter 2 lines 353–440 and 600–606. Counts read from presentation loader. -->
+- We draw one allocation for the whole grid. We do not draw each cluster separately.
+
+<!-- Chapter 2 lines 353–440 and 600–606. Counts read from presentation loader; SRS counts checked against choose(N, floor(N/2)). -->
 :::
 
 ## The spatial lag model includes treatment, spillover, and dependence {data-menu-title="Outcome model" data-footer-part="Methods"}
