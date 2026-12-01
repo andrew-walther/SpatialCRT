@@ -131,8 +131,19 @@ steps <- data.frame(
   final = c(FALSE, FALSE, FALSE, FALSE, TRUE)
 )
 
-MAIN_X <- 0; EXCL_X <- 1.58; W_MAIN <- 1.4; W_EXCL <- 1.04; H <- 0.7
-p_case <- ggplot(steps) +
+# case_flow() draws the flow chart; the arguments set the text sizes and box widths so the
+# deck version can use larger text (standalone deck, figure text of at least 20 px).
+case_flow <- function(size_main = 7, size_excl = 6.6, w_excl = 1.04, excl_x = 1.58, xmax = 2.12,
+                      w_main = 1.4, xmin = -0.72, h_main = 0.7, wrap_main = FALSE) {
+  MAIN_X <- 0; EXCL_X <- excl_x; W_MAIN <- w_main; W_EXCL <- w_excl; H <- h_main
+  if (wrap_main) {   # three-line labels let the main boxes be narrower
+    steps$main <- c(paste0(fmt(n_all), "\nNorth Carolina deaths,\n2018–2021"),
+                    paste0(fmt(n_age), "\ndeaths among adults\naged 18–64"),
+                    "Out-of-hospital\ndeaths",
+                    "Natural out-of-hospital\ndeaths",
+                    paste0(fmt(n_sud), "\npresumed sudden\nunexpected deaths"))
+  }
+  ggplot(steps) +
   # downward arrows between main boxes
   geom_segment(data = steps[-5, ], aes(x = MAIN_X, xend = MAIN_X, y = y - H / 2, yend = y - 1 + H / 2),
                colour = CAROLINA, linewidth = 1.2, arrow = arrow(length = unit(0.25, "cm"), type = "closed")) +
@@ -142,16 +153,26 @@ p_case <- ggplot(steps) +
                colour = "#505962", linewidth = 0.9, arrow = arrow(length = unit(0.2, "cm"), type = "closed")) +
   geom_tile(aes(x = MAIN_X, y = y, fill = final), width = W_MAIN, height = H,
             colour = ifelse(steps$final, NAVY, CAROLINA), linewidth = 1) +
-  geom_text(aes(x = MAIN_X, y = y, label = main, colour = final), size = 7, lineheight = 0.95) +
+  geom_text(aes(x = MAIN_X, y = y, label = main, colour = final), size = size_main, lineheight = 0.95) +
   geom_tile(data = steps[!is.na(steps$excl), ], aes(x = EXCL_X, y = y - 0.5),
             width = W_EXCL, height = H * 0.8, fill = "#f6f6f6", colour = "#9aa3ad",
             linetype = "dashed", linewidth = 0.7) +
   geom_text(data = steps[!is.na(steps$excl), ], aes(x = EXCL_X, y = y - 0.5, label = excl),
-            size = 6.6, lineheight = 0.95, colour = "#222222") +
+            size = size_excl, lineheight = 0.95, colour = "#222222") +
   scale_fill_manual(values = c("FALSE" = TINT, "TRUE" = NAVY), guide = "none") +
   scale_colour_manual(values = c("FALSE" = NAVY, "TRUE" = "white"), guide = "none") +
-  coord_cartesian(xlim = c(-0.72, 2.12), ylim = c(0.6, 5.4), expand = FALSE) +
+  coord_cartesian(xlim = c(xmin, xmax), ylim = c(0.6, 5.4), expand = FALSE) +
   theme_void()
 
+}
+
+p_case <- case_flow()
 ggsave(file.path(OUT, "fig_case_identification.png"), p_case, width = 10, height = 7.6, dpi = 150, bg = "white")
 cat("Wrote", file.path(OUT, "fig_case_identification.png"), "(", fmt(n_sud), "cases )\n")
+
+# Deck version: text about 1.2 times larger, with wider exclusion boxes to hold it.
+ggsave(file.path(OUT, "fig_case_identification_deck.png"),
+       case_flow(size_main = 7.8, size_excl = 7.6, w_excl = 1.5, excl_x = 1.75, xmax = 2.5,
+                 w_main = 1.3, xmin = -0.7, h_main = 0.76, wrap_main = TRUE),
+       width = 10, height = 7.6, dpi = 150, bg = "white")
+cat("Wrote", file.path(OUT, "fig_case_identification_deck.png"), "\n")
