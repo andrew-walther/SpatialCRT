@@ -344,7 +344,7 @@ Untreated children attending schools near treated schools had fewer worm infecti
 
 <img src="../figures/fig_spillover_regimes.png" class="fig-full" style="max-height:500px;" alt="Spillover across the same assignment under the two regimes">
 
-- **Controls only:** untreated clusters gain from treated neighbors
+- **Control only:** untreated clusters gain from treated neighbors
 - **Both arms:** treated clusters can also gain from spillover
 - **Proportional spillover:** spillover gains increase with the proportion of treated neighbors for this study
 
@@ -355,7 +355,7 @@ Untreated children attending schools near treated schools had fewer worm infecti
 
 - In both regimes the direct change from exposure grows with the share of treated neighbors.
 
-- With controls-only spillover, the exposure term enters for untreated colleges. The spatial multiplier can still propagate those changes to treated colleges.
+- With control only spillover, the exposure term enters for untreated colleges. The spatial multiplier can still propagate those changes to treated colleges.
 
 <!-- Chapter 3 lines 73–87 and archived Part II slide II.4. -->
 :::
@@ -374,7 +374,7 @@ $$
 
 </div>
 
-<div class="spill-forms"><span class="grp"><span class="lab">Controls only:</span> $\mathbf S(\mathbf Z)=(\mathbf 1-\mathbf Z)\circ(\mathbf W\mathbf Z)$</span><span class="grp"><span class="lab">Both arms:</span> $\mathbf S(\mathbf Z)=\mathbf W\mathbf Z$</span></div>
+<div class="spill-forms"><span class="grp"><span class="lab">Control only:</span> $\mathbf S(\mathbf Z)=(\mathbf 1-\mathbf Z)\circ(\mathbf W\mathbf Z)$</span><span class="grp"><span class="lab">Both arms:</span> $\mathbf S(\mathbf Z)=\mathbf W\mathbf Z$</span></div>
 
 <div class="glossary">
 <span class="sym">$\mathbf Y$</span><span>outcome vector</span><span class="sym">$\rho$</span><span>spatial dependence parameter</span>
@@ -461,7 +461,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 <tr><td style="text-align:left">How incidence varies across space</td><td style="text-align:left">Independent; spatially smooth ($\rho_X$ = `r rho_x_txt`); Poisson counts ($\rho_X$ = `r rho_x_txt`)</td></tr>
 <tr><td style="text-align:left">Spatial dependence of outcomes, $\rho$</td><td style="text-align:left">0, 0.01, 0.2, 0.5</td></tr>
 <tr><td style="text-align:left">Spillover magnitude, $\psi$</td><td style="text-align:left">0.5, 0.6, 0.7, 0.8</td></tr>
-<tr><td style="text-align:left">Spillover regime</td><td style="text-align:left">Controls only, both arms</td></tr>
+<tr><td style="text-align:left">Spillover regime</td><td style="text-align:left">Control only, both arms</td></tr>
 <tr><td style="text-align:left">Treatment effect, $\beta$</td><td style="text-align:left">0.8, 1, 1.5, 2, 3 (results shown at $\beta = 1$)</td></tr>
 <tr><td style="text-align:left">Replication</td><td style="text-align:left">10 incidence maps × 25 allocations and outcomes = 250 simulated trials per scenario</td></tr>
 </tbody>
@@ -479,7 +479,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 
 ::: {.columns}
 ::: {.column width="56%"}
-<table class="deck" style="font-size:0.78em;"><thead><tr><th>Design</th><th>Controls only</th><th>Both arms</th></tr></thead><tbody>
+<table class="deck" style="font-size:0.78em;"><thead><tr><th>Design</th><th>Control only</th><th>Both arms</th></tr></thead><tbody>
 <tr><td style="text-align:left">`r display_names[1]`</td><td class="`r grid_classes[1, 1]`">`r sprintf("%.2f", grid_values[1, 1])`</td><td class="`r grid_classes[1, 2]`">`r sprintf("%.2f", grid_values[1, 2])`</td></tr>
 <tr><td style="text-align:left">`r display_names[2]`</td><td class="`r grid_classes[2, 1]`">`r sprintf("%.2f", grid_values[2, 1])`</td><td class="`r grid_classes[2, 2]`">`r sprintf("%.2f", grid_values[2, 2])`</td></tr>
 <tr><td style="text-align:left">`r display_names[3]`</td><td class="`r grid_classes[3, 1]`">`r sprintf("%.2f", grid_values[3, 1])`</td><td class="`r grid_classes[3, 2]`">`r sprintf("%.2f", grid_values[3, 2])`</td></tr>
@@ -491,7 +491,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 <p class="fig-note">Ratios of MSE to SRS at β = 1 with queen weights. Each design is paired with SRS on the same incidence surface and parameter setting; the 95% interval is for the mean ratio over the 50 pairs. Blue is lower, orange is higher, and grey means the interval includes 1. Pooled coverage was 0.946–0.950 across designs.</p>
 :::
 ::: {.column width="44%"}
-<div class="card"><strong>Controls only</strong><br/>Guided saturation and Saturation Quadrants had `r grid_reduction` and 36.7% lower paired MSE than SRS.</div>
+<div class="card"><strong>Control only</strong><br/>Guided saturation and Saturation Quadrants had `r grid_reduction` and 36.7% lower paired MSE than SRS.</div>
 <div class="card navy" style="margin-top:0.5em;"><strong>Both arms</strong><br/>Guided saturation had `r grid_increase` higher paired MSE. Balanced Quartiles was close to SRS. No design was detectably better than SRS.</div>
 <div class="card amber" style="margin-top:0.5em;">SRS and the saturation designs are both reasonable choices when spillover reaches both arms.</div>
 :::
@@ -500,7 +500,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 ::: {.notes}
 [1.25 min | running 11]
 
-- In the paired comparison under controls-only spillover, guided saturation reduced MSE by `r grid_reduction`. Mean MSE was `r sprintf('%.3f', grid_igs)` versus `r sprintf('%.3f', grid_srs[1])`. Staggering treatment shares across regions creates variation in exposure among controls.
+- In the paired comparison under control only spillover, guided saturation reduced MSE by `r grid_reduction`. Mean MSE was `r sprintf('%.3f', grid_igs)` versus `r sprintf('%.3f', grid_srs[1])`. Staggering treatment shares across regions creates variation in exposure among controls.
 
 - In the paired comparison under both-arms spillover, guided saturation had `r grid_increase` higher MSE. No design was detectably better than SRS. Pooling regimes, the six designs and SRS had t-interval coverage from 0.946 to 0.950. Across individual regime cells the range was 0.942 to 0.951.
 
@@ -520,7 +520,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 
 - A trial draws one assignment, so the spread across assignments matters as well as the average. The plot shows each design's error across its possible assignments, relative to the average SRS assignment.
 
-- Under controls-only spillover on the grid, the worst tenth of guided saturation assignments had `r sprintf('%.2f', tail$Worst10_Ratio_SRS[1])` times the error of the worst tenth of SRS assignments.
+- Under control only spillover on the grid, the worst tenth of guided saturation assignments had `r sprintf('%.2f', tail$Worst10_Ratio_SRS[1])` times the error of the worst tenth of SRS assignments.
 
 <!-- Chapter 3 lines 499–552, CTJ Figure 3 (grid half); downside_by_design.csv. -->
 :::
@@ -585,13 +585,13 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 
 <p class="fig-note">Yearly mean squared error at β = 1 relative to SRS, with all 58 clusters participating. Ratios below 1 indicate lower error.</p>
 
-- **Controls only.** Guided saturation had `r paste(nc_igs_drop, collapse = ' to ')` lower MSE than SRS across years.
+- **Control only.** Guided saturation had `r paste(nc_igs_drop, collapse = ' to ')` lower MSE than SRS across years.
 - **Both arms.** Guided saturation, Balanced Quartiles and SRS had similar error. Checkerboard and Isolation Buffer had roughly three to four times the SRS error.
 
 ::: {.notes}
 [1.25 min | running 14.75]
 
-- Across four years guided saturation lowered error by `r paste(nc_igs_drop, collapse = ' to ')` under controls-only spillover. Saturation Quadrants reduced error by `r nc_sq_drop` on average, which supports the role of varying saturation.
+- Across four years guided saturation lowered error by `r paste(nc_igs_drop, collapse = ' to ')` under control only spillover. Saturation Quadrants reduced error by `r nc_sq_drop` on average, which supports the role of varying saturation.
 
 - Under both-arms spillover, guided saturation ranged from `r paste(sprintf('%.3f', igs_both), collapse = ' to ')`, near SRS at `r sprintf('%.3f', srs_both)`.
 
@@ -622,14 +622,14 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 
 <p class="fig-note">Parentheses give the number of years out of four in which all 58 colleges fell short.</p>
 
-- At β = 1 under controls-only spillover, power with all `r n_colleges` colleges was `r power_srs` for SRS and `r power_guided` for guided saturation. Neither reached 80%.
+- At β = 1 under control only spillover, power with all `r n_colleges` colleges was `r power_srs` for SRS and `r power_guided` for guided saturation. Neither reached 80%.
 
 ::: {.notes}
 [1.25 min | running 17]
 
 - At beta one under both-arms spillover, most designs need `r paste(range(ceiling(na.omit(n80_both$N80_Tdf_Mean))), collapse = ' to ')` colleges on average. Checkerboard and Isolation Buffer fall short with all 58.
 
-- At beta one under controls-only spillover, even all 58 colleges do not give 80 percent power. At beta 1.5, guided saturation needs `r ceiling(n80_co$N80_Tdf_Mean[n80_co$Design_ID == 8L])` colleges and SRS needs `r ceiling(n80_co$N80_Tdf_Mean[n80_co$Design_ID == 9L])`. The figure assumes random volunteering, rho 0.5, and psi at 80 percent of beta.
+- At beta one under control only spillover, even all 58 colleges do not give 80 percent power. At beta 1.5, guided saturation needs `r ceiling(n80_co$N80_Tdf_Mean[n80_co$Design_ID == 8L])` colleges and SRS needs `r ceiling(n80_co$N80_Tdf_Mean[n80_co$Design_ID == 9L])`. The figure assumes random volunteering, rho 0.5, and psi at 80 percent of beta.
 
 <!-- Chapter 3 lines 566–577, a3_settings.csv, a3_n80_summary.csv and archived II.11. -->
 :::
@@ -647,14 +647,14 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 <tr><td>`r guide$N[3]`</td><td>`r guide_drop[3]` lower</td></tr>
 <tr><td>`r guide$N[4]`</td><td>`r guide_drop[4]` lower</td></tr>
 </tbody></table>
-<p class="fig-note">Controls only, β = 1. The table averages ρ ∈ {0, 0.5}, two spillover strengths and four planning years. The plot fixes ρ = 0.5 and ψ = 0.8β. Bands show the range across years. The dashed line marks 80% power.</p>
+<p class="fig-note">Control only, β = 1. The table averages ρ ∈ {0, 0.5}, two spillover strengths and four planning years. The plot fixes ρ = 0.5 and ψ = 0.8β. Bands show the range across years. The dashed line marks 80% power.</p>
 :::
 :::
 
 ::: {.notes}
 [0.75 min | running 17.75]
 
-- With controls-only spillover, fewer participating colleges create exposure variation even under SRS. That reduces the gain from saturation.
+- With control only spillover, fewer participating colleges create exposure variation even under SRS. That reduces the gain from saturation.
 
 - When higher-incidence colleges were more likely to volunteer, the saturation advantage was 2% or less with 20 or 29 colleges. The plot fixes rho at 0.5 and psi at 0.8 beta. The error ratios in the table average both dependence values, both spillover strengths, and the four planning years.
 
@@ -667,7 +667,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 
 ::: {.cards .two}
 ::: {.card}
-<h3>Controls only</h3>
+<h3>Control only</h3>
 
 Guided saturation reduced paired grid MSE by `r grid_reduction`. NC annual reductions were `r paste(nc_igs_drop, collapse = ' to ')`. The worst-decile ratio to SRS was `r sprintf('%.2f', tail$Worst10_Ratio_SRS[2])` in the refined settings ($\rho = 0$ and $0.5$, $\psi = 0.8$), which were simulated further to tighten the estimates.
 :::
@@ -678,7 +678,7 @@ No design was detectably better than SRS on the grid. Guided saturation had `r g
 :::
 :::
 
-- At β = 1, most both-arms designs need `r paste(n80_range, collapse = '–')` colleges for 80% power. Under controls-only spillover, power with all colleges was `r power_srs` for SRS and `r power_guided` for guided saturation.
+- At β = 1, most both-arms designs need `r paste(n80_range, collapse = '–')` colleges for 80% power. Under control only spillover, power with all colleges was `r power_srs` for SRS and `r power_guided` for guided saturation.
 - With 30 or fewer colleges, the saturation advantage was 5% or less.
 - Checkerboard and 2×2 Blocking did not improve on SRS on the grid. High Incidence Focus uses a fixed assignment and relies on the outcome model.
 
@@ -818,7 +818,7 @@ Backup
 <p class="fig-note">Grid, queen neighbors, $\beta=1$. Holm adjustment across eight comparisons per regime.</p>
 
 ::: {.notes}
-- Use when asked how the variants compare with SRS. The plot divides each design’s MSE by the SRS mean in the same regime. Values below one favor the named design. Under control-only spillover, Incidence-Guided Saturation, Saturation Quadrants and Isolation Buffer had 36.9%, 36.7% and 25.7% lower MSE than simple random sampling. Under both-arms spillover, guided saturation had 8.3% higher MSE. The comparisons use 50 independent configuration-by-incidence-surface units.
+- Use when asked how the variants compare with SRS. The plot divides each design’s MSE by the SRS mean in the same regime. Values below one favor the named design. Under control only spillover, Incidence-Guided Saturation, Saturation Quadrants and Isolation Buffer had 36.9%, 36.7% and 25.7% lower MSE than simple random sampling. Under both-arms spillover, guided saturation had 8.3% higher MSE. The comparisons use 50 independent configuration-by-incidence-surface units.
 
 <!-- II-B3 -->
 :::
@@ -847,7 +847,7 @@ With incidence scaled to 0–1, $\tau=1$ adds one residual standard deviation fr
 <!-- II-B5 -->
 :::
 
-## Backup &middot; Wider saturation spreads help under control-only spillover {.backup-slide data-menu-title="B: Saturation spreads" data-footer-part="Backup"}
+## Backup &middot; Wider saturation spreads help under control only spillover {.backup-slide data-menu-title="B: Saturation spreads" data-footer-part="Backup"}
 
 <img src="../figures/prelim2_b07.png" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:695px!important;object-fit:contain" alt="MSE relative to simple random sampling across saturation spreads and equal-size grid partitions">
 
@@ -856,7 +856,7 @@ With incidence scaled to 0–1, $\tau=1$ adds one residual standard deviation fr
 <p class="fig-note">The trial team proposed four equal regions. This sensitivity analysis varies the number of regions and the spread between the treatment shares.</p>
 
 ::: {.notes}
-- Use when asked how the number of regions or the treatment shares affect the results. The trial team proposed four equally sized grid regions with treatment shares of 80%, 60%, 40% and 20%. Under control-only spillover, widening the targets from 60/40 to 90/10 lowered MSE for every number of regions. At 90/10 the mean MSE relative to simple random sampling was 0.55 for halves, 0.59 for quadrants, 0.77 for ten regions and 1.05 for 25 blocks, compared with 0.67 for the original design. Under both-arms spillover, widening the targets raised the ratio from 1.00 to 1.22 for quadrants and from 0.98 to 1.94 for halves. The 100/0 boundary gave a ratio of 8.13 for halves. This study pools effects across the grid. Its SRS denominator therefore differs from the β = 1 benchmark.
+- Use when asked how the number of regions or the treatment shares affect the results. The trial team proposed four equally sized grid regions with treatment shares of 80%, 60%, 40% and 20%. Under control only spillover, widening the targets from 60/40 to 90/10 lowered MSE for every number of regions. At 90/10 the mean MSE relative to simple random sampling was 0.55 for halves, 0.59 for quadrants, 0.77 for ten regions and 1.05 for 25 blocks, compared with 0.67 for the original design. Under both-arms spillover, widening the targets raised the ratio from 1.00 to 1.22 for quadrants and from 0.98 to 1.94 for halves. The 100/0 boundary gave a ratio of 8.13 for halves. This study pools effects across the grid. Its SRS denominator therefore differs from the β = 1 benchmark.
 
 <!-- II-B7 -->
 :::
@@ -889,7 +889,7 @@ With incidence scaled to 0–1, $\tau=1$ adds one residual standard deviation fr
 <img src="../figures/prelim2_b10.png" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:695px!important;object-fit:contain" alt="High Incidence Focus error relative to simple random sampling and its change in the case-study incidence sensitivity analysis">
 
 ::: {.notes}
-- Use when asked why High Incidence Focus is sensitive to the outcome model. In the both-arms allocation-risk study, High Incidence Focus had mean MSE 3.81 times SRS on the grid and 0.93 times SRS in North Carolina. The grid sets τ = 1. North Carolina’s primary simulation sets τ = 0. In the matched sensitivity analysis with τ = 1 and β = 1, incidence enters the outcome and the estimator adjusts for it. High Incidence Focus MSE rose to 3.68–4.44 times its primary value under both-arms spillover and 1.42–2.52 times under control-only spillover. Its assignment follows incidence, which leaves less independent treatment variation after adjustment. In this North Carolina comparison it has one possible allocation, and inference depends on the outcome model.
+- Use when asked why High Incidence Focus is sensitive to the outcome model. In the both-arms allocation-risk study, High Incidence Focus had mean MSE 3.81 times SRS on the grid and 0.93 times SRS in North Carolina. The grid sets τ = 1. North Carolina’s primary simulation sets τ = 0. In the matched sensitivity analysis with τ = 1 and β = 1, incidence enters the outcome and the estimator adjusts for it. High Incidence Focus MSE rose to 3.68–4.44 times its primary value under both-arms spillover and 1.42–2.52 times under control only spillover. Its assignment follows incidence, which leaves less independent treatment variation after adjustment. In this North Carolina comparison it has one possible allocation, and inference depends on the outcome model.
 
 <!-- II-B10 -->
 :::
@@ -946,7 +946,7 @@ $$d=\beta\sqrt{\operatorname{ICC}+(1-\operatorname{ICC})/m}$$
 <img src="../figures/prelim2_b14.png" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:695px!important;object-fit:contain" alt="Estimated power by number of participating colleges and spillover regime">
 
 ::: {.notes}
-- Use when asked how power changes with the number of colleges. Under control-only spillover, gains in power are small beyond about 40 colleges. Almost every control in those larger participant sets has a treated neighbor, which leaves little variation to distinguish the treatment and spillover terms. The simulations draw participant sets separately at each sample size. Estimated power can fall between adjacent points. The plot reports simulations at the displayed effect sizes, averaged across planning years.
+- Use when asked how power changes with the number of colleges. Under control only spillover, gains in power are small beyond about 40 colleges. Almost every control in those larger participant sets has a treated neighbor, which leaves little variation to distinguish the treatment and spillover terms. The simulations draw participant sets separately at each sample size. Estimated power can fall between adjacent points. The plot reports simulations at the displayed effect sizes, averaged across planning years.
 
 <!-- II-B14 -->
 :::
@@ -974,7 +974,7 @@ $$d=\beta\sqrt{\operatorname{ICC}+(1-\operatorname{ICC})/m}$$
 
 ## Backup &middot; Other spatial models give similar design guidance {.backup-slide data-menu-title="B: Spatial model sensitivity" data-footer-part="Backup"}
 
-- **CAR (conditional autoregressive) models**: generating or fitting with CAR instead of the spatial lag model left the saturation designs at **0.76–0.82** of SRS's error under controls only, and Checkerboard and Isolation Buffer worst under both arms
+- **CAR (conditional autoregressive) models**: generating or fitting with CAR instead of the spatial lag model left the saturation designs at **0.76–0.82** of SRS's error under control only, and Checkerboard and Isolation Buffer worst under both arms
 - **Bayesian spatial lag model**: posterior means correlated 0.999 with maximum likelihood, credible-interval coverage 94.6–95.3%, same design ordering
 - **Exception**: a Bayesian CAR (Leroux prior) fitted to strongly dependent spatial lag data ($\rho = 0.5$) was biased by 0.14–0.22, covered 88–90%, and lost the saturation advantage; it assumes a different dependence structure from the one that generated the data
 
@@ -989,7 +989,7 @@ $$d=\beta\sqrt{\operatorname{ICC}+(1-\operatorname{ICC})/m}$$
 ## Backup &middot; Other forms of spillover {.backup-slide data-menu-title="B: Exposure forms" data-footer-part="Backup"}
 
 <table class="deck">
-<thead><tr><th style="text-align:left" rowspan="2">Design</th><th colspan="3">Both arms</th><th colspan="3">Controls only</th></tr>
+<thead><tr><th style="text-align:left" rowspan="2">Design</th><th colspan="3">Both arms</th><th colspan="3">Control only</th></tr>
 <tr><th>Share</th><th>Count</th><th>Any treated</th><th>Share</th><th>Count</th><th>Any treated</th></tr></thead>
 <tbody>
 <tr><td style="text-align:left">Checkerboard</td><td>2.97</td><td>1.78</td><td>1.07</td><td>3.09</td><td>1.41</td><td>n.i.</td></tr>
@@ -1002,7 +1002,7 @@ $$d=\beta\sqrt{\operatorname{ICC}+(1-\operatorname{ICC})/m}$$
 </table>
 <p class="fig-note">MSE relative to SRS, 58 colleges, $\tau = 0$. Share: proportion of neighbors treated (primary). Count: number of treated neighbors scaled by the mean number of neighbors (4.93). Any treated: 1 if any neighbor is treated. n.i.: not identified in every fit.</p>
 
-- With "any treated neighbor", every Isolation Buffer control is exposed, which leaves its effect unidentified. Under controls only, every design had some unidentified fits. The saturation designs were identified in 90–92% of fits, with MSE 0.70–0.71 of SRS when identified.
+- With "any treated neighbor", every Isolation Buffer control is exposed, which leaves its effect unidentified. Under control only, every design had some unidentified fits. The saturation designs were identified in 90–92% of fits, with MSE 0.70–0.71 of SRS when identified.
 
 ::: {.notes}
 - Use if exposure is better described by a count or any treated neighbor. A binary form can remove exposure variation among controls.
@@ -1030,7 +1030,7 @@ Dependence enters through the errors. The treatment coefficient refers to the me
 <p class="fig-note">North Carolina sensitivity analysis with 58 colleges, queen neighbors and β = 1. See Chapter 3, “Sensitivity to the spatial model.”</p>
 
 ::: {.notes}
-- Use when asked how the outcome model changes the estimand. On spatial lag data with ρ = 0.5, the conditional autoregressive model estimates a different treatment quantity. Bias relative to the spatial lag treatment coefficient was 0.110 with both-arms spillover and 0.205 with control-only spillover. The preceding spatial-model backup summarizes the accuracy and interval comparisons.
+- Use when asked how the outcome model changes the estimand. On spatial lag data with ρ = 0.5, the conditional autoregressive model estimates a different treatment quantity. Bias relative to the spatial lag treatment coefficient was 0.110 with both-arms spillover and 0.205 with control only spillover. The preceding spatial-model backup summarizes the accuracy and interval comparisons.
 
 <!-- II-B18 -->
 :::
@@ -1039,10 +1039,10 @@ Dependence enters through the errors. The treatment coefficient refers to the me
 
 <img src="../figures/prelim2_b19.png" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:620px!important;object-fit:contain" alt="Mean squared error by treatment effect and design on queen and rook grids, pooled across spillover regimes">
 
-<p class="fig-note">The plot pools both spillover regimes. Under controls-only spillover on the queen grid, Isolation Buffer had lower MSE at β = 3 (Chapter 3, Section on treatment effect size).</p>
+<p class="fig-note">The plot pools both spillover regimes. Under control only spillover on the queen grid, Isolation Buffer had lower MSE at β = 3 (Chapter 3, Section on treatment effect size).</p>
 
 ::: {.notes}
-- Use when asked how the results change with treatment effect size. The two panels pool spillover regimes. On the queen grid under control-only spillover alone, Incidence-Guided Saturation MSE increased from 0.131 to 0.182 as β increased from 0.8 to 3. Isolation Buffer stayed between 0.159 and 0.160. On the rook grid the gap narrowed and guided saturation retained the lower MSE. Errors in the estimated spatial dependence can carry more error into the treatment coefficient at larger effects. Isolation Buffer separates treated clusters, which limits that contribution here. The comparison is among the six detailed designs.
+- Use when asked how the results change with treatment effect size. The two panels pool spillover regimes. On the queen grid under control only spillover alone, Incidence-Guided Saturation MSE increased from 0.131 to 0.182 as β increased from 0.8 to 3. Isolation Buffer stayed between 0.159 and 0.160. On the rook grid the gap narrowed and guided saturation retained the lower MSE. Errors in the estimated spatial dependence can carry more error into the treatment coefficient at larger effects. Isolation Buffer separates treated clusters, which limits that contribution here. The comparison is among the six detailed designs.
 
 <!-- II-B19 -->
 :::
