@@ -228,37 +228,44 @@ Whole areas are randomized to intervention or control. Outcomes can still be mea
 <!-- Chapter 2 lines 127–149. Binka et al., PMID 9684633. -->
 :::
 
-## Analysis methods exist, but guidance on which areas to treat is thin {data-menu-title="Design gap" data-footer-part="Background"}
+## Spatial CRT analysis methods exist, but guidance is lacking for treatment allocation {#analysis-methods-exist-but-guidance-on-which-areas-to-treat-is-thin data-menu-title="Design gap" data-footer-part="Background"}
 
-::: {.columns}
+::: {.columns style="gap: 1.2em; font-size: 1.1em; margin-top: 0.6em;"}
 ::: {.column width="50%"}
-### After the trial
+### After the trial (analysis)
 
-- Use distance, density or exposure measures in the analysis.
-- Model correlated outcomes with spatial weights or random effects.
+::: {.card}
+13 trials in 10 papers used spatial analysis methods, usually as a supplementary analysis <span class="cite">(Jarvis et al., 2017)</span>
+:::
+
+- Spatial variables: distance to or density of treated neighbors <span class="cite">(Binka et al., 1998; Chao et al., 2015)</span>
+- Spatial models: random effects built from spatial weights <span class="cite">(Silcocks, 2010)</span>
 :::
 ::: {.column width="50%"}
-### Before the trial
+### Before the trial (design)
 
-- Choose which areas may receive treatment together.
-- Check whether the assignment rule gives enough variation in exposure.
+::: {.card .navy}
+The same review excluded trials that handled spatial effects only by design, such as buffer zones or separated clusters <span class="cite">(Jarvis et al., 2017)</span>
+:::
+
+- Choose which areas may receive treatment together
+- Check that the assignment gives enough variation in exposure
 :::
 :::
 
-<div class="take-home">We compare two assignment rules under spillover and spatial dependence.</div>
-
-<p class="src">Jarvis et al., 2017. Silcocks, 2010. Chao et al., 2015.</p>
+<div class="take-home" style="margin-top: 1.4em;">We compare two assignment rules under spillover and spatial dependence conditions.</div>
 
 ::: {.notes}
 [1 min | running 4]
 
-- The left side lists decisions that can be made after data have been collected. We could add a variable for distance or exposure to a regression, or fit a spatial model that represents correlated outcomes. Those choices change what we estimate and how much uncertainty we attach to the estimate.
+- The left side covers what can be done once the data are in. A 2017 systematic review by Jarvis and colleagues found 13 cluster randomized trials, reported in 10 papers, that used any spatial analysis method, and in most of them the spatial analysis was a supplementary analysis rather than the primary one. The methods fall into two groups. Spatial variables add a measure such as distance to the nearest treated household, or the density of treated people nearby; in a typhoid vaccine trial, Chao and colleagues summed the risk of everyone living within 100 meters. Spatial models put the geographic structure into the random effects, as Silcocks did with spatial weights for general practices. In both groups, accounting for location changed the estimated intervention effect.
 
-- The right side is the design problem. Assigning two neighboring areas to the same arm gives a different exposure pattern from putting them in different arms. Some assignments give controls a mixture of exposures. Others make all controls look alike with respect to spillover. The analysis can only use the contrasts that the realized assignment supplies.
+- The right side is the design problem, which gets much less attention. The same review set aside trials that handled spatial effects only through the design, such as buffer zones, which means there is no summary of how well those design choices work. Putting two neighboring areas in the same arm gives a different exposure pattern than splitting them, and the analysis can only use the exposure contrasts that the realized assignment supplies.
 
-- Our question is which assignment rules give a more accurate treatment estimate over the assignments the rule can produce. We compare the rules using the same outcome model and the same simulation settings. That isolates the consequence of changing the assignment rule within those settings.
+- Our contribution is on the design side. We compare two assignment rules using the same outcome model and the same simulation settings, which isolates the effect of the assignment rule itself.
 
-<!-- Chapter 2 lines 150–185. -->
+<!-- Jarvis et al. 2017, doi:10.1186/s12982-017-0066-2 (abstract: ten papers, thirteen trials; spatial analysis usually supplementary). Chao et al. 2015, doi:10.1017/S0950268815000692 (abstract: potential exposure within 100 m). Literature review lines 364–399. -->
+
 :::
 
 ## Two proposed North Carolina probation trials would assign districts and counties {data-menu-title="Probation trials" data-footer-part="Background"}
