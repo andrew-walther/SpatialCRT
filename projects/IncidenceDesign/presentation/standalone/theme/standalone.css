@@ -1,0 +1,28 @@
+/*-- scss:rules --*/
+
+/* ==========================================================================
+   standalone.css: overrides for the standalone Part II deck only. The shared
+   theme/deck.css also serves the SUDDEN and FCL decks, so deck-specific
+   changes live here (author, 2026-12-01).
+   ========================================================================== */
+
+/* Text boxes: thin outline on all four sides, rounded corners and a pale fill,
+   with no thick bar on the left edge. The outline follows the fill color. */
+.reveal .card {
+  border: 2px solid var(--unc-carolina-blue); border-left-width: 2px; border-radius: 10px;
+  padding: 0.55em 0.9em;
+}
+.reveal .card.navy { border-color: var(--unc-navy); }
+.reveal .card.amber { border-color: var(--unc-yellow); }
+.reveal .glossary .sym { border-left: none; border-radius: 4px; }
+
+/* A centered one-line callout for a single statement under an exhibit. */
+.reveal .callout-center {
+  display: table; margin: 0.5em auto 0; text-align: center;
+  background: var(--unc-blue-tint); border: 2px solid var(--unc-carolina-blue);
+  border-radius: 10px; padding: 0.45em 1.1em;
+}
+/* Inline citation after a bullet or box sentence. */
+.reveal .cite { color: var(--unc-grey); font-size: 0.8em; white-space: nowrap; }
+/* Bold label inside the navy take-home box stays readable. */
+.reveal .take-home strong { color: var(--unc-carolina-blue); }

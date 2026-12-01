@@ -3,7 +3,7 @@ pagetitle: "Sampling Design for Spatial Cluster Randomized Trials Under Heteroge
 author: Andrew Walther
 format:
   revealjs:
-    theme: [simple, ../theme/unc-gillings.css, ../theme/prelim-overrides.css, ../theme/deck.css]
+    theme: [simple, ../theme/unc-gillings.css, ../theme/prelim-overrides.css, ../theme/deck.css, theme/standalone.css]
     slide-number: true
     menu:
       numbers: true
@@ -159,25 +159,25 @@ Department of Biostatistics, University of North Carolina at Chapel Hill<br/>
 <!-- Chapter 3 introduction. -->
 :::
 
-## Outline {data-menu-title="Outline" data-footer-part=""}
+## Agenda {#outline data-menu-title="Agenda" data-footer-part=""}
 
 <div class="agenda-rows" style="margin-top: 0.8em;">
-<div class="agenda-row"><span class="agenda-num">•</span><span class="agenda-name">Background</span><span>Sudden unexpected death in North Carolina, the Lenoir pilot, spillover, and service-area clusters</span></div>
-<div class="agenda-row"><span class="agenda-num">•</span><span class="agenda-name">Methods</span><span>Two spillover regimes, the spatial lag model, design criteria, six designs and simple random sampling</span></div>
+<div class="agenda-row"><span class="agenda-num">•</span><span class="agenda-name">Background</span><span>Sudden unexpected death in North Carolina, Lenoir pilot, spillover, and service-area clusters</span></div>
+<div class="agenda-row"><span class="agenda-num">•</span><span class="agenda-name">Methods</span><span>Spillover regimes, spatial lag model, design criteria, candidate designs and simple random sampling</span></div>
 <div class="agenda-row"><span class="agenda-num">•</span><span class="agenda-name">Simulation Results</span><span>Accuracy and allocation risk on a 100-cluster grid</span></div>
-<div class="agenda-row"><span class="agenda-num">•</span><span class="agenda-name">Application</span><span>The North Carolina map, accuracy, allocation risk, power and participation</span></div>
-<div class="agenda-row"><span class="agenda-num">•</span><span class="agenda-name">Discussion</span><span>Take-home, limitations and next steps</span></div>
+<div class="agenda-row"><span class="agenda-num">•</span><span class="agenda-name">Case Study</span><span>The North Carolina map, accuracy, allocation risk, power and participation</span></div>
+<div class="agenda-row"><span class="agenda-num">•</span><span class="agenda-name">Discussion</span><span>Takeaways, limitations, and future work</span></div>
 </div>
 
 ::: {.notes}
 [0.25 min | running 0.75]
 
-- I will describe the trial setting and spillover, define the designs and how we judge them, show the grid results, and then apply the designs to the North Carolina map.
+- I'll start with the trial setting: sudden unexpected death in North Carolina, the Lenoir County pilot, spillover, and the community college service areas that serve as clusters. In the methods, I'll describe the spillover regimes, the spatial lag model, how we judge a design, and the candidate designs and simple random sampling. The simulation results come first from a 100-cluster grid. The case study then applies the designs to the North Carolina map, and I'll close with takeaways, limitations and future work.
 
 <!--  -->
 :::
 
-## Sudden unexpected death takes a large and uneven toll on working-age adults {data-menu-title="SUD incidence" data-footer-part="Background"}
+## Sudden unexpected death has a large and uneven toll on working age adults {data-menu-title="SUD incidence" data-footer-part="Background"}
 
 ::: {.columns}
 ::: {.column width="50%"}
@@ -190,12 +190,12 @@ Department of Biostatistics, University of North Carolina at Chapel Hill<br/>
 <p class="src">Mirzaei et al., Medical Care 2019; Gan et al., J Gen Intern Med 2019.</p>
 :::
 ::: {.column width="50%"}
-<h3>In North Carolina, 2018–2021</h3>
+<h3>North Carolina (2018–2021)</h3>
 
 <div class="cards">
 <div class="card"><span class="big-stat">`r counts[1]`</span><br/>presumed SUD deaths among adults aged 18–64, from death certificates</div>
-<div class="card"><span class="big-stat">`r paste(round(annual_rates[c(1, length(annual_rates))]), collapse = ' → ')`</span><br/>statewide deaths per 100,000 per year</div>
-<div class="card amber">Higher in rural counties, in 2014 about 100 per 100,000 in highly rural NC counties against 68 in highly urban ones (Gan et al.)</div>
+<div class="card"><span class="big-stat">`r paste(round(annual_rates[c(1, length(annual_rates))]), collapse = ' → ')`</span><br/>statewide deaths per 100,000 per year, `r periods[1]` → `r periods[length(periods)]`</div>
+<div class="card amber"><strong>SUD is higher in rural counties.</strong> In 2014 about 100 cases per 100,000 in highly rural NC counties versus 68 in highly urban counties (Gan et al.)</div>
 </div>
 :::
 :::
@@ -477,7 +477,7 @@ Each trial gets one assignment. We average the largest 10% of the assignment-spe
 <!-- Chapter 3 lines 285 and 599, tab:grid-srs and fig:vs-srs; manuscript_paired_ratios.csv and manuscript_regime_means.csv. -->
 :::
 
-## SUD deaths were identified from death certificates with a validated algorithm {data-menu-title="SUD case identification" data-footer-part="Application"}
+## SUD deaths were identified from death certificates with a validated algorithm {data-menu-title="SUD case identification" data-footer-part="Case Study"}
 
 ::: {.columns}
 ::: {.column width="64%"}
@@ -497,7 +497,7 @@ Each trial gets one assignment. We average the largest 10% of the assignment-spe
 <!-- Chapter 3 lines 376–405; case-identification source table and observed aggregates. -->
 :::
 
-## SUD incidence is uneven across North Carolina and shifts from year to year {data-menu-title="Incidence maps" data-footer-part="Application"}
+## SUD incidence is uneven across North Carolina and shifts from year to year {data-menu-title="Incidence maps" data-footer-part="Case Study"}
 
 <img src="../figures/nc_planning_map.png" class="fig-full" style="max-height:690px;" alt="Pooled service-area incidence, four fixed regions and yearly maps">
 
@@ -513,7 +513,7 @@ Each trial gets one assignment. We average the largest 10% of the assignment-spe
 <!-- Chapter 3 lines 376–405; observed cluster aggregates. -->
 :::
 
-## Each design was adapted to the map before we looked at any results {data-menu-title="Map assignments" data-footer-part="Application"}
+## Each design was adapted to the map before we looked at any results {data-menu-title="Map assignments" data-footer-part="Case Study"}
 
 <img src="../figures/prelim2_main_nc_examples.png" alt="Example assignments for six designs and simple random sampling in North Carolina" style="display:block;margin:34px auto 0;width:auto!important;height:auto!important;max-width:100%;max-height:680px!important;object-fit:contain">
 
@@ -529,7 +529,7 @@ Each trial gets one assignment. We average the largest 10% of the assignment-spe
 <!-- Chapter 3 lines 412–439; yearly_primary_design_means.csv. -->
 :::
 
-## With 58 colleges, guided saturation had lower error than SRS under controls-only spillover {data-menu-title="Annual accuracy" data-footer-part="Application"}
+## With 58 colleges, guided saturation had lower error than SRS under controls-only spillover {data-menu-title="Annual accuracy" data-footer-part="Case Study"}
 
 <img src="../figures/standalone_annual_accuracy.png" class="fig-full" style="max-height:610px;" alt="Yearly mean squared error relative to simple random sampling by spillover regime and design">
 
@@ -548,7 +548,7 @@ Each trial gets one assignment. We average the largest 10% of the assignment-spe
 <!-- Chapter 3 lines 480–488 and yearly_primary_design_means.csv. The figure script checks the six designs in all four years and both regimes. -->
 :::
 
-## Under controls-only spillover, guided saturation reduced worst-decile error {data-menu-title="Allocation risk" data-footer-part="Application"}
+## Under controls-only spillover, guided saturation reduced worst-decile error {data-menu-title="Allocation risk" data-footer-part="Case Study"}
 
 <img src="../figures/standalone_allocation_distribution.png" alt="Assignment-specific error relative to simple random sampling by design, setting, and spillover regime" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:705px!important;object-fit:contain">
 
@@ -566,7 +566,7 @@ Each trial gets one assignment. We average the largest 10% of the assignment-spe
 <!-- Chapter 3 lines 499–552; downside_by_design.csv. -->
 :::
 
-## Recruitment and spillover determine how many colleges a trial needs {data-menu-title="Power" data-footer-part="Application"}
+## Recruitment and spillover determine how many colleges a trial needs {data-menu-title="Power" data-footer-part="Case Study"}
 
 <img src="../figures/prelim2_main_colleges_needed.png" alt="Colleges needed for 80% power under two spillover regimes and selected effects" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:705px!important;object-fit:contain">
 
@@ -584,7 +584,7 @@ Each trial gets one assignment. We average the largest 10% of the assignment-spe
 <!-- Chapter 3 lines 566–577, a3_settings.csv, a3_n80_summary.csv and archived II.11. -->
 :::
 
-## If fewer colleges join, the saturation advantage shrinks {data-menu-title="Participation" data-footer-part="Application"}
+## If fewer colleges join, the saturation advantage shrinks {data-menu-title="Participation" data-footer-part="Case Study"}
 
 ::: {.columns}
 ::: {.column width="67%"}
