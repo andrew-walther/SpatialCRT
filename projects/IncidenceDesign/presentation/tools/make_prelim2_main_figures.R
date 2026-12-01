@@ -89,8 +89,13 @@ titles <- c(unname(design_names[c("8", "6", "4")]), "Incidence surface",
 export_exhibit("design_assignments", function() {
   grid::grid.newpage()
   centers <- c(0.1375, 0.3792, 0.6208, 0.8625)
-  grid::grid.text(c("Targeting", "Balance", "Separation", "Reference"),
-                  centers, 0.97, gp = grid::gpar(col = navy, fontsize = 16, fontface = "bold"))
+  # Column headers on navy bands so they read as group labels, not panel titles
+  for (cx in centers) {
+    grid::grid.roundrect(cx, 0.977, width = 0.225, height = 0.046,
+                         r = grid::unit(0.25, "snpc"), gp = grid::gpar(fill = navy, col = NA))
+  }
+  grid::grid.text(c("Incidence-Guided", "Balance", "Separation", "Reference"),
+                  centers, 0.977, gp = grid::gpar(col = "white", fontsize = 20, fontface = "bold"))
   for (i in seq_along(reordered)) {
     from <- reordered[i] - 1L
     col <- xs[from %% 4L + 1L]
@@ -98,8 +103,8 @@ export_exhibit("design_assignments", function() {
     panel <- as.raster(grid_examples[row:(row + 442L), col:(col + 442L), ])
     x <- centers[(i - 1L) %% 4L + 1L]
     top <- (i <= 4L)
-    grid::grid.text(titles[i], x, if (top) 0.916 else 0.49,
-                    gp = grid::gpar(col = navy, fontsize = 13))
+    grid::grid.text(titles[i], x, if (top) 0.924 else 0.495,
+                    gp = grid::gpar(col = navy, fontsize = 16))
     grid::grid.raster(panel, x, if (top) 0.711 else 0.285,
                       width = grid::unit(2.45, "in"), height = grid::unit(2.45, "in"),
                       interpolate = FALSE)
@@ -107,11 +112,11 @@ export_exhibit("design_assignments", function() {
   grid::grid.rect(x = c(0.25, 0.36), y = 0.054, width = 0.014, height = 0.024,
                   gp = grid::gpar(fill = c("white", treated), col = border))
   grid::grid.text(c("Control", "Treated"), c(0.265, 0.375), 0.054, just = "left",
-                  gp = grid::gpar(col = navy, fontsize = 12))
+                  gp = grid::gpar(col = navy, fontsize = 15))
   grid::grid.raster(as.raster(matrix(gray(seq(1, 0.14, length.out = 120)), nrow = 1)),
                     x = 0.665, y = 0.054, width = 0.13, height = 0.022, interpolate = TRUE)
   grid::grid.text(c("Lower incidence", "Higher incidence"), c(0.595, 0.735), 0.054,
-                  hjust = c(1, 0), gp = grid::gpar(col = navy, fontsize = 12))
+                  hjust = c(1, 0), gp = grid::gpar(col = navy, fontsize = 15))
 }, 14, 6.5)
 
 # II.6 · Evaluation criteria ----
