@@ -47,8 +47,9 @@ DIVIDER = '''## {.section-divider data-background-color="#13294B" data-menu-titl
 
 ::: {.center}
 <div class="divider-inner">
-Part II &middot; SpatialCRT: Incidence
-<span class="divider-sub">Sampling designs when disease incidence varies across space</span>
+<span class="divider-label">Part II</span>
+Spatial CRT - Incidence
+<span class="divider-sub">Sampling designs when incidence varies across space</span>
 </div>
 :::
 
@@ -172,13 +173,13 @@ def main():
         if 'data-menu-title="Trial question"' in h:
             out_main.append(BRIDGE)
 
-    # Footer labels: "Methods" -> "Part II · Methods"; backup -> "Backup · Part II".
+    # Footer labels: "Methods" -> "Part II · Methods"; backup -> "Backup - Part II".
     def relabel(chunk, backup=False):
         def f(m):
             val = m.group(1)
             if val == "" or val.startswith("Part II"):
                 return m.group(0)
-            return 'data-footer-part="%s"' % ("Backup · Part II" if backup else "Part II · " + val)
+            return 'data-footer-part="%s"' % ("Backup - Part II" if backup else "Part II - " + val)
         return re.sub(r'data-footer-part="([^"]*)"', f, chunk)
 
     main_text = relabel("".join(out_main))

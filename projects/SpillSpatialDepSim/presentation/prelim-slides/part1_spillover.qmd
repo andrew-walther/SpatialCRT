@@ -145,7 +145,8 @@ stopifnot(nrow(rectangular_exposure) == 4L, nrow(bss_by_regime) == 16L,
 
 ::: {.center}
 <div class="divider-inner">
-Part I &middot; SpatialCRT: Spillover
+<span class="divider-label">Part I</span>
+Spatial CRT - Spillover
 <span class="divider-sub">Spillover and spatial dependence in cluster randomized trials</span>
 </div>
 :::
@@ -156,7 +157,7 @@ Part I &middot; SpatialCRT: Spillover
 - Part I asks how to assign treatment to clusters when neighboring clusters affect each other.
 :::
 
-## Trials of community programs assign whole areas to a treatment {#trials-of-community-programs-assign-whole-areas data-menu-title="Cluster randomization" data-footer-part="Part I · Background"}
+## Trials of community programs assign whole areas to a treatment {#trials-of-community-programs-assign-whole-areas data-menu-title="Cluster randomization" data-footer-part="Part I - Background"}
 
 ::: {.columns style="align-items: center;"}
 ::: {.column width="48%"}
@@ -187,7 +188,7 @@ Whole areas are randomized to intervention or control. Outcomes can still be mea
 <!-- Source: Chapter 2 lines 106–124 and 214–241. -->
 :::
 
-## Neighboring outcomes can be similar for two reasons {data-menu-title="Spillover and dependence" data-footer-part="Part I · Background"}
+## Neighboring outcomes can be similar for two reasons {data-menu-title="Spillover and dependence" data-footer-part="Part I - Background"}
 
 <img class="fig-full" src="../figures/fig_background_mechanisms.png" alt="Diagrams of spillover and spatial dependence" style="max-height: 440px;">
 
@@ -216,7 +217,7 @@ Whole areas are randomized to intervention or control. Outcomes can still be mea
 <!-- Chapter 2 lines 127–149. Binka et al., PMID 9684633. -->
 :::
 
-## Spatial CRT analysis methods exist, but guidance is lacking for treatment allocation {#analysis-methods-exist-but-guidance-on-which-areas-to-treat-is-thin data-menu-title="Design gap" data-footer-part="Part I · Background"}
+## Spatial CRT analysis methods exist, but guidance is lacking for treatment allocation {#analysis-methods-exist-but-guidance-on-which-areas-to-treat-is-thin data-menu-title="Design gap" data-footer-part="Part I - Background"}
 
 ::: {.columns style="gap: 1.2em; font-size: 1.1em; margin-top: 0.6em;"}
 ::: {.column width="50%"}
@@ -256,7 +257,7 @@ The same review excluded trials that handled spatial effects only by design, suc
 
 :::
 
-## Proposed probation studies in North Carolina assign counties and larger districts to an intervention {#two-proposed-north-carolina-probation-trials-would-assign-districts-and-counties data-menu-title="Probation trials" data-footer-part="Part I · Background"}
+## Proposed probation studies in North Carolina assign counties and larger districts to an intervention {#two-proposed-north-carolina-probation-trials-would-assign-districts-and-counties data-menu-title="Probation trials" data-footer-part="Part I - Background"}
 
 ::: {.columns style="gap: 1.2em; align-items: flex-start;"}
 ::: {.column width="50%"}
@@ -291,7 +292,7 @@ Cross-training and joint team meetings. Assign counties within managed care area
 <!-- Chapter 2 lines 922–994. -->
 :::
 
-## Two cluster treatment allocation methods are the focus of this study {#we-compare-two-ways-to-choose-the-treated-areas data-menu-title="Research question" data-footer-part="Part I · Methods"}
+## Two cluster treatment allocation methods are the focus of this study {#we-compare-two-ways-to-choose-the-treated-areas data-menu-title="Research question" data-footer-part="Part I - Methods"}
 
 <div class="take-home" style="margin-top: 0.8em; font-size: 1.3em; padding: 0.8em 1em;"><strong>Research question</strong><br/>How does the treatment assignment rule affect estimation error when spillover and spatial dependence are present?</div>
 
@@ -327,7 +328,7 @@ Restrict intervention assignment so that treated areas are separated from each o
 
 :::
 
-## Neighboring clusters are classified by levels of proximity {#neighbors-can-share-an-edge-a-corner-or-a-distance-band data-menu-title="Neighbor definitions" data-footer-part="Part I · Methods"}
+## Neighboring clusters are classified by levels of proximity {#neighbors-can-share-an-edge-a-corner-or-a-distance-band data-menu-title="Neighbor definitions" data-footer-part="Part I - Methods"}
 
 <img class="fig-full" src="../figures/standalone_neighbors.png" alt="Rook, queen and distance-based neighbors of a reference cluster" style="max-height: 640px;">
 
@@ -343,7 +344,7 @@ Restrict intervention assignment so that treated areas are separated from each o
 <!-- Chapter 2 lines 243–270. -->
 :::
 
-## The spillover mechanism determines which clusters are affected {#spillover-can-reach-controls-only-or-both-arms data-menu-title="Spillover regimes" data-footer-part="Part I · Methods"}
+## The spillover mechanism determines which clusters are affected {#spillover-can-reach-controls-only-or-both-arms data-menu-title="Spillover regimes" data-footer-part="Part I - Methods"}
 
 <img class="fig-full" src="../figures/standalone_spillover_regimes.png" alt="Binary exposure under the two spillover regimes" style="max-height: 620px;">
 
@@ -360,7 +361,7 @@ Restrict intervention assignment so that treated areas are separated from each o
 
 :::
 
-## Block stratified sampling isolates treated clusters from each other {#block-stratified-sampling-keeps-treated-clusters-apart data-menu-title="Assignment rules" data-footer-part="Part I · Methods"}
+## Block stratified sampling isolates treated clusters from each other {#block-stratified-sampling-keeps-treated-clusters-apart data-menu-title="Assignment rules" data-footer-part="Part I - Methods"}
 
 ::: {.columns style="align-items: center; gap: 1.5em;"}
 ::: {.column width="60%"}
@@ -398,7 +399,7 @@ The number of allocations is $\binom{N}{\lfloor N/2 \rfloor}$ for $N$ clusters. 
 <!-- Chapter 2 lines 353–440 and 600–606. Counts read from presentation loader; SRS counts checked against choose(N, floor(N/2)). -->
 :::
 
-## The Spatial Autoregressive (SAR) lag model estimates the intervention effect {#the-spatial-lag-model-includes-treatment-spillover-and-dependence data-menu-title="Outcome model" data-footer-part="Part I · Methods"}
+## The Spatial Autoregressive (SAR) lag model estimates the intervention effect {#the-spatial-lag-model-includes-treatment-spillover-and-dependence data-menu-title="Outcome model" data-footer-part="Part I - Methods"}
 
 ::: {style="font-size: 0.82em;"}
 $$
@@ -446,7 +447,7 @@ $w_{ij}$ weights neighbor $j$'s outcome for cluster $i$. In the fitted model, $w
 
 :::
 
-## Simulation shows how each assignment rule estimates the treatment effect {#we-simulate-every-balanced-assignment-on-three-small-grids .simulation-slide data-menu-title="Simulation procedure" data-footer-part="Part I · Methods"}
+## Simulation shows how each assignment rule estimates the treatment effect {#we-simulate-every-balanced-assignment-on-three-small-grids .simulation-slide data-menu-title="Simulation procedure" data-footer-part="Part I - Methods"}
 
 ::::: {.sim-flow}
 :::: {.sim-row}
@@ -553,7 +554,7 @@ $R$ is the number of replications for allocation $a$.
 <!-- Chapter 2 lines 580–723; saved grid settings and loader; error SD from code/UnifiedSpatialSim/02_simulation_core.R. -->
 :::
 
-## Block stratified sampling lowers average error under control-only spillover and spatial dependence {#bss-lowers-mean-error-with-control-only-spillover-and-dependence data-menu-title="Controls-only results" data-footer-part="Part I · Simulation Results"}
+## Block stratified sampling lowers average error under control-only spillover and spatial dependence {#bss-lowers-mean-error-with-control-only-spillover-and-dependence data-menu-title="Controls-only results" data-footer-part="Part I - Simulation Results"}
 
 <img class="fig-full" src="../figures/standalone_mse_controls.png" alt="Treatment MSE across SRS assignments and both design means, control-only spillover" style="max-height: 520px;">
 
@@ -576,7 +577,7 @@ $R$ is the number of replications for allocation $a$.
 <!-- Chapter 2 lines 724–754. Rook classification and saved per-assignment CSV joined by assignment index. -->
 :::
 
-## Random sampling has smaller average error when spillover affects both arms {#srs-lowers-mean-error-with-spillover-into-both-arms data-menu-title="Both-arms results" data-footer-part="Part I · Simulation Results"}
+## Random sampling has smaller average error when spillover affects both arms {#srs-lowers-mean-error-with-spillover-into-both-arms data-menu-title="Both-arms results" data-footer-part="Part I - Simulation Results"}
 
 <img class="fig-full" src="../figures/standalone_mse_both.png" alt="Treatment MSE across SRS assignments and both design means, spillover into both arms" style="max-height: 620px;">
 
@@ -599,7 +600,7 @@ $R$ is the number of replications for allocation $a$.
 <!-- Chapter 2 lines 724–754, 793–806 and 846–864. Saved assignment rank CSV. -->
 :::
 
-## BSS allocations ("checkerboards") expose every control cluster {#a-design-consideration-checkerboards-expose-every-control data-menu-title="Checkerboard exposure" data-footer-part="Part I · Simulation Results"}
+## BSS allocations ("checkerboards") expose every control cluster {#a-design-consideration-checkerboards-expose-every-control data-menu-title="Checkerboard exposure" data-footer-part="Part I - Simulation Results"}
 
 <img class="fig-full" src="../figures/fig_collinearity_grid.png" alt="Checkerboard with every control exposed and an assignment with unexposed controls" style="max-height: 500px;">
 
@@ -624,7 +625,7 @@ $R$ is the number of replications for allocation $a$.
 <!-- Chapter 2 lines 657–668, 863 and 1175–1206. The 3×4 example also matches the saved corrected summaries. -->
 :::
 
-## Under spatial dependence, BSS avoids the worst error allocations in the 2×4 grid {#with-dependence-bss-avoided-the-largest-errors-on-the-2x4-grid data-menu-title="Largest errors" data-footer-part="Part I · Simulation Results"}
+## Under spatial dependence, BSS avoids the worst error allocations in the 2×4 grid {#with-dependence-bss-avoided-the-largest-errors-on-the-2x4-grid data-menu-title="Largest errors" data-footer-part="Part I - Simulation Results"}
 
 <img class="fig-full" src="../figures/standalone_risk_dependence.png" alt="Assignment errors under control-only spillover with spatial dependence" style="max-height: 640px;">
 
@@ -651,7 +652,7 @@ $R$ is the number of replications for allocation $a$.
 <!-- Chapter 2 lines 690–754; saved assignment ranks. -->
 :::
 
-## BSS tends to outperform SRS under the control-only spillover mechanism {#where-bss-falls-among-the-srs-assignments-depends-on-the-regime data-menu-title="Where BSS ranks" data-footer-part="Part I · Simulation Results"}
+## BSS tends to outperform SRS under the control-only spillover mechanism {#where-bss-falls-among-the-srs-assignments-depends-on-the-regime data-menu-title="Where BSS ranks" data-footer-part="Part I - Simulation Results"}
 
 <img class="fig-full" src="../figures/standalone_bss_rank.png" alt="The position of BSS among SRS assignments varies by regime" style="max-height: 560px;">
 
@@ -672,7 +673,7 @@ $R$ is the number of replications for allocation $a$.
 <!-- Saved bss_rank_among_srs.csv and loader rank calculation. -->
 :::
 
-## Block stratified sampling on the judicial district map attempts to isolate same-arm districts {#an-illustrative-district-assignment-uses-division-strata data-menu-title="District assignment" data-footer-part="Part I · Application"}
+## Block stratified sampling on the judicial district map attempts to isolate same-arm districts {#an-illustrative-district-assignment-uses-division-strata data-menu-title="District assignment" data-footer-part="Part I - Application"}
 
 ::: {.columns style="gap: 0.8em; align-items: center;"}
 ::: {.column width="67%"}
@@ -713,7 +714,7 @@ Potential block stratified sampling allocation across the NC map of judicial dis
 <!-- Source: Chapter 2 lines 922–1065. -->
 :::
 
-## The expected spillover mechanism should guide the assignment rule {#the-expected-spillover-mechanism-should-guide-the-assignment-rule data-menu-title="Take-home" data-footer-part="Part I · Discussion"}
+## The expected spillover mechanism should guide the assignment rule {#the-expected-spillover-mechanism-should-guide-the-assignment-rule data-menu-title="Take-home" data-footer-part="Part I - Discussion"}
 
 <div class="take-home" style="margin: 0.2em 0 0.6em; font-size: 0.95em; padding: 0.3em 0.8em;"><strong>Key Consideration</strong><br/>How is spillover expected to propagate?</div>
 
@@ -755,7 +756,7 @@ Potential block stratified sampling allocation across the NC map of judicial dis
 <!-- Merges the former probation-guidance and take-home slides (source kept in reviews/2026-12-01-dropped-slides-20-21.md). Chapter 2 lines 997–1172. -->
 :::
 
-## Design guidance is limited by binary exposure setup and small study regions {#small-grids-and-binary-exposure-limit-the-guidance data-menu-title="Limitations and future work" data-footer-part="Part I · Discussion"}
+## Design guidance is limited by binary exposure setup and small study regions {#small-grids-and-binary-exposure-limit-the-guidance data-menu-title="Limitations and future work" data-footer-part="Part I - Discussion"}
 
 ::: {.cards .two style="font-size: 1.2em; margin-top: 0.6em; align-items: stretch;"}
 ::: {.card}
@@ -790,7 +791,7 @@ Potential block stratified sampling allocation across the NC map of judicial dis
 
 <!-- PRELIM-BACKUP-START: Part I backup slides follow; the combined deck adds one divider before them. -->
 
-## Backup &middot; Findings are consistent across the larger grid settings {.backup-slide data-menu-title="B: Larger grids" data-footer-part="Backup · Part I"}
+## Backup &middot; Findings are consistent across the larger grid settings {.backup-slide data-menu-title="B: Larger grids" data-footer-part="Backup - Part I"}
 
 <img class="fig-full" src="../figures/standalone_mse_larger_grids.png" alt="Mean-error comparisons on larger grids" style="max-height: 590px;">
 
@@ -812,7 +813,7 @@ Potential block stratified sampling allocation across the NC map of judicial dis
 <!-- Chapter 2 lines 793–907; saved assignment ranks. -->
 :::
 
-## Backup &middot; Generation and fitting use different weight scales {.backup-slide data-menu-title="B: Weight scales" data-footer-part="Backup · Part I"}
+## Backup &middot; Generation and fitting use different weight scales {.backup-slide data-menu-title="B: Weight scales" data-footer-part="Backup - Part I"}
 
 <img class="fig-full" src="../figures/standalone_weight_matrices.png" alt="Generation and fitting use different weight scales" style="max-height: 690px;">
 
@@ -826,7 +827,7 @@ Potential block stratified sampling allocation across the NC map of judicial dis
 <!-- Chapter 2 lines 527–562; saved rho_mse results; rehearsal questions Q06 and Q14 and review/notes/2026-10-28-rho-scale-note.md. -->
 :::
 
-## Backup &middot; Assignment-level error and bias on the 2×4 grid {.backup-slide data-menu-title="B: 2×4 results" data-footer-part="Backup · Part I"}
+## Backup &middot; Assignment-level error and bias on the 2×4 grid {.backup-slide data-menu-title="B: 2×4 results" data-footer-part="Backup - Part I"}
 
 ::: {.columns}
 ::: {.column width="50%"}
@@ -863,7 +864,7 @@ knitr::kable(subset(summary_tab, grid == "2x4" & spill == CI,
 <!-- Source: saved grid tables. -->
 :::
 
-## Backup &middot; Without spatial dependence, 3×3 BSS has lower mean error under control-only spillover {.backup-slide data-menu-title="B: 3×3 results" data-footer-part="Backup · Part I"}
+## Backup &middot; Without spatial dependence, 3×3 BSS has lower mean error under control-only spillover {.backup-slide data-menu-title="B: 3×3 results" data-footer-part="Backup - Part I"}
 
 <img class="fig-full" src="../figures/standalone_mse_3x3.png" alt="Without dependence, 3×3 BSS has lower mean error under control-only spillover" style="max-height: 715px;">
 
@@ -873,7 +874,7 @@ knitr::kable(subset(summary_tab, grid == "2x4" & spill == CI,
 <!-- Chapter 2, lines 407–422 and 793–806. -->
 :::
 
-## Backup &middot; On the 3×4 grid, spatial dependence changes the comparison {.backup-slide data-menu-title="B: 3×4 results" data-footer-part="Backup · Part I"}
+## Backup &middot; On the 3×4 grid, spatial dependence changes the comparison {.backup-slide data-menu-title="B: 3×4 results" data-footer-part="Backup - Part I"}
 
 <img class="fig-full" src="../figures/standalone_mse_3x4.png" alt="On the 3×4 grid, dependence changes the comparison" style="max-height: 715px;">
 
@@ -883,7 +884,7 @@ knitr::kable(subset(summary_tab, grid == "2x4" & spill == CI,
 <!-- Source: saved assignment ranks. -->
 :::
 
-## Backup &middot; Without spatial dependence, the 2×4 BSS assignments are among the worst {.backup-slide data-menu-title="B: No-dependence errors" data-footer-part="Backup · Part I"}
+## Backup &middot; Without spatial dependence, the 2×4 BSS assignments are among the worst {.backup-slide data-menu-title="B: No-dependence errors" data-footer-part="Backup - Part I"}
 
 <img class="fig-full" src="../figures/standalone_risk_independent.png" alt="Assignment errors separated by control exposure without spatial dependence" style="max-height: 715px;">
 
@@ -895,7 +896,7 @@ knitr::kable(subset(summary_tab, grid == "2x4" & spill == CI,
 <!-- Source: saved 2×4 assignment results. -->
 :::
 
-## Backup &middot; Collinear assignments carry bias of about −ψ {.backup-slide data-menu-title="B: Aliasing and bias" data-footer-part="Backup · Part I"}
+## Backup &middot; Collinear assignments carry bias of about −ψ {.backup-slide data-menu-title="B: Aliasing and bias" data-footer-part="Backup - Part I"}
 
 In a checkerboard under either spillover regime, $z_i=1-x_i$ and the linear predictor identifies only $\alpha+\psi$ and $\beta-\psi$.
 
@@ -910,7 +911,7 @@ In a checkerboard under either spillover regime, $z_i=1-x_i$ and the linear pred
 <!-- Chapter 2 lines 1175–1206; Part I rehearsal questions Q08 and Q10. -->
 :::
 
-## Backup &middot; Two to six BSS assignments limit randomization tests {.backup-slide data-menu-title="B: Randomization tests" data-footer-part="Backup · Part I"}
+## Backup &middot; Two to six BSS assignments limit randomization tests {.backup-slide data-menu-title="B: Randomization tests" data-footer-part="Backup - Part I"}
 
 <img class="fig-full" src="../figures/fig_assignment_sets.png" alt="Few BSS assignments give exact randomization tests coarse resolution" style="max-height: 755px;">
 
@@ -920,7 +921,7 @@ In a checkerboard under either spillover regime, $z_i=1-x_i$ and the linear pred
 <!-- Chapter 2, lines 1246–1260. -->
 :::
 
-## Backup &middot; The spatial lag equation has an equilibrium form {.backup-slide data-menu-title="B: Equilibrium model" data-footer-part="Backup · Part I"}
+## Backup &middot; The spatial lag equation has an equilibrium form {.backup-slide data-menu-title="B: Equilibrium model" data-footer-part="Backup - Part I"}
 
 $$
 \mathbf y=(\mathbf I-\rho\mathbf W)^{-1}
@@ -935,7 +936,7 @@ $$
 <!-- Chapter 2, lines 1425–1465. -->
 :::
 
-## Backup &middot; Marginal contrasts depend on the change in the full assignment {.backup-slide data-menu-title="B: Marginal contrasts" data-footer-part="Backup · Part I"}
+## Backup &middot; Marginal contrasts depend on the change in the full assignment {.backup-slide data-menu-title="B: Marginal contrasts" data-footer-part="Backup - Part I"}
 
 $$
 \mathbb E[Y_i(0,\mathbf 1)]-\mathbb E[Y_i(0,\mathbf 0)]
@@ -949,7 +950,7 @@ $$
 <!-- Chapter 2, lines 507–525. -->
 :::
 
-## Backup &middot; Dropping exposed controls removes exposure variation {.backup-slide data-menu-title="B: Buffer zones" data-footer-part="Backup · Part I"}
+## Backup &middot; Dropping exposed controls removes exposure variation {.backup-slide data-menu-title="B: Buffer zones" data-footer-part="Backup - Part I"}
 
 <img class="fig-full" src="../figures/fig_buffer_zone_rook.png" alt="Dropping exposed controls removes exposure variation" style="max-height: 755px;">
 
@@ -959,7 +960,7 @@ $$
 <!-- Part I rehearsal question Q08. -->
 :::
 
-## Backup &middot; Why use a spatial lag model? {.backup-slide data-menu-title="B: Spatial lag model" data-footer-part="Backup · Part I"}
+## Backup &middot; Why use a spatial lag model? {.backup-slide data-menu-title="B: Spatial lag model" data-footer-part="Backup - Part I"}
 
 - The spatial lag model propagates outcome responses through neighboring areas.
 - A conditional autoregressive model can represent spatially correlated residuals.
@@ -971,7 +972,7 @@ $$
 <!-- Part I rehearsal question Q04. -->
 :::
 
-## Backup &middot; What to measure before assigning a real trial {.backup-slide data-menu-title="B: Trial planning" data-footer-part="Backup · Part I"}
+## Backup &middot; What to measure before assigning a real trial {.backup-slide data-menu-title="B: Trial planning" data-footer-part="Backup - Part I"}
 
 - Map the service units and the relationships that carry the program.
 - Specify how exposure should vary within an arm.

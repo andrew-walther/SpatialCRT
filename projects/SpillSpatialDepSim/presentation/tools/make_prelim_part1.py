@@ -41,7 +41,8 @@ DIVIDER = '''## {.section-divider data-background-color="#13294B" data-menu-titl
 
 ::: {.center}
 <div class="divider-inner">
-Part I &middot; SpatialCRT: Spillover
+<span class="divider-label">Part I</span>
+Spatial CRT - Spillover
 <span class="divider-sub">Spillover and spatial dependence in cluster randomized trials</span>
 </div>
 :::
@@ -122,7 +123,7 @@ def main():
             val = m.group(1)
             if val == "" or val.startswith("Part I"):
                 return m.group(0)
-            return 'data-footer-part="%s"' % ("Backup · Part I" if backup else "Part I · " + val)
+            return 'data-footer-part="%s"' % ("Backup - Part I" if backup else "Part I - " + val)
         return re.sub(r'data-footer-part="([^"]*)"', f, chunk)
 
     main_text = relabel(DIVIDER + "".join(s.rstrip("\n") + "\n\n" for s in main_slides))
