@@ -303,36 +303,40 @@ Cross-training and joint team meetings. Assign counties within managed care area
 <!-- Chapter 2 lines 922–994. -->
 :::
 
-## We compare two ways to choose the treated areas {data-menu-title="Research question" data-footer-part="Background"}
+## Two cluster treatment allocation methods are the focus of this study {#we-compare-two-ways-to-choose-the-treated-areas data-menu-title="Research question" data-footer-part="Methods"}
 
-<div class="take-home">How does the assignment rule affect estimation error when spillover and spatial dependence are present?</div>
+<div class="take-home" style="margin-top: 0.8em; font-size: 1.3em; padding: 0.8em 1em;"><strong>Research question</strong><br/>How does the treatment assignment rule affect estimation error when spillover and spatial dependence are present?</div>
 
-::: {.cards .three}
+::: {.cards .three style="margin-top: 1.2em; font-size: 1.2em; gap: 0.9em;"}
 ::: {.card}
 <h3>Simple random sampling (SRS)</h3>
 
-Choose among all balanced assignments.
+Randomly assign clusters to a balanced allocation of treatment and control.
 :::
 ::: {.card .navy}
 <h3>Block stratified sampling (BSS)</h3>
 
-Restrict assignment to keep treated areas apart.
+Restrict intervention assignment so that treated areas are separated from each other.
 :::
-::: {.card}
-<h3>What varies</h3>
+::: {.card .amber}
+<h3>Additional considerations</h3>
 
-Who is exposed, the size of spillover, and spatial dependence.
+- Spillover effect magnitude
+- Spatial dependence
+- Spillover mechanism
 :::
 :::
 
 ::: {.notes}
 [0.75 min | running 5.75]
 
-- The first rule is simple random sampling. It gives each balanced assignment the same probability. The second is block stratified sampling. Here it restricts the set of assignments to arrangements that keep treated areas apart. I will use SRS and BSS for those two rules.
+- This slide states the question the rest of the talk answers: how does the treatment assignment rule affect estimation error when spillover and spatial dependence are both present? We compare two rules for choosing which clusters receive the intervention.
 
-- We compare the rules by the mean squared error of the intervention estimate. We vary who can receive spillover, how large the spillover effect is, and how strongly neighboring outcomes depend on each other. We can also ask about the particular assignment a trial would draw. A rule with a low mean error may still allow some assignments with large errors. Both comparisons matter when the trial can run only once.
+- Simple random sampling, which I will call SRS, randomly chooses a balanced allocation of treatment and control, so every balanced allocation is equally likely. Block stratified sampling, or BSS, restricts the choice to allocations in which treated areas are kept apart from each other.
 
-<!-- Chapter 2 lines 176–200. -->
+- We run the comparison under three conditions that can change which rule does better: the size of the spillover effect, the strength of spatial dependence, and the spillover mechanism, meaning which clusters the spillover can reach. We measure error by the mean squared error of the intervention estimate. We also look at individual allocations, because a rule with low average error can still permit a few allocations with large error, and a trial runs only once.
+
+
 :::
 
 ## Neighbors can share an edge, a corner, or a distance band {data-menu-title="Neighbor definitions" data-footer-part="Methods"}
