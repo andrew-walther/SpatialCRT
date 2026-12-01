@@ -1705,7 +1705,7 @@ display:block!important;
 </div>
 </div></div>
 <aside class="notes">
-<p>[0.75 min | running 11.75]</p>
+<p>[0.75 min | running 12.5]</p>
 <ul>
 <li>Ashkan Habib applied the algorithm to North Carolina death certificates. It excludes institutional, external-cause, and cancer deaths. The count includes heart-failure deaths, which the algorithm treats as presumed SUD.</li>
 </ul>
@@ -1729,7 +1729,7 @@ display:block!important;
 Adults aged 18–64, 2018–2021. A and C share the same scale.
 </p>
 <aside class="notes">
-<p>[0.75 min | running 12.5]</p>
+<p>[0.75 min | running 13.25]</p>
 <ul>
 <li><p>Pooled service-area rates range from 45.3 to 194.9 per 100,000. Yearly rates shift even when the geographic units stay fixed.</p></li>
 <li><p>We assigned county death counts and population denominators to their primary college service areas and calculated a rate for each planning year. Each year was a separate planning input. Four compact regions were fixed for the main saturation design.</p></li>
@@ -1754,7 +1754,7 @@ display:block!important;
 Example assignments on the 2018 service-area map. Blue indicates treatment.
 </p>
 <aside class="notes">
-<p>[1 min | running 13.5]</p>
+<p>[1 min | running 14.25]</p>
 <ul>
 <li><p>We formed the college adjacency graph and fixed the assignment rules before comparing results. Checkerboard uses greedy alternation on the irregular graph, and two-by-two blocking becomes spatial blocking. Guided saturation uses the same four predefined regions. We simulated education outcomes on each year’s map and fit the same treatment and spillover model for every design.</p></li>
 <li><p>High Incidence Focus reaches about 22–24 percent of working-age adults. Isolation Buffer reaches about 27 percent. The other designs reach roughly 45–55 percent. Those are population shares of treated areas.</p></li>
@@ -1783,7 +1783,7 @@ Yearly mean squared error at β = 1 relative to SRS, with all 58 clusters partic
 <li><strong>Both arms.</strong> Guided saturation, Balanced Quartiles and SRS had similar error. Checkerboard and Isolation Buffer had roughly three to four times the SRS error.</li>
 </ul>
 <aside class="notes">
-<p>[1.25 min | running 14.75]</p>
+<p>[1.25 min | running 15.5]</p>
 <ul>
 <li><p>Across four years guided saturation lowered error by 21.1% to 29.9% under control only spillover. Saturation Quadrants reduced error by 27.4% on average, which supports the role of varying saturation.</p></li>
 <li><p>Under both-arms spillover, guided saturation ranged from 0.074 to 0.077, near SRS at 0.076.</p></li>
@@ -1811,7 +1811,7 @@ Error across assignments relative to the average SRS assignment. Thin line: 5th�
 <li>Worst-decile error relative to SRS’s own worst decile was 0.68 in the refined settings (<span class="math inline">\(\rho = 0\)</span> and <span class="math inline">\(0.5\)</span>, <span class="math inline">\(\psi = 0.8\)</span>), which were simulated further to tighten the estimates.</li>
 </ul>
 <aside class="notes">
-<p>[1 min | running 15.75]</p>
+<p>[1 min | running 16.5]</p>
 <ul>
 <li><p>The plot shows average error and the distribution across assignments. The ratios compare mean error in the worst tenth of the two designs’ assignments.</p></li>
 <li><p>The refined NC settings reduced worst-decile error by 20.7 to 43.4 percent. Where more than one assignment was possible, membership in the worst decile was uncertain in every refinement setting. Each decile used ten draws.</p></li>
@@ -1840,7 +1840,7 @@ Numbers in parentheses give the years, out of four, in which all 58 colleges did
 <li><p>At β = 1.5 under control only spillover, guided saturation needed 28 colleges for 80% power and SRS needed 32.</p></li>
 </ul>
 <aside class="notes">
-<p>[1.25 min | running 17]</p>
+<p>[1.25 min | running 17.75]</p>
 <ul>
 <li><p>At beta one under both-arms spillover, most designs need 35 to 37 colleges on average. Checkerboard and Isolation Buffer fall short with all 58.</p></li>
 <li><p>At beta one under control only spillover, even all 58 colleges do not give 80 percent power. At beta 1.5, guided saturation needs 28 colleges and SRS needs 32. The figure assumes random volunteering, rho 0.5, and psi at 80 percent of beta.</p></li>
@@ -1918,7 +1918,7 @@ Control only, β = 1. The table averages ρ ∈ {0, 0.5}, two spillover strength
 </div>
 </div></div>
 <aside class="notes">
-<p>[0.75 min | running 17.75]</p>
+<p>[0.75 min | running 18.5]</p>
 <ul>
 <li><p>With control only spillover, fewer participating colleges create exposure variation even under SRS. That reduces the gain from saturation.</p></li>
 <li><p>When higher-incidence colleges were more likely to volunteer, the saturation advantage was 2% or less with 20 or 29 colleges. The plot fixes rho at 0.5 and psi at 0.8 beta. The error ratios in the table average both dependence values, both spillover strengths, and the four planning years.</p></li>
@@ -1972,7 +1972,7 @@ Other designs
 <li>High Incidence Focus uses a fixed assignment and relies on the outcome model.</li>
 </ul>
 <aside class="notes">
-<p>[1 min | running 18.75]</p>
+<p>[1 min | running 19.5]</p>
 <ul>
 <li><p>The refined settings are the two NC settings with ρ = 0 and ρ = 0.5 at ψ = 0.8. We simulated them further to tighten the allocation-risk estimates.</p></li>
 <li><p>The grid and main NC results here assume queen neighbors and the true exposure form. Choice still depends on expected spillover and participation.</p></li>
@@ -2021,7 +2021,7 @@ Future Work
 The guidance largely held under conditional autoregressive (CAR) models, Bayesian spatial lag, and rook neighbors. A misspecified Bayesian CAR fit lost the saturation advantage.
 </p>
 <aside class="notes">
-<p>[0.75 min | running 19.5]</p>
+<p>[0.75 min | running 20.25]</p>
 <ul>
 <li><p>The main fit includes the true spillover term, so treatment estimates are biased if a model omits it. Historical incidence is treated as fixed, and no outcome data were available, so the education score is an intermediate endpoint. Cluster borders only approximate how the intervention propagates, and some candidate designs treat more or fewer colleges than others.</p></li>
 <li><p>Future work starts with the education endpoint, who participates, and how the score is assessed. We also need to specify how spillover propagates among nearby colleges, size the trial for treatment budgets and effect size, and follow the lagging SUD rate response for long-term impact.</p></li>
@@ -2061,7 +2061,7 @@ Questions welcome
 awalther@unc.edu
 </p>
 <aside class="notes">
-<p>[0.25 min | running 19.75]</p>
+<p>[0.25 min | running 20.5]</p>
 <ul>
 <li>Thank you to Dr. Lin, Dr. Simpson, and Ashkan Habib. I’m happy to take questions.</li>
 </ul>
