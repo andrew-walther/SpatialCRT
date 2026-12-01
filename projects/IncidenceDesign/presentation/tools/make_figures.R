@@ -70,9 +70,9 @@ cells$share   <- share[cbind(cells$row, cells$col)]
 
 # Who gains: S(Z) = gamma * W Z (both arms) or gamma * (1 - Z) o W Z (controls only)
 regimes <- rbind(
-  transform(cells, regime = "Spillover to controls only\n(untreated colleges gain)",
+  transform(cells, regime = "Spillover to controls only",
             gain = ifelse(treated, 0, share)),
-  transform(cells, regime = "Spillover to both arms\n(treated and untreated colleges gain)",
+  transform(cells, regime = "Spillover to both arms",
             gain = share)
 )
 regimes$regime <- factor(regimes$regime, levels = unique(regimes$regime))
