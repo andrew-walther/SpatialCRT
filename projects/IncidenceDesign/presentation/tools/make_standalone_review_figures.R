@@ -86,7 +86,7 @@ ggsave(file.path(out, "standalone_incidence_rejection.png"), rejection, width = 
 # intervention coefficient β and Beta represents the incidence coefficient τ.
 settings <- read.csv("application/results/methods_ext_2026-10/summaries_v2/a3_settings.csv")
 power_designs <- c(`9` = "SRS", `3` = "Saturation Quadrants",
-                   `8` = "Guided saturation", `1` = "Checkerboard")
+                   `8` = "Guided saturation")
 college_counts <- c(15, 20, 25, 29, 30, 35, 40, 45, 50, 58)
 college_ticks <- c(15, 20, 29, 40, 50, 58)
 power <- subset(settings, Mechanism == "random" & Beta == 0 & Rho == 0.5 &
@@ -104,12 +104,13 @@ power_mean <- aggregate(Power_Tdf ~ Design_ID + Regime + Tau + N, power,
                         function(values) c(mean = mean(values), lo = min(values), hi = max(values)))
 curve <- cbind(power_mean[1:4], as.data.frame(power_mean$Power_Tdf))
 curve$design <- factor(power_designs[as.character(curve$Design_ID)], levels = power_designs)
-panel_labels <- c("Controls only · β = 1", "Both arms · β = 1",
-                  "Controls only · β = 1.5", "Both arms · β = 1.5")
-curve$panel <- factor(paste(regimes[curve$Regime], "· β =", curve$Tau), levels = panel_labels)
+panel_labels <- c("Control only (β = 1)", "Both arms (β = 1)",
+                  "Control only (β = 1.5)", "Both arms (β = 1.5)")
+curve$panel <- factor(sprintf("%s (β = %s)", sub("Controls only", "Control only", regimes[curve$Regime]),
+                              curve$Tau), levels = panel_labels)
 stopifnot(!anyNA(curve[c("design", "panel")]),
           all(with(curve, lo <= mean & mean <= hi)))
-palette <- setNames(c("#404040", "#00866F", "#0072B2", "#AE4A11"), power_designs)
+palette <- setNames(c("#404040", "#00866F", "#0072B2"), power_designs)
 participation <- ggplot(curve, aes(N, mean, colour = design, linetype = design, shape = design)) +
   geom_hline(yintercept = 0.8, linetype = "dashed", colour = "grey50") +
   geom_ribbon(aes(ymin = lo, ymax = hi, fill = design), alpha = 0.14, colour = NA) +
@@ -118,16 +119,17 @@ participation <- ggplot(curve, aes(N, mean, colour = design, linetype = design, 
   facet_wrap(vars(panel), ncol = 2) +
   scale_colour_manual(values = palette, name = NULL) +
   scale_fill_manual(values = palette, guide = "none") +
-  scale_linetype_manual(values = c("solid", "longdash", "dotted", "dotdash"), name = NULL) +
-  scale_shape_manual(values = c(16, 17, 15, 4), name = NULL) +
+  scale_linetype_manual(values = c("solid", "longdash", "dotted"), name = NULL) +
+  scale_shape_manual(values = c(16, 17, 15), name = NULL) +
   scale_x_continuous(breaks = college_ticks) +
   scale_y_continuous(limits = c(0, 1), breaks = c(0, 0.4, 0.8, 1),
                      labels = scales::label_percent()) +
   labs(x = "Participating colleges", y = "Power") +
   theme(axis.text = element_text(size = 25), axis.title = element_text(size = 27),
         strip.text = element_text(size = 25, face = "bold"),
-        legend.text = element_text(size = 25), panel.spacing = grid::unit(14, "pt")) +
-  guides(colour = guide_legend(nrow = 2), linetype = guide_legend(nrow = 2),
-         shape = guide_legend(nrow = 2))
+        legend.text = element_text(size = 25), panel.spacing = grid::unit(14, "pt"),
+        panel.border = element_rect(colour = "#13294B", fill = NA, linewidth = 1.1)) +
+  guides(colour = guide_legend(nrow = 1), linetype = guide_legend(nrow = 1),
+         shape = guide_legend(nrow = 1))
 ggsave(file.path(out, "standalone_participation_power.png"), participation,
        width = 12, height = 8.65, dpi = 155)
