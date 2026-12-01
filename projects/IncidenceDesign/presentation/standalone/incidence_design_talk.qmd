@@ -664,31 +664,41 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 <!-- Chapter 3 lines 583 and 601, tab:nc-guidance; a3_guidance_ratio_to_srs.csv. -->
 :::
 
-## Consider the two saturation designs first when spillover reaches mainly controls {data-menu-title="Take-home" data-footer-part="Discussion"}
+## Investigators should consider saturation designs when spillover primarily reaches control clusters {.long-title data-menu-title="Take-home" data-footer-part="Discussion"}
 
-<div class="take-home">When most colleges join and spillover reaches mainly controls, both saturation designs reduce average error and allocation risk.</div>
+<div class="take-blue">When most colleges participate and spillover reaches mainly control clusters, both saturation designs reduce average error and allocation risk.</div>
 
-::: {.cards .two}
+::: {.cards .two .take-cards}
 ::: {.card}
 <h3>Control only</h3>
 
-Guided saturation reduced paired grid MSE by `r grid_reduction`. NC annual reductions were `r paste(nc_igs_drop, collapse = ' to ')`. The worst-decile ratio to SRS was `r sprintf('%.2f', tail$Worst10_Ratio_SRS[2])` in the refined settings ($\rho = 0$ and $0.5$, $\psi = 0.8$), which were simulated further to tighten the estimates.
+- Guided saturation reduced paired grid MSE by `r grid_reduction`.
+- NC annual reductions were `r paste(nc_igs_drop, collapse = ' to ')`.
+- The worst-decile ratio to SRS was `r sprintf('%.2f', tail$Worst10_Ratio_SRS[2])` in the refined NC settings ($\rho = 0$ and $0.5$, $\psi = 0.8$).
+- Reaching 80% power still requires enough participating colleges (at β = 1.5, guided saturation needed `r ceiling(n80_co$N80_Tdf_Mean[n80_co$Design_ID == 8L])` and SRS needed `r ceiling(n80_co$N80_Tdf_Mean[n80_co$Design_ID == 9L])`).
 :::
 ::: {.card .navy}
 <h3>Both arms</h3>
 
-No design was detectably better than SRS on the grid. Guided saturation had `r grid_increase` higher grid MSE and was within about 3% of SRS in NC. SRS and the saturation designs are both reasonable choices.
+- No design was detectably better than SRS on the grid.
+- Guided saturation had `r grid_increase` higher grid MSE and was within about 3% of SRS in NC.
+- SRS and the saturation designs are both reasonable choices.
 :::
 :::
 
-- At β = 1, most both-arms designs need `r paste(n80_range, collapse = '–')` colleges for 80% power. Under control only spillover, power with all colleges was `r power_srs` for SRS and `r power_guided` for guided saturation.
-- With 30 or fewer colleges, the saturation advantage was 5% or less.
-- Checkerboard and 2×2 Blocking did not improve on SRS on the grid. High Incidence Focus uses a fixed assignment and relies on the outcome model.
+<p class="sub-head">Other designs</p>
+
+- Checkerboard and 2×2 Blocking did not improve on SRS on the grid.
+- High Incidence Focus uses a fixed assignment and relies on the outcome model.
 
 ::: {.notes}
 [1 min | running 18.75]
 
+- The refined settings are the two NC settings with ρ = 0 and ρ = 0.5 at ψ = 0.8. We simulated them further to tighten the allocation-risk estimates.
+
 - The grid and main NC results here assume queen neighbors and the true exposure form. Choice still depends on expected spillover and participation.
+
+- Under control only spillover at β = 1, power with all `r n_colleges` colleges was `r power_srs` for SRS and `r power_guided` for guided saturation, below 80%. At β = 1.5, guided saturation needed `r ceiling(n80_co$N80_Tdf_Mean[n80_co$Design_ID == 8L])` colleges and SRS needed `r ceiling(n80_co$N80_Tdf_Mean[n80_co$Design_ID == 9L])`. With 30 or fewer colleges the saturation advantage was 5 percent or less. At β = 1, most both-arms designs needed `r paste(n80_range, collapse = ' to ')` colleges.
 
 - Incidence guidance sends more treatment to high-incidence regions when they differ. The summed rate shares in North Carolina were 51.1 percent guided and 50.4 percent with Saturation Quadrants.
 
