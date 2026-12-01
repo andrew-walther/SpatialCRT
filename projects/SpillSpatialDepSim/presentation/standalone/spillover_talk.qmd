@@ -70,6 +70,8 @@ larger_dep <- subset(rank_tab, grid != "2x4" & Rho == 0.01)
 stopifnot(all(larger_dep$BSS_mean[larger_dep$spill == CO] < larger_dep$SRS_mean[larger_dep$spill == CO]),
           all(larger_dep$SRS_mean[larger_dep$spill == CI] < larger_dep$BSS_mean[larger_dep$spill == CI]),
           co33$BSS_mean < co33$SRS_mean, co34$SRS_mean < co34$BSS_mean)
+# Both-arms claim on slide 20/21: the SRS mean is below the BSS mean in every simulated setting.
+stopifnot(all(rank_tab$SRS_mean[rank_tab$spill == CI] < rank_tab$BSS_mean[rank_tab$spill == CI]))
 # Ranges for the rank slide: share of SRS assignments above the BSS mean.
 rank_co_dep <- range(rank_tab$pct_SRS_worse[rank_tab$spill == CO & rank_tab$Rho == 0.01])
 
@@ -730,7 +732,7 @@ $R$ is the number of replications for allocation $a$.
 ::: {.column width="67%"}
 <img class="fig-full" src="../figures/standalone_nc_bss_map.png" alt="Illustrative assignment of North Carolina judicial districts stratified by division" style="max-height: 760px;">
 :::
-::: {.column width="31%" style="font-size: 0.72em; line-height: 1.25;"}
+::: {.column width="31%" style="font-size: 0.68em; line-height: 1.22;"}
 ::: {.card}
 <h3>Sampling allocation</h3>
 
@@ -747,8 +749,8 @@ Potential block stratified sampling allocation across the NC map of judicial dis
 <h3>Study context</h3>
 
 - **Intervention:** Intensive training for probation officers supervising specialty caseloads.
-- **Need:** Officers cannot be randomized individually, so whole districts are assigned to a treatment.
-- **Consideration:** The assignment rule (and spillover mechanism) affect how well the intervention effect can be estimated.
+- **Need for design recommendation:** Officers cannot be randomized individually, so whole districts are assigned to a treatment.
+- **Estimation consideration:** The assignment rule (and spillover mechanism) affect how well the intervention effect can be estimated.
 :::
 :::
 :::
@@ -765,35 +767,36 @@ Potential block stratified sampling allocation across the NC map of judicial dis
 <!-- Source: Chapter 2 lines 922–1065. -->
 :::
 
-## Expected spillover guides assignment in the probation trials {data-menu-title="Trial guidance" data-footer-part="Application"}
+## The expected spillover mechanism should guide treatment assignment in probation studies {#expected-spillover-guides-assignment-in-the-probation-trials data-menu-title="Trial guidance" data-footer-part="Application"}
 
-::: {.cards .three}
+<div class="take-home" style="margin-top: 0.4em; font-size: 1.3em; padding: 0.7em 1em;"><strong>Key Consideration</strong><br/>How is spillover expected to propagate?</div>
+
+::: {.cards .two style="font-size: 1.15em; margin-top: 0.8em;"}
 ::: {.card}
-<h3>Spillover mainly into controls</h3>
+<h3>Mainly into controls</h3>
 
-Consider BSS within divisions if shared courts and providers also make outcomes dependent.
+Consider BSS within divisions if shared courts and providers also make outcomes spatially dependent.
 :::
 ::: {.card .navy}
-<h3>Spillover into both arms</h3>
+<h3>Into both arms</h3>
 
-Use SRS as the starting point.
-:::
-::: {.card}
-<h3>Separate estimate of spillover</h3>
-
-Before restricting assignments, check that exposure varies among controls.
+Use SRS as a starting point as it had lower average error in all both arms settings that we simulated.
 :::
 :::
 
-<div class="card amber" style="margin-top: 1.4em;"><strong>Check exposure before assigning districts.</strong> A checkerboard exposes every control, which ties the treatment estimate to spillover.</div>
+::: {.card .amber style="margin-top: 0.9em; font-size: 1.15em;"}
+<h3>If the study also needs a spillover estimate</h3>
+
+Before restricting assignments, check that exposure varies among controls. A checkerboard exposes every control, which ties the treatment estimate to spillover.
+:::
 
 ::: {.notes}
 [1.25 min | running 22]
 
-- For the probation trials, the first question is where the program is likely to spread. If untreated districts mainly learn from nearby intervention districts, and the districts also share courts or providers, the controls-only scenario with dependence is the closer comparison. We would consider BSS within the divisions with that expectation. If treated districts also benefit from one another’s training, the simulations support SRS as the starting point.
+- For the probation trials, the first question is where the program is likely to spread, which is the key consideration at the top of the slide. If untreated districts mainly learn from nearby intervention districts, and the districts also share courts or providers, the controls-only scenario with spatial dependence is the closer comparison. We would consider BSS within the divisions with that expectation. If treated districts also benefit from one another’s training, the simulations support SRS as the starting point.
 
-- The third card gives a separate criterion. If the trial needs a treatment effect and a spillover effect, its assignment should leave exposure variation among controls. On the two rectangular grids BSS gives the checkerboards we saw earlier. Under either spillover regime the fitted treatment coefficient combines the two effects. For the proposed trial, we would screen allowable assignments for exposure variation and then compare the spread of error among those that remain.
-- These cards address design before recruitment. We would write the exposure rule and the target effect into the trial protocol, then simulate candidate assignments using the proposed units and network. That check would let the team see the trade-off before the actual random draw.
+- The bottom box gives a separate criterion. If the trial needs a treatment effect and a spillover effect, its assignment should leave exposure variation among controls. On the two rectangular grids BSS gives the checkerboards we saw earlier. Under either spillover regime the fitted treatment coefficient combines the two effects. For the proposed trial, we would screen allowable assignments for exposure variation and then compare the spread of error among those that remain.
+- These boxes address design before recruitment. We would write the exposure rule and the target effect into the trial protocol, then simulate candidate assignments using the proposed units and network. That check would let the team see the trade-off before the actual random draw.
 
 <!-- Sources: Chapter 2 lines 997–1015 and 1173–1277. Saved 2×4 assignment results. -->
 :::
