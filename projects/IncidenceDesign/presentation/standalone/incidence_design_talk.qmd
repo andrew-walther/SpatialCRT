@@ -350,12 +350,12 @@ Untreated children attending schools near treated schools had fewer worm infecti
 <!-- Chapter 3 lines 73–87 and archived Part II slide II.4. -->
 :::
 
-## One outcome model links treatment, spillover, incidence and neighbors {data-menu-title="Outcome model" data-footer-part="Methods"}
+## The Spatial Autoregressive (SAR) model estimates outcomes {data-menu-title="Outcome model" data-footer-part="Methods"}
 
 <div style="margin-top:0.1em;text-align:center;font-size:0.90em">
 
 $$
-\mathbf{Y}=\underbrace{(\mathbf{I}-\rho\mathbf{W})^{-1}}_{\scriptstyle\text{dependence}}
+\mathbf{Y}=\underbrace{(\mathbf{I}-\rho\mathbf{W})^{-1}}_{\scriptstyle\text{spatial dependence}}
 \Bigl[\underbrace{\beta\mathbf{Z}}_{\scriptstyle\text{treatment}}+
 \underbrace{\psi\mathbf{S}(\mathbf{Z})}_{\scriptstyle\text{spillover}}+
 \underbrace{\tau\mathbf{X}}_{\scriptstyle\text{incidence}}+
@@ -364,26 +364,22 @@ $$
 
 </div>
 
-<div class="spill-forms">Controls only $\mathbf S(\mathbf Z)=(\mathbf 1-\mathbf Z)\circ(\mathbf W\mathbf Z)$ &emsp; Both arms $\mathbf S(\mathbf Z)=\mathbf W\mathbf Z$</div>
+<div class="spill-forms"><span class="grp"><span class="lab">Controls only:</span> $\mathbf S(\mathbf Z)=(\mathbf 1-\mathbf Z)\circ(\mathbf W\mathbf Z)$</span><span class="grp"><span class="lab">Both arms:</span> $\mathbf S(\mathbf Z)=\mathbf W\mathbf Z$</span></div>
 
-::: {.columns}
-::: {.column width="50%"}
-- $\mathbf Y$: outcomes
-- $\mathbf Z$: treatment, with effect $\beta$
-- $\psi$: spillover magnitude
-- $\varepsilon_i$: independent $\mathrm N(0,1)$ noise
-:::
-::: {.column width="50%"}
-- $\mathbf X$: scaled incidence, with effect $\tau$
-- $\mathbf W$: row-standardized queen weights
-- $\rho$: outcome dependence
-:::
-:::
+<div class="glossary">
+<span class="sym">$\mathbf Y$</span><span>outcome vector</span><span class="sym">$\rho$</span><span>spatial dependence parameter</span>
+<span class="sym">$\mathbf W$</span><span>neighbor weight matrix (row-standardized queen weights)</span><span class="sym">$\beta$</span><span>treatment effect coefficient</span>
+<span class="sym">$\mathbf Z$</span><span>treatment vector</span><span class="sym">$\psi$</span><span>spillover effect coefficient</span>
+<span class="sym">$\mathbf X$</span><span>scaled incidence rates</span><span class="sym">$\tau$</span><span>incidence effect coefficient</span>
+<span class="sym">$\boldsymbol{\varepsilon}$</span><span>independent noise, $\varepsilon_i \sim \mathrm N(0,1)$</span><span></span><span></span>
+</div>
+
+<div class="callout-center" style="margin-top:1.1em;">$\beta$ is the quantity of interest; $\psi$ and $\rho$ account for spillover and spatial dependence</div>
 
 ::: {.notes}
 [1.25 min | running 7]
 
-- Beta is the effect of own treatment before spatial propagation, in residual standard deviations. Psi scales exposure to treated neighbors.
+- Beta is the effect of own treatment before spatial propagation, in residual standard deviations, and it is the quantity of interest. Psi scales exposure to treated neighbors, and rho is the spatial dependence parameter.
 
 - Tau is one on the grid and zero in the primary North Carolina analysis. The primary spatial lag fit includes the true exposure form.
 
