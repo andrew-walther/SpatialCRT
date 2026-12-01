@@ -36,13 +36,19 @@ span <- max(abs(log2(annual$ratio)))
 accuracy <- ggplot(annual, aes(factor(Year), design, fill = log2(ratio))) +
   geom_tile(colour = "white", linewidth = 0.7) +
   geom_text(aes(label = sprintf("%.2f", ratio)), size = 9.0) +
+  # Highlight box: guided saturation, all four years, controls-only spillover
+  geom_rect(data = data.frame(regime = factor("Controls only", levels = regimes),
+                              xmin = 0.5, xmax = length(years) + 0.5, ymin = 0.5, ymax = 1.5),
+            aes(xmin = xmin, xmax = xmax, ymin = ymin, ymax = ymax), inherit.aes = FALSE,
+            fill = NA, colour = "#13294B", linewidth = 2.2) +
   facet_wrap(vars(regime), nrow = 1) +
   scale_fill_gradient2(low = "#56B4E9", mid = "#F7F7F7", high = "#D55E00",
                        midpoint = 0, limits = c(-span, span), breaks = log2(c(0.5, 1, 2)),
                        labels = c("0.5", "1", "2"), name = "MSE relative to SRS") +
-  labs(x = "Planning year", y = NULL) +
+  labs(x = "Year", y = NULL) +
   theme(panel.grid = element_blank(), axis.text = element_text(size = 26),
-        axis.title.x = element_text(size = 27), strip.text = element_text(size = 27, face = "bold"),
+        axis.text.x = element_text(size = 26, face = "bold"),
+        axis.title.x = element_text(size = 27, face = "bold"), strip.text = element_text(size = 27, face = "bold"),
         legend.text = element_text(size = 26), legend.title = element_text(size = 27),
         legend.key.width = grid::unit(2.3, "in"))
 ggsave(file.path(out, "standalone_annual_accuracy.png"), accuracy, width = 17.5, height = 6.4, dpi = 155)
