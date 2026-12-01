@@ -76,8 +76,8 @@ regimes <- rbind(
             gain = share)
 )
 regimes$regime <- factor(regimes$regime, levels = unique(regimes$regime))
-regimes$arm <- factor(ifelse(regimes$treated, "Treated college", "Control college"),
-                      levels = c("Treated college", "Control college"))
+regimes$arm <- factor(ifelse(regimes$treated, "Treated cluster", "Control cluster"),
+                      levels = c("Treated cluster", "Control cluster"))
 gainers <- regimes[regimes$gain > 0, ]
 
 p_spill <- ggplot(regimes, aes(x = col, y = -row)) +
@@ -86,7 +86,7 @@ p_spill <- ggplot(regimes, aes(x = col, y = -row)) +
              shape = 21, fill = GAIN, stroke = 0.9) +
   geom_text(data = gainers, label = "+", colour = NAVY, fontface = "bold", size = 7) +
   facet_wrap(~ regime) +
-  scale_fill_manual(values = c("Treated college" = TREATED, "Control college" = CONTROL), name = NULL) +
+  scale_fill_manual(values = c("Treated cluster" = TREATED, "Control cluster" = CONTROL), name = NULL) +
   scale_colour_manual(values = c("Gains from treated neighbors" = NAVY), name = NULL) +
   scale_size_continuous(range = c(9, 15), guide = "none") +
   coord_equal() +
@@ -100,7 +100,7 @@ p_spill <- ggplot(regimes, aes(x = col, y = -row)) +
   guides(fill = guide_legend(order = 1, override.aes = list(colour = "#8a96a3")),
          colour = guide_legend(order = 2, override.aes = list(size = 8, fill = GAIN)))
 
-ggsave(file.path(OUT, "fig_spillover_regimes.png"), p_spill, width = 13, height = 6.4, dpi = 150, bg = "white")
+ggsave(file.path(OUT, "fig_spillover_regimes.png"), p_spill, width = 9.5, height = 4.9, dpi = 150, bg = "white")
 cat("Wrote", file.path(OUT, "fig_spillover_regimes.png"), "\n")
 
 # Case identification ----

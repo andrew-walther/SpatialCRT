@@ -184,7 +184,7 @@ Department of Biostatistics, University of North Carolina at Chapel Hill<br/>
 <h3>Nationally</h3>
 
 - **Sudden unexpected death (SUD):** an unexpected natural death outside the hospital in a working-age adult
-- About **49 per 100,000 men and 22 per 100,000 women** aged 20–64 each year (US estimate from SUDDEN adjudication in Wake County)
+- About **49 per 100,000 men and 22 per 100,000 women** aged 20–64 each year (US estimate, Mirzaei et al., from SUDDEN adjudication in Wake County)
 - About **2 million years of life lost**, **10%** of all-cause years of life lost at these ages, and about $51 billion in lifetime productivity loss
 
 <p class="src">Mirzaei et al., Medical Care 2019; Gan et al., J Gen Intern Med 2019.</p>
@@ -193,9 +193,9 @@ Department of Biostatistics, University of North Carolina at Chapel Hill<br/>
 <h3>North Carolina (2018–2021)</h3>
 
 <div class="cards">
-<div class="card"><span class="big-stat">`r counts[1]`</span><br/>presumed SUD deaths among adults aged 18–64, from death certificates</div>
+<div class="card"><span class="big-stat">`r counts[1]`</span><br/>presumed SUD deaths among adults aged 18–64, from NC death certificates</div>
 <div class="card"><span class="big-stat">`r paste(round(annual_rates[c(1, length(annual_rates))]), collapse = ' → ')`</span><br/>statewide deaths per 100,000 per year, `r periods[1]` → `r periods[length(periods)]`</div>
-<div class="card amber"><strong>SUD is higher in rural counties.</strong> In 2014 about 100 cases per 100,000 in highly rural NC counties versus 68 in highly urban counties (Gan et al.)</div>
+<div class="card amber"><strong>SUD is higher in rural counties.</strong> In 2014 the mean county incidence was about 100 per 100,000 in highly rural NC counties versus 68 in highly urban counties (Gan et al.)</div>
 </div>
 :::
 :::
@@ -204,6 +204,8 @@ Department of Biostatistics, University of North Carolina at Chapel Hill<br/>
 [0.75 min | running 1.5]
 
 - Sudden unexpected death is an unexpected natural death outside the hospital. The published estimates are about 49 per 100,000 men and 22 per 100,000 women aged 20 to 64, and about two million years of life lost.
+
+- The national estimates are for ages 20 to 64. The North Carolina counts use death certificates for ages 18 to 64, the same age range Gan and colleagues used for their 2014 county rates.
 
 - The statewide rates increased over the four planning years. Earlier data showed a higher rate in rural than urban North Carolina.
 
@@ -302,7 +304,7 @@ Untreated children attending schools near treated schools had fewer worm infecti
 
 ::: {.columns}
 ::: {.column width="71%"}
-<img src="../figures/cc_service_areas_cropped.png" class="fig-full" style="max-height: 860px; margin-top: -0.3em;" alt="North Carolina counties colored and numbered by the community college whose service area they belong to, with a legend naming all 58 colleges">
+<img src="../figures/cc_service_areas_deck.png" class="fig-full" style="max-height: 860px; margin-top: -0.3em;" alt="North Carolina counties colored and numbered by the community college whose service area they belong to, with a legend naming all 58 colleges">
 :::
 ::: {.column .smallcol width="29%"}
 <div class="flow-h" style="flex-direction: column; gap: 0.3em; margin-top: 0;">
@@ -325,7 +327,7 @@ Untreated children attending schools near treated schools had fewer worm infecti
 
 - We assign each of 100 counties to its primary college. Of the 58 service areas, 31 serve one county, 18 serve two, and nine serve three to seven.
 
-- Queen neighbors share an edge or a corner. The college outcome is the mean education score of its professionals.
+- The 58 colleges are our clusters. Queen neighbors share an edge or a corner. The college outcome is the mean education score of its professionals.
 
 <!-- Chapter 3 case-study geography and SUDDEN slide 7. -->
 :::
