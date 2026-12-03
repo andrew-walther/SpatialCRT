@@ -103,7 +103,7 @@ KEEP = [
     ("## Block stratified sampling lowers average error under control-only", None, None, None),
     ("## Random sampling has smaller average error when spillover affects both arms", None, None, None),
     ("## BSS allocations (\"checkerboards\") expose every control cluster", None, None, None),
-    ("## Under spatial dependence, BSS avoids the worst error allocations", None, None, None),
+    ("## Under spatial dependence, BSS avoids the largest-error allocations", None, None, None),
     ("## Block stratified sampling on the judicial district map", 1.25, None, None),
     ("## The expected spillover mechanism should guide the assignment rule", None, None, None),
     ("## Design guidance is limited by binary exposure setup", 0.75, None, None),
