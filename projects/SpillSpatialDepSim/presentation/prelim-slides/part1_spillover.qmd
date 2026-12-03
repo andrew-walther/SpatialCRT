@@ -475,12 +475,12 @@ $$
 ::: {.card}
 <h3>Intervention effect</h3>
 
-$\beta$ is the treatment effect and the estimand of interest. $x_i$ indicates treatment exposure.
+$\beta$ is the treatment effect and the estimand of interest. $x_i = 1$ if cluster $i$ is treated.
 :::
 ::: {.card .navy}
 <h3>Spillover effect</h3>
 
-$\psi$ is an added effect for clusters neighboring other treated clusters (depending on the spillover mechanism), where $z_i$ indicates exposure.
+$\psi$ is an added effect for clusters neighboring other treated clusters (depending on the spillover mechanism), where $z_i = 1$ if cluster $i$ is exposed to spillover.
 :::
 ::: {.card}
 <h3>Spatial dependence</h3>
@@ -497,12 +497,19 @@ $w_{ij}$ weights neighbor $j$'s outcome for cluster $i$. In the fitted model, $w
 ::: {.notes}
 [1.25 min | running 9.75]
 
-- This is the model we use to generate and to analyze the outcomes. Read the equation from left to right. Alpha is the intercept. The indicator x marks whether a cluster is treated, and beta is the intervention effect, which is the estimand of interest. The indicator z marks exposure to spillover, meaning the cluster has at least one treated neighbor, under whichever spillover mechanism we are using, and psi is the added effect for an exposed cluster.
+- This is the model we use to generate and to analyze the outcomes. α is the intercept. The indicator x marks whether a cluster is treated, and β is the intervention effect, the quantity we want to estimate. The indicator z marks exposure to spillover, meaning the cluster has at least one treated neighbor under the mechanism in use, and ψ is the added effect for an exposed cluster.
 
-- The term with rho links a cluster's outcome to the outcomes of its neighbors. The weight w sub i j is one over the number of rook neighbors for each neighbor of cluster i and zero otherwise, which means rho multiplies the average outcome among a cluster's rook neighbors in the fitted model. A change can spread through the map, since each neighbor's outcome depends on its own neighbors. The errors are independent and normally distributed with mean zero and variance sigma squared.
+- The ρ term links a cluster's outcome to its neighbors' outcomes. In the fitted model the weight is one over the number of rook neighbors for each neighbor of the cluster and zero otherwise, which means ρ multiplies the average outcome among a cluster's rook neighbors. A change spreads through the map, since each neighbor's outcome depends on its own neighbors. The errors are independent and normal with mean zero and variance σ².
 
-- The key issue for the assignment comparison is whether x and z carry different information. If one can be written in terms of the other and the intercept, the model cannot separate beta from psi.
+- The key issue for the assignment comparison is whether x and z carry different information. If one can be written in terms of the other and the intercept, the model cannot separate β from ψ.
 
+-----
+
+- **Note: weight scales.** The simulations generate outcomes with binary weights, 1 for each neighbor with no averaging, and the fit row-standardizes them. On the fitted scale, a generating ρ of 0.01 is about 0.5, which is moderate spatial dependence.
+
+- **Question: Is β the total effect of treating a cluster?** No. β and ψ are structural coefficients. With ρ not equal to 0, a change in one cluster's treatment spreads through the weights, so the marginal effect depends on β, ψ, ρ and the weights together. The simulations evaluate how well each design recovers β.
+
+- **Question: Did the different weight scales produce the BSS advantage?** A small exploratory rerun with matching weights showed no BSS advantage in that setting, and it did not reproduce the stored BSS error, so it does not establish how much the weights explain. A fuller check is planned after the prelim.
 
 :::
 
