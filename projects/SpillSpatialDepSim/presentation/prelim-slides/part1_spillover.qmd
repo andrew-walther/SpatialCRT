@@ -693,22 +693,30 @@ $R$ is the number of replications for allocation $a$.
 <img class="fig-full" src="../figures/fig_collinearity_grid.png" alt="Checkerboard with every control exposed and an assignment with unexposed controls" style="max-height: 500px;">
 
 ::: {.card style="margin-top: 0.4em; font-size: 1.0em; line-height: 1.25;"}
-- Every control borders a treated cluster, under either spillover regime.
+- Every control borders a treated cluster, under either spillover mechanism.
 - The treatment estimate then combines treatment and spillover (β − ψ).
 - Without spatial dependence, the BSS bias was `r sub("^-", "−", f3(bss34_bias))` at ψ = `r co34$Psi` on the 3×4 grid, close to −ψ.
 - A trial that also needs a spillover estimate should keep some controls unexposed.
 :::
 
-<p class="fig-note">2×4 grid. Exposure (z) is shown under controls-only spillover.</p>
+<p class="fig-note">2×4 grid. Exposure (z) is shown under control-only spillover.</p>
 
 ::: {.notes}
 [1.25 min | running 14.75]
 
-- Look at the checkerboard on the left. Every control borders a treated cluster, and no two treated clusters share an edge. That gives exposure to every control and zero exposure to the treated clusters, under either spillover regime. In the model, z is one minus x. Substituting that in the equation gives alpha plus psi for the intercept and beta minus psi for treatment. The model can estimate the combined coefficient, but it cannot tell the treatment and spillover effects apart.
+- Consider the figure on the left. Every control borders a treated cluster and no two treated clusters share an edge, so under either spillover mechanism every control is exposed and z equals one minus x. The model can then estimate only the combined coefficient β − ψ, not β and ψ separately.
 
-- In the right panel, some controls border treated areas and some are farther away. That difference gives the model a way to estimate spillover separately. Either pattern is possible under simple random sampling.
+- On the right, some controls border treated clusters and some do not. That variation in z lets the model estimate the spillover effect. Simple random sampling can produce either kind of pattern.
 
-- This is a property of the checkerboard to keep in mind, not a reason to set BSS aside. It matters when a trial needs the spillover effect itself. Without spatial dependence, the bias on the checkerboard is close to minus psi. On the three-by-four grid it is minus `r f3(abs(bss34_bias))` at psi equal to `r co34$Psi`. The squared bias explains most of the error in the two-by-four example on slide 13.
+- In the simulations without spatial dependence, the checkerboard bias is `r sub("^-", "−", f3(bss34_bias))` at ψ = `r co34$Psi` on the 3×4 grid, close to −ψ, and the squared bias accounts for most of the BSS error in the 2×4 example on the control-only results slide. This is a property to plan around, not a reason to set BSS aside. A trial that also needs the spillover effect should keep some controls unexposed.
+
+-----
+
+- **Question: Is β − ψ exact or a simulation result?** The identification statement is exact under the structural model: with z = 1 − x, only the combination β − ψ is identified. The bias near −ψ in the fits is empirical, from the 3×4 simulations, and it is `r sub("^-", "−", f3(bss34_bias))` rather than −ψ.
+
+- **Question: Do all BSS allocations behave this way?** Every checkerboard does. On 3×3 the best BSS allocations are near-checkerboards that leave one control unexposed, which is why the 3×3 grid behaves differently without spatial dependence (backup slide on 3×3 results).
+
+- **Question: Why not add an unexposed control to the BSS design?** A design with some controls unexposed is no longer a checkerboard, so it loses the property that no two treated clusters share an edge. Whether such a design performs better is the open design question in the guidance slide.
 
 <!-- Chapter 2 lines 657–668, 863 and 1175–1206. The 3×4 example also matches the saved corrected summaries. -->
 :::
