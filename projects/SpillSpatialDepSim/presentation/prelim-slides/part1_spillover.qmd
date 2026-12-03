@@ -261,11 +261,19 @@ The same review excluded trials that handled spatial effects only by design, suc
 ::: {.notes}
 [1 min | running 3.25]
 
-- The left side covers what can be done once the data are in. A 2017 systematic review by Jarvis and colleagues found 13 cluster randomized trials, reported in 10 papers, that used any spatial analysis method, and in most of them the spatial analysis was a supplementary analysis rather than the primary one. The methods fall into two groups. Spatial variables add a measure such as distance to the nearest treated household, or the density of treated people nearby; in a typhoid vaccine trial, Chao and colleagues summed the risk of everyone living within 100 meters. Spatial models put the geographic structure into the random effects, as Silcocks did with spatial weights for general practices. In both groups, accounting for location changed the estimated intervention effect.
+- The left side covers what can be done once the data are in. A 2017 systematic review by Jarvis and colleagues found 13 cluster randomized trials, in 10 papers, that used spatial methods, and in most of them the spatial analysis was supplementary.
 
-- The right side is the design problem, which gets much less attention. The same review set aside trials that handled spatial effects only through the design, such as buffer zones, which means there is no summary of how well those design choices work. Putting two neighboring areas in the same arm gives a different exposure pattern than splitting them, and the analysis can only use the exposure contrasts that the realized assignment supplies.
+- The methods fall into two groups. Spatial variables add a measure to a regression, such as distance to treated households or the number of treated people within a set radius. In a typhoid vaccine trial, Chao and colleagues summed the predicted risk of people living within 100 meters. Spatial models put geographic structure into the random effects. Silcocks and colleagues used multiple-membership random effects so that each practice's outcomes reflect several nearby practices. In both examples, accounting for location changed the estimated intervention effect.
 
-- Our contribution is on the design side. We compare two assignment rules using the same outcome model and the same simulation settings, which isolates the effect of the assignment rule itself.
+- The right side is the design problem. The same review excluded trials that handled spatial effects only through the design, such as buffer zones or separated clusters, so it does not tell us how widely those choices are used or how well they work. Putting two neighboring areas in the same arm gives a different exposure pattern than splitting them, and an analysis can only use the exposure contrasts that the realized assignment supplies.
+
+- Our contribution is on the design side. We compare two assignment rules with the same outcome model and the same simulation settings, so that any difference comes from the assignment rule itself.
+
+-----
+
+- **Question: How do buffer zones fit in?** A buffer zone drops exposed controls from the analysis, which removes the exposure variation needed to estimate spillover. They are listed as future work, and a backup slide shows the exposure problem.
+
+- **Question: Did the review find that design-stage methods fail?** No. It excluded design-only trials, so it says nothing about how well they work.
 
 <!-- Jarvis et al. 2017, doi:10.1186/s12982-017-0066-2 (abstract: ten papers, thirteen trials; spatial analysis usually supplementary). Chao et al. 2015, doi:10.1017/S0950268815000692 (abstract: potential exposure within 100 m). Literature review lines 364–399. -->
 
