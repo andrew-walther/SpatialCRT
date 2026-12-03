@@ -671,12 +671,19 @@ $R$ is the number of replications for allocation $a$.
 ::: {.notes}
 [1.25 min | running 13.5]
 
-- The axes and symbols are the same, but spillover can now reach both arms. Compare the diamonds and crosses at the same value of psi. The SRS mean is lower in both panels. That pattern holds over the spillover settings on this grid and on the two larger grids.
+- This is the same 2×4 grid, and spillover now reaches both arms. The BSS means are the same as on the previous slide, because a checkerboard has the same exposure pattern under either mechanism. The SRS mean is lower than the BSS mean in both panels, and the same pattern holds across the spillover settings on this grid and on the two larger grids.
 
-- The BSS diamonds are the same as on the previous slide, because a checkerboard has the same exposure pattern under either regime. Some SRS assignments put two treated districts next to each other. When spillover can reach treated districts, that adds exposure variation within the treated arm.
+- At ψ = `r ci_dep$Psi`, with spatial dependence, the MSEs are `r f3(ci_dep$SRS_mean)` for SRS and `r f3(ci_dep$BSS_mean)` for BSS. Without spatial dependence they are `r f3(ci_ind$SRS_mean)` for SRS and `r f3(ci_ind$BSS_mean)` for BSS. Some SRS allocations place two treated clusters next to each other, which adds exposure variation within the treated arm that a checkerboard does not have.
 
-- The means and the extremes can give different impressions. In the dependence example, the largest SRS MSE was `r f2(ci_risk$SRS_max)`, against `r f2(ci_risk$BSS_max)` for BSS. SRS has lower average error here, even though it includes a draw with a larger error than either checkerboard.
-- The width of the boxes does not determine which mean is lower. Some assignments have errors well above the middle half of the SRS distribution. Follow the crosses for the design-average comparison and use the box and the outliers to see what an individual trial could draw.
+- The averages and the extremes give different impressions. In the dependence example the largest SRS error is `r f2(ci_risk$SRS_max)`, compared with `r f2(ci_risk$BSS_max)` for BSS. SRS has the lower average even though it includes allocations with errors well above either checkerboard, so an individual trial could still draw a poor allocation.
+
+-----
+
+- **Question: Why does SRS do so well without spatial dependence?** Most SRS allocations leave variation in who is exposed, so z and x are not collinear, and β̂ is close to unbiased. The checkerboard removes that variation, and its error is about ψ².
+
+- **Question: Does that mean BSS is a bad design?** Not by this measure alone. It has lower error when spillover reaches controls only and dependence is present, and the 2×4 worst case there favors BSS. The two mechanisms favor different rules, which the guidance slide takes up.
+
+- **Note: the two mechanisms.** Which mechanism applies in a given trial is not known in advance, so the choice of rule depends on the expected spillover mechanism.
 
 <!-- Chapter 2 lines 724–754, 793–806 and 846–864. Saved assignment rank CSV. -->
 :::
