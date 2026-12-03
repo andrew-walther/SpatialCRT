@@ -608,14 +608,21 @@ $R$ is the number of replications for allocation $a$.
 ::: {.notes}
 [1.25 min | running 11]
 
-- The flowchart follows one simulation from top to bottom. We first choose a scenario, which is a grid, a spillover mechanism, a value of ψ and a value of ρ. Then we list every balanced allocation of treatment on that grid and mark the ones that block stratified sampling allows. The outlined map is a checkerboard on the 2×4 grid.
+- This flowchart follows the simulation setup. We start by choosing a scenario, which includes the grid dimension, spillover mechanism, spillover effect, and spatial dependence value. We also enumerate the possible treatment allocations for both sampling designs.
 
-- For each balanced allocation, we repeat a simulation. Each replication generates outcomes from the spatial lag model, fits the model and records the estimated treatment effect. After the replications, we subtract the true β from each estimate, square the difference and average over the replications. That average is the mean squared error for that allocation, and the allocation's exposure pattern stays fixed throughout.
+- For each allocation, we run replications that generate outcomes from the spatial lag model, fit the model to the obtained outcomes and record the estimated treatment effect. We then compute the bias, variance, and mean squared error for each allocation over the specified replications.
 
-- Every scenario uses an intercept of `r alpha_true`, a treatment effect of `r f1(beta_true)` and an error variance of `r sigma2`. The spillover effect takes the values `r paste(sort(unique(rank_tab$Psi)), collapse = ', ')`, spatial dependence is `r co_ind$Rho` or `r co_dep$Rho`, and each allocation gets `r grid_info$reps[1]` replications on the 2×4 and 3×3 grids and `r grid_info$reps[3]` on the 3×4 grid. The 3×4 grid has the most allocations, so we used fewer replications there to limit compute time.
+- The values in the cards are the ones we vary or fix: ψ from 0.5 to 0.8, ρ of 0 or 0.01, and 50 replications per allocation on the 2×4 and 3×3 grids. The 3×4 grid has 924 allocations, so we used 10 there to limit compute time. Last, we average the allocation-level errors over all balanced allocations for SRS and over the allowed subset for BSS.
 
-- Last, we average the allocation-level errors over all balanced allocations for SRS and over the allowed subset for BSS. The allocation-level errors also show how widely performance can vary across the individual allocations a trial could draw.
+-----
 
+- **Note: weight scale.** The generating ρ = 0.01 uses binary weights with no averaging, and the fit row-standardizes them. On the fitted scale, 0.01 is about 0.5, which is moderate dependence, so the "ρ = 0.01" label should not be read as near independence.
+
+- **Question: Why exhaustive enumeration instead of sampling allocations?** The grids are small (70, 126 and 924 balanced allocations), so we can evaluate every allocation. SRS error is then the exact average over everything a trial could draw, with no Monte Carlo error from drawing allocations. Within an allocation, the error is Monte Carlo over 50 (or 10) replications.
+
+- **Question: Why only 10 replications on the 3×4 grid?** There are 924 allocations, each needing its own replications and model fits, so 10 per allocation keeps compute manageable. Each allocation's MSE is noisier, but the SRS and BSS averages are taken over many allocations.
+
+- **Question: Why MSE as the criterion?** It combines bias and variance (MSE = bias² + variance), so it penalizes both the collinearity bias under control-only spillover and the allocation-to-allocation spread.
 
 <!-- Chapter 2 lines 580–723; saved grid settings and loader; error SD from code/UnifiedSpatialSim/02_simulation_core.R. -->
 :::
