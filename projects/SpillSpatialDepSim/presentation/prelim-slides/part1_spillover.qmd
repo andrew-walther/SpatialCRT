@@ -326,35 +326,44 @@ Cross-training and joint team meetings. Assign counties within managed care area
 
 <div class="take-home" style="margin-top: 0.8em; font-size: 1.3em; padding: 0.8em 1em;"><strong>Research question</strong><br/>How does the treatment assignment rule affect estimation error when spillover and spatial dependence are present?</div>
 
-::: {.cards .three style="margin-top: 1.2em; font-size: 1.2em; gap: 0.9em;"}
+::: {.cards .three style="margin-top: 0.9em; font-size: 1.1em; gap: 0.9em;"}
 ::: {.card}
 <h3>Simple random sampling (SRS)</h3>
 
-Randomly assign clusters to a balanced allocation of treatment and control.
+Randomly assign half of the clusters to treatment. Every balanced allocation is equally likely.
 :::
 ::: {.card .navy}
 <h3>Block stratified sampling (BSS)</h3>
 
-Restrict intervention assignment so that treated areas are separated from each other.
+Randomly choose among balanced allocations in which no treated cluster borders another treated cluster.
 :::
 ::: {.card .amber}
-<h3>Additional considerations</h3>
+<h3>Conditions compared</h3>
 
-- Spillover effect magnitude
-- Spatial dependence
-- Spillover mechanism
+- Spillover effect ($\psi$)
+- Spatial dependence ($\rho$)
+- Spillover mechanism (control only or both arms)
 :::
 :::
+
+<p class="fig-note" style="font-size: 1.1em; margin-top: 0.5em;">Error measure: mean squared error (MSE) of the estimated treatment effect.</p>
 
 ::: {.notes}
 [0.75 min | running 5]
 
-- This slide states the question the rest of the talk answers: how does the treatment assignment rule affect estimation error when spillover and spatial dependence are both present? We compare two rules for choosing which clusters receive the intervention.
+- Our research question for Part I is "how does the treatment assignment rule affect estimation error when spillover and spatial dependence are present?" We compare two rules for choosing which clusters receive the intervention.
 
-- Simple random sampling, which I will call SRS, randomly chooses a balanced allocation of treatment and control, so every balanced allocation is equally likely. Block stratified sampling, or BSS, restricts the choice to allocations in which treated areas are kept apart from each other.
+- Simple random sampling, or SRS, randomly picks a balanced allocation, with half of the clusters treated and half control. Every balanced allocation is equally likely. Block stratified sampling, or BSS, picks at random from only those balanced allocations in which no treated cluster borders another treated cluster, which keeps treated areas apart.
 
-- We run the comparison under three conditions that can change which rule does better: the size of the spillover effect, the strength of spatial dependence, and the spillover mechanism, meaning which clusters the spillover can reach. We measure error by the mean squared error of the intervention estimate. We also look at individual allocations, because a rule with low average error can still permit a few allocations with large error, and a trial runs only once.
+- Three conditions can change which rule does better: the size of the spillover effect, the strength of spatial dependence, and the spillover mechanism, meaning which clusters the spillover can reach.
 
+- We measure error by the mean squared error of the intervention estimate. We also look at individual allocations, because a rule with low average error can still allow a few allocations with large error, and a trial uses only one allocation.
+
+-----
+
+- **Question: Why compare only SRS and BSS?** SRS is the standard baseline, and BSS is the simplest restriction that keeps treated clusters apart. Other allocation rules are not compared here.
+
+- **Question: Why mean squared error?** It combines bias and variance, and the simulations report both, so the sources of error can be separated.
 
 :::
 
