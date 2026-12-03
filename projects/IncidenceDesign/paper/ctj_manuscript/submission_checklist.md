@@ -3,18 +3,14 @@
 Checked against the live [journal instructions](https://journals.sagepub.com/author-instructions/ctj) on 2026-10-28 (the page loads in a browser; scripted fetches get HTTP 403). Findings: `docs/reviews/2026-10-27-ctj-v5-final-proofread.md`, "Live guideline check".
 
 - [x] Full original-research draft derived from the canonical thesis chapter.
-- [x] Body 3,435 prose/heading words (recounted 2026-11-25 after round 6 and the V7 review fixes; was 3,853 at V6
-  and 3,498 at V5; Introduction through Discussion, texcount text + headers, math excluded,
-  which the author confirmed on 2026-11-25 because the journal rule does not mention
-  equations); limit 3,500 applies to the body
-  (author, 2026-10-14; end declarations, abstract, references and exhibits excluded).
-  Declarations not recounted since "Ethical considerations" was added (2026-10-27).
-  Placeholder text (ethics statement, coauthor-approval sentence) is highlighted yellow.
-  Structured abstract 422 words (recounted 2026-11-25 after AB-1 and AB-2; was 433 at V6; limit 425, rechecked against the journal instructions 2026-11-25); six keywords. Abstract 404 words on 2026-10-27. Earlier count 394 on 2026-10-14
-  after the heading/abstract revision (informative subheadings, Discussion
-  subsections, plainer abstract), using texcount on the body, declaration and
-  abstract fragments.
-  The body count excludes the abstract, declarations, references and exhibits.
+- [x] Round 7 counts on the submission title page are 3,464 body words and
+  425 structured abstract words. The limits are 3,500 and 425. The approved
+  body count uses texcount for text and headings from Introduction through
+  Discussion, excluding equations, abstract, declarations, references and
+  exhibits. Counting one word per mathematical expression gives 3,582.
+  Adding the declarations to the approved body count gives 3,773.
+  Ethics and coauthor-approval placeholders are highlighted yellow.
+  The abstract has six keywords.
 - [x] Six main exhibits: two tables and four figures; extra detail in supplement. Main text
   shows the six detailed designs and SRS; the two related variants are in the supplement
   (author 2026-10-12). Table 1 is a hybrid table with one example map per design

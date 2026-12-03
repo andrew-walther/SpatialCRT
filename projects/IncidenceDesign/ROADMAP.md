@@ -222,6 +222,16 @@ are complete (see the status at the top: `paper/ctj_manuscript/`,
 
 ## Progress Log (moved from AGENTS.md 2026-10-01)
 
+### 2026-11-30 — CTJ Round 7 approved edits
+
+- Applied the author-approved edits to the CTJ manuscript and Table 2. The
+  submission title page reports 3,464 body words and 425 abstract words.
+- The [review packet](paper/ctj_manuscript/revisions/2026-11-30-send-to-fcl/)
+  uses the annotated draft at `ctj-pre-fcl` for its cumulative diff. The
+  separate V7-to-V8 diff shows only Round 7. V7 remains the pre–Round 7 snapshot.
+- Chapter 3 carryover candidates are the wording for structural effect units,
+  treatment and incidence, and Monte Carlo precision.
+
 ### 2026-11-26 — Phase 2 complete (SI prose, trim, Chapter 3 alignment) and Lin package
 
 - 2g applied (`dcf5e28`). 2h (`9bea05f`): "X, not Y" rewrites in the SI and CTJ, short list

@@ -416,6 +416,12 @@ and application while preserving the detailed six-design grid analysis as a
 labeled subset. The supplement retains full methods/results and all 22 chapter
 tables. April/synthetic application numbers are absent from the live drafts.
 
+The [November 30 CTJ review packet](paper/ctj_manuscript/revisions/2026-11-30-send-to-fcl/)
+includes the V8 reading copy, the cumulative diff from the draft Dr. Lin
+annotated, the revision report and the supplementary information. The
+[manuscript verifier](paper/tools/verify_manuscripts.py) checks both SRS
+self-ratios in Table 2 against the required value of 1.00.
+
 Current CTJ figures are vector PDFs in `figures/compact/`: `nc_planning_map.pdf`,
 `grid_accuracy.pdf`, `grid_bias_variance.pdf`, and `nc_annual_accuracy.pdf`.
 They span both reading columns, with 9-point base fonts at their 174-mm export width.

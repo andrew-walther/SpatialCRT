@@ -160,7 +160,7 @@ def verify():
     # The CTJ main table shows the six detailed designs and SRS (IDs 3 and 7, the
     # two related variants, are omitted; author 2026-10-12); chapter/SI keep all nine.
     # The CTJ table adds each design's MSE ratio to SRS with its 95% paired
-    # interval in each regime (author, 2026-10-27); SRS prints "N/A".
+    # interval in each regime. The SRS row has a fixed self-ratio and no interval.
     paired_ids = {'Checkerboard': 1, 'High Incidence Focus': 2, 'Saturation Quadrants': 3,
                   'Isolation Buffer': 4, '2x2 Blocking': 5, 'Balanced Quartiles': 6,
                   'Balanced Halves': 7, 'Incidence-Guided Saturation Quadrants': 8}
@@ -175,6 +175,8 @@ def verify():
             if design_id != 9:
                 q = paired[(design_id, regime)]
                 cells.extend(f"{float(q[c]):.2f}" for c in ('Ratio', 'Ratio_Lo', 'Ratio_Hi'))
+            else:
+                cells.append('1.00')
         ctj_grid.append(cells)
     for path, source in sources.items():
         require_equal([n for _, n in numerical_rows(table(source, 'tab:grid-srs'))],

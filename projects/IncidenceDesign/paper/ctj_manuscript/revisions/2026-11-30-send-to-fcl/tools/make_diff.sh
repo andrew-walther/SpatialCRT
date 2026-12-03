@@ -11,7 +11,7 @@
 # macro, so inline_exhibits.py expands them at their call sites first. latexdiff also
 # leaves the reading-layout title block unmarked, so the marked abstract paragraphs of
 # the submission branch are copied into it. Math is marked whole (--math-markup=whole).
-# Run from the project root:  bash paper/ctj_manuscript/revisions/2026-11-24-round6-word-limit/for-lin/tools/make_diff.sh <out_dir>
+# Run from the project root:  bash paper/ctj_manuscript/revisions/2026-11-30-send-to-fcl/tools/make_diff.sh <out_dir>
 set -euo pipefail
 OUT=${1:?output directory}
 ROOT=$(pwd); M=$ROOT/paper/ctj_manuscript/manuscript_ctj; T=$(dirname "$0")

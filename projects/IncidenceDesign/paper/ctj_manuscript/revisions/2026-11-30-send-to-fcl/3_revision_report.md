@@ -1,12 +1,32 @@
 ---
 title: "CTJ Manuscript - Revision Report"
 author: "Andrew Walther"
-date: "2026-11-26"
+date: "2026-11-30"
 geometry: margin=2.2cm
 fontsize: 10pt
 ---
 
-This package holds `1_CTJ_revised.pdf`, the new version in the reading layout, and `2_CTJ_changes_since_annotated_draft.pdf`, which marks every change since the draft you annotated with deletions struck in red and additions underlined in blue. This report shows how we answered each comment and where to check it. The main text had 3,498 words in the annotated draft and 3,853 after your comments were applied. Cuts bring the revised manuscript to 3,433 words, under the 3,500 limit, which excludes the abstract, references, tables and figures. Our count also excludes mathematical expressions. The abstract has 421 of 425 words.
+The packet contains the revised manuscript in the two-column reading layout and the supplementary information. The marked copy shows changes since the draft you annotated. Additions are underlined in blue and deletions are struck through in red. The submission title page reports 3,464 main-text words and 425 abstract words under our counting convention.
+
+## Round 7
+
+**Abstract.** We split the opening sentence and removed “on two criteria” while retaining both comparison criteria. We kept the spatial autoregressive (SAR) lag terminology and specified that the case study used SUD incidence data from 2018–2021 in 58 North Carolina clusters. The main analysis ordered regions by their mean cluster ranks. The alternative summaries were the equally weighted mean of cluster rates and the pooled regional rate, which divides total deaths by total population. The Results sentence now specifies the unadjusted paired 95% MSE-ratio intervals, and the Conclusions retain “gave the highest-burden region the largest treated share.”
+
+**Model and incidence.** The noise has standard deviation one. At $\beta=1$, own treatment adds one noise standard deviation to the structural outcome before the spatial multiplier propagates changes among clusters. Separately, at $\tau=1$, a full-unit increase in incidence contributes one noise standard deviation through the incidence term. A realized incidence surface can span less than a full unit. If incidence guides assignment and also shifts the outcome, incidence can confound a treatment comparison that leaves it out. The grid fit includes separate terms for own treatment, incidence and spillover. Strong alignment between treatment and incidence can still make their coefficients harder to estimate separately. We simplified the spillover comparison and applied the requested changes to “specifies,” “Here, $\psi$,” the description of allocation risk, and the replication sentences.
+
+**Interval calibration.** The factor $\sqrt{N/(N-p)}$ multiplies the maximum-likelihood standard error. It adapts a small-sample variance-divisor correction to the spatial lag model, where the correction is approximate. We compared candidate intervals on main case-study simulations with a known treatment effect. The corrected $t$ interval was the only candidate to achieve 94–96% coverage for every design and regime in that comparison.
+
+**Replication and precision.** The precision target for mean squared error (MSE) was relative. Its Monte Carlo standard error (MCSE) could be at most 5% of estimated mean MSE. The target for coverage was absolute, at most one percentage point. The prespecified rule could add assignments or outcomes per assignment according to the main source of Monte Carlo error for the criterion furthest from its target. Randomized designs met both targets at the starting replication. Two single-assignment sensitivity settings needed 2,000 simulated outcomes instead of 1,000. The case-study Results now identify these as MCSE precision targets.
+
+**Paired comparisons and Table 2.** The grid Results retain “detectably” and specify the paired 95% confidence interval. A design showed lower MSE than simple random sampling (SRS) by this criterion if its unadjusted ratio interval was entirely below 1. An interval that includes 1 leaves room for both similar performance and a difference. The supplementary figure and its accompanying text give the distinct Holm-adjusted Wilcoxon comparisons against SRS. These test the signed ranks of paired MSE differences. The main text points to them while retaining the MSE ratios and intervals. Table 2 gives the SRS ratio as 1.00 in both regimes because dividing SRS MSE by itself gives a fixed ratio.
+
+**Rankings across maps.** Some rankings changed between the grid and North Carolina. Incidence-Guided Saturation was among the most accurate designs under control-only spillover on both maps and had lower error than SRS in each North Carolina planning year.
+
+**Discussion and supplementary information.** Allocating treatment can help distinguish own treatment from neighbors' exposure. The fitted model accounts for that exposure when estimating the effect. The models that omitted spillover in the grid sensitivity analysis showed bias and undercoverage. We revised the limitations sentence and removed the comma before “because” in Continued Work. The supplementary-material disclosure now gives a brief overview of the design and simulation methods, detailed results, calibration, and power analyses. We rewrote the additional “, so” and “, whereas” constructions in the manuscript and Figure 3 legend.
+
+## Earlier revisions
+
+The annotated draft had 3,498 main-text words. Applying the earlier comments brought it to 3,853. The previous revision had 3,433 main-text words and 421 abstract words.
 
 Following our meeting, the treatment effect is now $\beta$, the incidence coefficient $\tau$ and the spillover magnitude $\psi$. Where your notes used the old symbols, the revised manuscript uses the new ones.
 
