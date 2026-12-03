@@ -154,7 +154,7 @@ Spatial CRT - Spillover
 ::: {.notes}
 [0.25 min | running 0.25]
 
-- Part I asks how to assign treatment to clusters when neighboring clusters affect each other.
+- Part I starts with why trials assign whole areas, then compares two ways to choose which areas get the intervention.
 :::
 
 ## Trials of community programs assign whole areas to a treatment {#trials-of-community-programs-assign-whole-areas data-menu-title="Cluster randomization" data-footer-part="Part I - Background"}
@@ -181,9 +181,15 @@ Whole areas are randomized to intervention or control. Outcomes can still be mea
 ::: {.notes}
 [1 min | running 1.25]
 
-- Consider a program that changes how probation officers supervise people. One district can adopt the program while a neighboring district keeps usual supervision. The district, not the person, is the unit we assign to treatment, although we still measure outcomes for the people each district serves. A trial that assigns whole groups this way is a cluster randomized trial.
+- Consider a program designed to implement new training procedures for probation officers. One district can adopt the program while a neighboring district maintains its current practices. In this example, the district, not the person, is the unit we assign to treatment, although we still measure outcomes for the people each district serves. A trial that assigns whole groups this way is a cluster randomized trial, or CRT. Assigning individuals would mix the intervention and usual practice among officers in the same district.
 
 - On the map, the dark areas receive the intervention and the light areas are controls. The arrows show how the program could reach across arms: an officer might share a new practice with a colleague in the next district, or one treatment provider might serve people from both. Randomizing districts lets us compare the two arms, but a control district's outcomes can then depend on which of its neighbors were treated. The design and the analysis both need to separate the program's own effect from the effect of being next to a treated district.
+
+-----
+
+- **Question: Why not randomize individuals?** The intervention is delivered to a district, and individual assignment would mix treated and untreated officers in one place, which pulls the estimated effect toward the null.
+
+- **Question: What about correlation among people within a district?** It is quantified by the intracluster correlation coefficient, and ignoring it gives standard errors that are too small. This project models spatial dependence among clusters instead. Cluster-level random effects are listed as future work on the Limitations slide.
 
 <!-- Source: Chapter 2 lines 106–124 and 214–241. -->
 :::
