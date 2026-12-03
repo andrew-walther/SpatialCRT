@@ -627,7 +627,7 @@ $R$ is the number of replications for allocation $a$.
 <!-- Chapter 2 lines 580–723; saved grid settings and loader; error SD from code/UnifiedSpatialSim/02_simulation_core.R. -->
 :::
 
-## Block stratified sampling lowers average error under control-only spillover and spatial dependence {#bss-lowers-mean-error-with-control-only-spillover-and-dependence data-menu-title="Controls-only results" data-footer-part="Part I - Simulation Results"}
+## Block stratified sampling lowers average error under control-only spillover and spatial dependence {#bss-lowers-mean-error-with-control-only-spillover-and-dependence data-menu-title="Control-only results" data-footer-part="Part I - Simulation Results"}
 
 <img class="fig-full" src="../figures/standalone_mse_controls.png" alt="Treatment MSE across SRS assignments and both design means, control-only spillover" style="max-height: 520px;">
 
@@ -641,11 +641,19 @@ $R$ is the number of replications for allocation $a$.
 ::: {.notes}
 [1.25 min | running 12.25]
 
-- Start with the result on the two-by-four grid under controls-only spillover; the larger grids come later. Along the horizontal axis we increase the spillover effect, psi. The vertical axis is mean squared error for the intervention coefficient. Each box summarizes the spread across SRS-eligible assignments. The navy diamonds give the BSS means. The crosses give the SRS means. Read the two panels separately because their vertical scales differ.
+- Here we present results for the 2×4 grid when spillover reaches control clusters only. The horizontal axis is the spillover effect ψ, and the vertical axis is the mean squared error of the estimated treatment effect. Each box shows the spread across SRS allocations, the navy diamond is the BSS mean and the cross is the SRS mean. The two panels use different vertical scales.
 
-- In the left panel, with spatial dependence in the generating model, the diamond is lower than the cross at each spillover strength. At psi equal to `r co_dep$Psi`, the respective MSEs are `r f3(co_dep$BSS_mean)` and `r f3(co_dep$SRS_mean)`. At the strongest spillover shown, the means nearly meet. The right panel has no spatial dependence. There the SRS mean is lower.
+- In the left panel, with spatial dependence, the BSS mean is below the SRS mean at each ψ except the largest, where they nearly meet. At ψ = `r co_dep$Psi`, the MSEs are `r f3(co_dep$BSS_mean)` for BSS and `r f3(co_dep$SRS_mean)` for SRS. The right panel has no spatial dependence, and there the SRS mean is lower, `r f3(co_ind$SRS_mean)` against `r f3(co_ind$BSS_mean)`.
 
-- We can explain much of the right panel by splitting the assignments at this first spillover setting. Of the `r n24` eligible draws, `r sum(!i7_exposed)` leave at least one control unexposed. Their errors are close to zero. The remaining `r sum(i7_exposed)` expose every control and have MSE from `r f2(i7_all_exposed[1])` to `r f2(i7_all_exposed[2])`. Both BSS assignments are in that second group. We will use those exposure patterns to explain what the treatment coefficient estimates.
+- We can explain the right panel by splitting the `r n24` allocations. `r sum(!i7_exposed)` leave at least one control unexposed, and their errors are close to zero. The other `r sum(i7_exposed)` expose every control and have MSE between `r f2(i7_all_exposed[1])` and `r f2(i7_all_exposed[2])`. Both BSS allocations are in that second group, and the next slides use their exposure pattern to explain why.
+
+-----
+
+- **Question: Why is BSS worse without spatial dependence?** Both BSS allocations are checkerboards that expose every control, which makes the exposure indicator z equal one minus x. The model then cannot separate β from ψ, and β̂ is biased by about −ψ. At ψ = 0.5 the squared bias is about 0.25, which matches the 0.24–0.27 range.
+
+- **Question: Is the left-panel gap just Monte Carlo noise?** Each allocation uses 50 replications, and the BSS mean averages only two allocations. The SRS mean averages 70, so the BSS number is the noisier of the two. The next slides show the individual allocations.
+
+- **Question: What does ρ = 0.01 mean?** It is on the generating scale with binary weights. On the fitted row-standardized scale it is about 0.5, so "with spatial dependence" is moderate dependence.
 
 <!-- Chapter 2 lines 724–754. Rook classification and saved per-assignment CSV joined by assignment index. -->
 :::
