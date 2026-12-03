@@ -755,23 +755,32 @@ Worst assignment MSE: <strong>`r f2(co_dep$BSS_max)`</strong> (BSS), <strong>`r 
 <!-- Chapter 2 lines 690–754; saved assignment ranks. -->
 :::
 
-## BSS tends to outperform SRS under the control-only spillover mechanism {#where-bss-falls-among-the-srs-assignments-depends-on-the-regime data-menu-title="Where BSS ranks" data-footer-part="Part I - Simulation Results"}
+## BSS can outperform SRS under the control-only spillover mechanism {#where-bss-falls-among-the-srs-assignments-depends-on-the-regime data-menu-title="Where BSS ranks" data-footer-part="Part I - Simulation Results"}
 
 <img class="fig-full" src="../figures/standalone_bss_rank.png" alt="The position of BSS among SRS assignments varies by regime" style="max-height: 560px;">
 
 ::: {.card style="margin-top: 0.3em; font-size: 0.95em;"}
 - Each point is one spillover strength on one grid.
 - A point to the right of the dashed line means the BSS mean is below the median SRS error.
-- Controls only, with spatial dependence: `r sprintf('%.0f', rank_co_dep[1])`% to `r sprintf('%.0f', rank_co_dep[2])`% of SRS assignments have higher error than the BSS mean. Both arms: at most `r sprintf('%.0f', ci_rank_max)`%.
+- Control only, with spatial dependence: `r sprintf('%.0f', rank_co_dep[1])`% to `r sprintf('%.0f', rank_co_dep[2])`% of SRS assignments have higher error than the BSS mean. Both arms: at most `r sprintf('%.0f', ci_rank_max)`%.
 :::
 
 ::: {.notes}
 [1.25 min | running 17.25]
 
-- This plot asks where the BSS mean falls within the set of individual SRS errors. On the horizontal axis we report the percentage of SRS-eligible assignments whose MSE is larger than that BSS mean. Each color and shape identifies a grid. There is one point for each value of psi in each grid and panel. The dashed reference marks 50 percent, which is where the BSS mean equals the median SRS error.
+- The earlier slides compared averages. This plot compares the BSS mean with the individual SRS allocations. The horizontal axis is the percentage of SRS allocations with an error higher than the BSS mean, and there is one point for each spillover effect value on each grid. The dashed line at 50 percent marks where the BSS mean equals the median SRS error.
 
-- In the controls-only panel with spatial dependence, the shares range from `r sprintf('%.1f%%', co_dep_rank[1])` to `r sprintf('%.1f%%', co_dep_rank[2])` over the three grids and four spillover strengths. In the both-arms panel, the share is at most `r sprintf('%.1f%%', ci_rank_max)`. In that regime the BSS mean is usually above most individual SRS errors. The plot compares a design average with individual draws. It tells us how much of the SRS distribution lies on each side of the BSS mean. To compare the two rules in a trial, we also need the errors within the BSS subset and the probability of drawing each eligible pattern.
-- A point near the right edge means that most random assignments are worse than the BSS average. A point near the left edge means the opposite. The dashed line at 50 percent marks the median of the SRS assignments. It is a reading aid and not a significance threshold.
+- Under control-only spillover with spatial dependence, the percentages run from `r sprintf('%.0f', co_dep_rank[1])` to `r sprintf('%.0f', co_dep_rank[2])`, so the BSS mean sits in the middle of the SRS errors. BSS reaches that level while avoiding the largest-error allocations, and it has a lower mean error than SRS in these settings.
+
+- Under both-arms spillover, SRS has the lower mean error, and the percentages stay below `r sprintf('%.0f', ceiling(ci_rank_max / 10) * 10)`. When spillover is expected to reach both arms, simple random sampling is the better choice, and BSS is better suited to control-only spillover.
+
+-----
+
+- **Question: Why compare to the median?** A mean can be pulled up by a few large-error allocations. On 2×4 at ψ = 0.5 with dependence, the SRS median is 0.24 and the SRS mean is 0.30, and the BSS mean is 0.17.
+
+- **Question: Does the share change with ψ?** On the 3×4 grid it falls from 56% to 40% as ψ rises, so the BSS mean moves above the SRS median at the largest spillover effect. On 2×4 and 3×3 it stays at 57–60%.
+
+- **Note: what the plot shows.** It compares a design average with individual SRS draws. A BSS trial draws one of the BSS allocations, and the errors within each set are on the earlier slides.
 
 <!-- Saved bss_rank_among_srs.csv and loader rank calculation. -->
 :::
