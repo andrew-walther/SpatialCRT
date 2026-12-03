@@ -81,6 +81,8 @@ stopifnot(all(larger_dep$BSS_mean[larger_dep$spill == CO] < larger_dep$SRS_mean[
 stopifnot(all(rank_tab$SRS_mean[rank_tab$spill == CI] < rank_tab$BSS_mean[rank_tab$spill == CI]))
 # Ranges for the rank slide: share of SRS assignments above the BSS mean.
 rank_co_dep <- range(rank_tab$pct_SRS_worse[rank_tab$spill == CO & rank_tab$Rho == 0.01])
+co_ind_rank <- range(rank_tab$pct_SRS_worse[rank_tab$spill == CO & rank_tab$Rho == 0])
+co33_dep <- scenario(rank_tab, "3x3", CO, 0.01)
 
 # I.8 uses the saved assignment-rank CSV for the maxima and cross-checks it
 # against the ranks computed by the shared result loader.
@@ -764,12 +766,12 @@ Worst assignment MSE: <strong>`r f2(co_dep$BSS_max)`</strong> (BSS), <strong>`r 
 <!-- Chapter 2 lines 690–754; saved assignment ranks. -->
 :::
 
-## BSS can outperform SRS under the control-only spillover mechanism {#where-bss-falls-among-the-srs-assignments-depends-on-the-regime data-menu-title="Where BSS ranks" data-footer-part="Part I - Simulation Results"}
+## BSS can outperform SRS under the control-only spillover mechanism with spatial dependence {#where-bss-falls-among-the-srs-assignments-depends-on-the-regime data-menu-title="Where BSS ranks" data-footer-part="Part I - Simulation Results"}
 
 <img class="fig-full" src="../figures/standalone_bss_rank.png" alt="The position of BSS among SRS assignments varies by regime" style="max-height: 560px;">
 
 ::: {.card style="margin-top: 0.3em; font-size: 0.95em;"}
-- Each point is one spillover strength on one grid.
+- Each point is one spillover strength on one grid, for ρ = 0 and ρ = 0.01.
 - A point to the right of the dashed line means the BSS mean is below the median SRS error.
 - Control only, with spatial dependence: `r sprintf('%.0f', rank_co_dep[1])`% to `r sprintf('%.0f', rank_co_dep[2])`% of SRS assignments have higher error than the BSS mean. Both arms: at most `r sprintf('%.0f', ci_rank_max)`%.
 :::
@@ -777,17 +779,21 @@ Worst assignment MSE: <strong>`r f2(co_dep$BSS_max)`</strong> (BSS), <strong>`r 
 ::: {.notes}
 [1 min | running 17.5]
 
-- The earlier slides compared averages. This plot compares the BSS mean with the individual SRS allocations. The horizontal axis is the percentage of SRS allocations with an error higher than the BSS mean, and there is one point for each spillover effect value on each grid. The dashed line at 50 percent marks where the BSS mean equals the median SRS error.
+- The earlier slides compared averages. This plot compares the BSS mean with the individual SRS allocations. The horizontal axis is the percentage of SRS allocations with an error higher than the BSS mean, and there is one point for each spillover effect value on each grid, with the two dependence settings in separate rows. The dashed line at 50 percent marks where the BSS mean equals the median SRS error.
 
-- Under control-only spillover with spatial dependence, the percentages run from `r sprintf('%.0f', co_dep_rank[1])` to `r sprintf('%.0f', co_dep_rank[2])`, so the BSS mean sits in the middle of the SRS errors. BSS reaches that level while avoiding the largest-error allocations, and it has a lower mean error than SRS in these settings.
+- Under control-only spillover with spatial dependence, the percentages run from `r sprintf('%.0f', co_dep_rank[1])` to `r sprintf('%.0f', co_dep_rank[2])`, so the BSS mean sits in the middle of the SRS errors. BSS reaches that level while avoiding the largest-error allocations, and it has a lower mean error than SRS in these settings. In the row without spatial dependence the percentages run from `r sprintf('%.0f', co_ind_rank[1])` to `r sprintf('%.0f', co_ind_rank[2])`. At ψ = `r co_ind$Psi` the SRS mean is lower than the BSS mean on the 2×4 grid (`r f3(co_ind$SRS_mean)` against `r f3(co_ind$BSS_mean)`) and on the 3×4 grid (`r f3(co34$SRS_mean)` against `r f3(co34$BSS_mean)`), and the BSS mean is lower on the 3×3 grid (`r f3(co33$BSS_mean)` against `r f3(co33$SRS_mean)`).
 
-- Under both-arms spillover, SRS has the lower mean error, and the percentages stay below `r sprintf('%.0f', ceiling(ci_rank_max / 10) * 10)`. When spillover is expected to reach both arms, simple random sampling is the better choice, and BSS is better suited to control-only spillover.
+- Under both-arms spillover, SRS has the lower mean error, and the percentages stay below `r sprintf('%.0f', ceiling(ci_rank_max / 10) * 10)`. When spillover is expected to reach both arms, simple random sampling is the better choice, and BSS is better suited to control-only spillover when outcomes are spatially dependent.
 
 -----
 
 - **Question: Why compare to the median?** A mean can be pulled up by a few large-error allocations. On 2×4 at ψ = 0.5 with dependence, the SRS median is 0.24 and the SRS mean is 0.30, and the BSS mean is 0.17.
 
 - **Question: Does the share change with ψ?** On the 3×4 grid it falls from 56% to 40% as ψ rises, so the BSS mean moves above the SRS median at the largest spillover effect. On 2×4 and 3×3 it stays at 57–60%.
+
+- **Note: mean and median.** On the 3×4 grid without spatial dependence, `r sprintf('%.0f', co34$pct_SRS_worse)`% of SRS allocations have higher error than the BSS mean of `r f3(co34$BSS_mean)`, which puts the BSS mean below the SRS median, while the SRS mean of `r f3(co34$SRS_mean)` is lower than the BSS mean. The SRS mean lies below the SRS median in that setting, so the two comparisons can point in different directions.
+
+- **Note: other grids.** With spatial dependence and control-only spillover at ψ = `r co_dep$Psi`, BSS also avoided the largest errors on the other two grids: worst MSE `r f2(co33_dep$BSS_max)` for BSS against `r f2(co33_dep$SRS_max)` for SRS on 3×3, and `r f2(co34_dep$BSS_max)` against `r f2(co34_dep$SRS_max)` on 3×4.
 
 - **Note: what the plot shows.** It compares a design average with individual SRS draws. A BSS trial draws one of the BSS allocations, and the errors within each set are on the earlier slides.
 
