@@ -703,16 +703,16 @@ $R$ is the number of replications for allocation $a$.
 - A trial that also needs a spillover estimate should keep some controls unexposed.
 :::
 
-<p class="fig-note">2×4 grid. Exposure (z) is shown under control-only spillover.</p>
+<p class="fig-note">2×4 grid. Exposure (z) is shown under control-only spillover. On the 3×3 grid, one of the six BSS assignments exposes every control and the other five leave one control unexposed.</p>
 
 ::: {.notes}
 [1 min | running 15.75]
 
-- Consider the figure on the left. Every control borders a treated cluster and no two treated clusters share an edge, so under either spillover mechanism every control is exposed and z equals one minus x. The model can then estimate only the combined coefficient β − ψ, not β and ψ separately.
+- Consider the figure on the left. Every control borders a treated cluster and no two treated clusters share an edge. Under either spillover mechanism every control is therefore exposed, and z equals one minus x. The model can then estimate only the combined coefficient β − ψ, not β and ψ separately.
 
 - On the right, some controls border treated clusters and some do not. That variation in z lets the model estimate the spillover effect. Simple random sampling can produce either kind of pattern.
 
-- In the simulations without spatial dependence, the checkerboard bias is `r sub("^-", "−", f3(bss34_bias))` at ψ = `r co34$Psi` on the 3×4 grid, close to −ψ, and the squared bias accounts for most of the BSS error in the 2×4 example on the control-only results slide. This is a property to plan around, not a reason to set BSS aside. A trial that also needs the spillover effect should keep some controls unexposed.
+- In the simulations without spatial dependence, the checkerboard bias is `r sub("^-", "−", f3(bss34_bias))` at ψ = `r co34$Psi` on the 3×4 grid, close to −ψ, and the squared bias accounts for most of the BSS error in the 2×4 example on the control-only results slide. A trial that also needs the spillover effect should keep some controls unexposed.
 
 -----
 
