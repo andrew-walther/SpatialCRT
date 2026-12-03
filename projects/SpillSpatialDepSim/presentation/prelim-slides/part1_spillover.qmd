@@ -863,7 +863,7 @@ Potential block stratified sampling allocation across the NC map of judicial dis
 <h3>For the probation studies</h3>
 
 - If spillover mainly reaches controls, consider BSS within divisions when shared courts and providers also make outcomes spatially dependent.
-- If the study also needs a spillover estimate, check that exposure varies among controls. A checkerboard exposes every control, meaning β̂ ≈ <span style="white-space: nowrap;">β − ψ</span> without spatial dependence.
+- If the study also needs a spillover estimate, check that exposure varies among controls. A checkerboard exposes every control.
 :::
 :::
 :::
@@ -873,13 +873,13 @@ Potential block stratified sampling allocation across the NC map of judicial dis
 
 - The main consideration for choosing an assignment rule is how spillover is expected to propagate. When it reaches control clusters only and outcomes are spatially dependent, BSS had lower average error on all three grids, and on the 2×4 grid it avoided the largest single-allocation errors: the worst MSE was `r f2(co_dep$SRS_max)` for SRS and `r f2(co_dep$BSS_max)` for BSS. At the largest spillover effect, the means were nearly equal on the rectangular grids.
 
-- When spillover reaches both arms, SRS had lower average error in all settings we considered, which makes SRS the better choice in that case.
+- When spillover reaches both arms, SRS had lower average error in all settings we considered, so SRS is well suited to that case.
 
 - For the probation studies, if spillover mainly reaches controls, we would consider BSS within the divisions, particularly where shared courts and providers also make outcomes dependent. If a study also needs a spillover estimate, we would check that exposure varies among controls, since a checkerboard exposes every control.
 
 -----
 
-- **Question: What if we don't know which mechanism applies?** BSS reduced the spread of errors across allocations in the control-only settings, and SRS had the lower mean when both arms were exposed. A trial team should state its expected mechanism, and the neighbor structure it assumes, before choosing the rule.
+- **Question: What if we don't know which mechanism applies?** On the 2×4 grid with dependence, BSS avoided the largest single-allocation errors under control-only spillover, and SRS had the lower mean when both arms were exposed. A trial team should state its expected mechanism, and the neighbor structure it assumes, before choosing the rule.
 
 - **Question: What about no spatial dependence?** Without dependence under control-only spillover, the comparison varied by grid: BSS had the lower mean on 3×3 and SRS on 2×4 and 3×4.
 
