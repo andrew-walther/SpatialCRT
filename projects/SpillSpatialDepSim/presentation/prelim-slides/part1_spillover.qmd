@@ -895,28 +895,40 @@ Potential block stratified sampling allocation across the NC map of judicial dis
 ### Limitations
 
 - Small regions considered for simulation
-- Checkerboards expose every control cluster
 - Only one neighbor structure considered for spatial dependence and spillover
 - Binary exposure ignores potential accumulation across treated neighbors
 - Spillover (ψ) and spatial dependence (ρ) considered on limited values
+- Checkerboards expose every control cluster
 :::
 ::: {.column width="50%"}
 ### Future work
 
 - Study additive and distance-decay exposure; other neighbor structures
-- Compare rules on irregular maps and under unequal incidence
 - Evaluate buffer-zone designs
 - Test robustness to alternative spatial models
 - Add cluster-level random effects (intracluster correlation)
+- Compare rules on irregular maps and under unequal incidence
 :::
 :::
 
 ::: {.notes}
 [1 min | running 21]
 
-- These simulations cover small regions, all of them regular grids, with one neighbor structure for both spillover and spatial dependence and a binary exposure indicator. In that exposure model, once one neighbor is treated, a second treated neighbor adds nothing, so exposure cannot accumulate across treated neighbors. A real intervention might spread more strongly when several nearby districts receive the program, or more weakly across longer distances. Checkerboards expose every control cluster, and spillover and spatial dependence were varied over a limited set of values.
+- A few limitations apply to these simulations. They cover small regular grids, with one neighbor structure for both spillover and spatial dependence and a binary exposure indicator. With binary exposure, once one neighbor is treated, a second treated neighbor adds nothing, but a real intervention might spread more strongly when several nearby districts are treated, or more weakly over longer distances. Spillover and spatial dependence were varied over a limited set of values, and checkerboards expose every control cluster.
 
-- Future work starts with exposure definitions that count treated neighbors or down-weight distant ones, and with neighbor structures beyond rook contiguity. We also want to compare the rules on irregular maps and under unequal incidence, which is the question Part II takes up. Chapter 2 lists three further directions: buffer-zone designs, in which exposed controls are left out of the main analysis; robustness to analysis models other than the spatial lag model; and individual-level outcomes with a cluster-level random effect, which would let us parameterize intracluster correlation alongside the spatial terms.
+- Future work includes exposure definitions that count treated neighbors or down-weight distant ones, other neighbor structures, buffer-zone designs and other spatial models. A cluster-level random effect for intracluster correlation is a natural later extension.
+
+- Part II takes up several of these directions, including unequal incidence, proportional exposure, an irregular map and sensitivity analyses with other spatial models.
+
+-----
+
+- **Question: What is a buffer-zone design?** Exposed controls are left out of the main analysis, which removes the spillover from the treatment comparison at the cost of sample size.
+
+- **Question: What does a cluster-level random effect add?** It would let individual-level outcomes carry intracluster correlation alongside the spatial terms.
+
+- **Question: Why only a few values of ψ and ρ?** The grids were run at four ψ values and two ρ values to keep the number of allocations and replications manageable. On the fitted row-standardized scale, ρ = 0.01 is about 0.5.
+
+- **Note: checkerboards expose every control.** This is a property of the design, covered on the checkerboard slide, and it limits what BSS can say about spillover.
 
 <!-- Chapter 2 lines 1173–1348. -->
 :::
