@@ -216,9 +216,13 @@ Whole areas are randomized to intervention or control. Outcomes can still be mea
 ::: {.notes}
 [1 min | running 2.25]
 
-- Nearby outcomes can look alike for two different reasons, and the two panels show one each. In the spillover panel, the dark center cluster is treated and the amber neighbors are the clusters whose outcomes can change as a result. This has been seen in practice. In northern Ghana, children living near households with treated bed nets were protected even when their own household had none. In western Kenya, school deworming lowered infection at nearby untreated schools as well as at the treated ones. In our model, ψ is the added effect on a cluster that has a treated neighbor.
+- Nearby outcomes can look alike for two reasons, one in each panel. In the spillover panel, the dark center cluster is treated and the amber neighbors are the clusters whose outcomes can change as a result. In northern Ghana, child mortality was lower in control villages near villages with treated bed nets, probably because fewer mosquitoes were nearby. In western Kenya, untreated children who lived near schools in a deworming program had better health and attendance. In our model, ψ is the added effect on a cluster with a treated neighbor. Spillover into controls shrinks the gap between the arms, so the intervention looks less effective than it is.
 
-- The spatial dependence panel has no treatment at all. The shading shows outcomes that are similar among neighbors for other reasons: nearby districts share courts, treatment providers and local labor markets. Spillover is a response to a neighbor's treatment, while spatial dependence is a relationship among neighboring outcomes. In our model, ρ measures how strongly a cluster's outcome follows the outcomes of its neighbors. Spillover can blend the benefit of a cluster's own treatment with the benefit controls get from treated neighbors, and spatial dependence changes how precisely we can estimate that difference. The simulations include both.
+- The spatial dependence panel has no treatment. The shading shows outcomes that are similar among neighbors for other reasons, such as shared courts, treatment providers and labor markets. This follows Tobler's first law: nearby observations tend to be more related than distant ones. Spillover is a response to a neighbor's treatment, while spatial dependence is a relationship among neighboring outcomes. In our model, ρ measures how strongly a cluster's outcome follows its neighbors' outcomes. Ignoring it treats the clusters as independent and biases the standard errors. The simulations include both.
+
+-----
+
+- **Question: Can ψ and ρ be told apart?** ψ attaches to a cluster's own exposure to treated neighbors, and ρ attaches to the outcomes of its neighbors. The model estimates both, and the assignment rule determines how much exposure variation the data contain to estimate ψ.
 
 <!-- Chapter 2 lines 127–149. Binka et al., PMID 9684633. -->
 :::
