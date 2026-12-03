@@ -28,7 +28,7 @@ Speaker-note time: 14.5 minutes (title, agenda, 12 content slides, closing).
 - Neighboring clusters are classified by levels of proximity
 - Simulation shows how each assignment rule estimates the treatment effect
 - Findings are consistent across the larger grid settings
-- BSS can outperform SRS under the control-only spillover mechanism
+- BSS can outperform SRS under the control-only spillover mechanism with spatial dependence
 
 ## Changed
 
