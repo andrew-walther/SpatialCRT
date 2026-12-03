@@ -398,11 +398,19 @@ Randomly choose among balanced allocations in which no treated cluster borders a
 ::: {.notes}
 [1.25 min | running 7.25]
 
-- Both panels use the same assignment of treatment, with navy for treated clusters and gray for controls. An amber circle marks a cluster that is exposed to spillover. In the controls-only panel, three of the gray clusters share an edge with a treated cluster, and each has an amber circle. The gray cluster in the bottom row, third from the left, has no treated neighbor and is unexposed. No treated cluster can be exposed under this mechanism.
+- Spillover can reach clusters in two ways. Both panels use the same assignment of treatment, with navy for treated clusters and gray for controls, and an amber circle marks a cluster that is exposed to spillover.
 
-- In the both-arms panel, the same three controls are exposed, and so are three treated clusters, the ones that touch another treated cluster. The treated cluster at the top right has no treated neighbor and stays unexposed. Only the exposure rule changed between the two panels, not the assignment.
+- Under the control-only mechanism, only controls can be exposed. Three of the control clusters share an edge with a treated cluster, and each has a circle. The control in the bottom row, third from the left, has no treated neighbor and is unexposed. No treated cluster can be exposed.
 
-- Exposure is binary: once a cluster has one treated neighbor, a second treated neighbor does not change its indicator. This means that, at a fixed number of treated clusters, how we spread out the treatment changes which clusters are exposed. That is how an assignment rule can create exposure differences that the analysis can use.
+- Under the both-arms mechanism, the same three controls are exposed, and so are the three treated clusters that touch another treated cluster. The treated cluster at the top right has no treated neighbor and stays unexposed. Only the exposure rule changed between the panels, not the assignment.
+
+- Exposure in Part I is binary: one treated neighbor is enough, and a second treated neighbor adds nothing. At a fixed number of treated clusters, how we spread out the treatment changes which clusters are exposed, which is how an assignment rule can create exposure differences that the analysis can use. Part II lets exposure grow with the share of treated neighbors.
+
+-----
+
+- **Question: Why binary exposure?** It is the simplest definition and makes exposures easy to count. It is listed as a limitation, and additive and distance-decay exposure are future work.
+
+- **Question: Which mechanism is realistic for a probation trial?** It depends on the intervention, and the take-home slide recommends deciding how spillover is expected to propagate before choosing an assignment rule.
 
 :::
 

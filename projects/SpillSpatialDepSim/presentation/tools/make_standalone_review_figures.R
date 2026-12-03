@@ -19,7 +19,7 @@ navy <- "#13294B"
 blue <- "#2875A5"
 amber <- "#E8A33C"
 gray <- "#DFE5EB"
-regimes <- c("Controls only", "Both arms")
+regimes <- c("Control only", "Both arms")
 theme_set(theme_minimal(base_size = 19) +
             theme(legend.position = "bottom", panel.grid.minor = element_blank(),
                   strip.text = element_text(face = "bold")))
@@ -71,7 +71,7 @@ treated_neighbour <- vapply(seq_len(nrow(exposure)), function(i) {
 }, logical(1))
 exposure$z <- treated_neighbour & (exposure$arm == "Control" | exposure$regime == "Both arms")
 stopifnot(all(table(exposure$regime, exposure$arm) == 4L),
-          sum(exposure$z[exposure$regime == "Controls only"]) == 3L,
+          sum(exposure$z[exposure$regime == "Control only"]) == 3L,
           sum(exposure$z[exposure$regime == "Both arms"]) == 6L)
 xp <- ggplot(exposure, aes(column, -row)) +
   geom_tile(aes(fill = arm), colour = "white", linewidth = 2.3) +
