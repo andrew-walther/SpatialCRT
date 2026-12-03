@@ -57,6 +57,9 @@ ci_dep <- scenario(rank_tab, "2x4", CI, 0.01)
 ci_ind <- scenario(rank_tab, "2x4", CI, 0)
 bias_dep <- scenario(summary_tab, "2x4", CO, 0.01)$BSS_bias
 bias_ind <- scenario(summary_tab, "2x4", CO, 0)$BSS_bias
+# Bias and across-allocation SD of MSE for the checkerboard reserve answer (2x4, control only, psi = 0.5).
+sum_dep <- scenario(summary_tab, "2x4", CO, 0.01)
+sum_ind <- scenario(summary_tab, "2x4", CO, 0)
 co_dep_rank <- range(rank_tab$pct_SRS_worse[rank_tab$spill == CO & rank_tab$Rho == 0.01])
 ci_rank_max <- max(rank_tab$pct_SRS_worse[rank_tab$spill == CI])
 co33 <- scenario(rank_tab, "3x3", CO, 0)
@@ -722,9 +725,11 @@ $R$ is the number of replications for allocation $a$.
 
 - **Question: Is β − ψ exact or a simulation result?** The identification statement is exact under the structural model: with z = 1 − x, only the combination β − ψ is identified. The bias near −ψ in the fits is empirical, from the 3×4 simulations, and it is `r sub("^-", "−", f3(bss34_bias))` rather than −ψ.
 
-- **Question: Do all BSS allocations behave this way?** Every checkerboard does. On 3×3 the best BSS allocations are near-checkerboards that leave one control unexposed, which is why the 3×3 grid behaves differently without spatial dependence (backup slide on 3×3 results).
+- **Question: Do all BSS allocations behave this way?** On the 2×4 and 3×4 grids both BSS allocations are checkerboards and expose every control. On 3×3 there are six BSS allocations, and in none of them do two treated clusters share an edge. One exposes every control. Of the other five, four treat the center and three corners and one treats all four corners, and each of these leaves one control unexposed. That variation in z is why the 3×3 grid behaves differently without spatial dependence (backup slide on 3×3 results).
 
-- **Question: Why not add an unexposed control to the BSS design?** A design with some controls unexposed is no longer a checkerboard, so it loses the property that no two treated clusters share an edge. Whether such a design performs better is the open design question in the guidance slide.
+- **Question: Why not add an unexposed control to the BSS design?** On 3×3 that already happens in five of the six allocations. On the 2×4 and 3×4 grids the only allocations with no adjacent treated pair are the two checkerboards, and leaving a control unexposed there would require some treated clusters to share an edge. Whether such a design performs better is the open design question in the guidance slide.
+
+- **Question: With spatial dependence the checkerboard is still collinear, so why does BSS have the lower mean error?** The checkerboard still gives z = 1 − x. On the 2×4 grid at ψ = `r co_dep$Psi` with control-only spillover, the BSS mean bias is `r sub("^-", "−", f3(sum_dep$BSS_bias))` and the SRS mean bias is `r sub("^-", "−", f3(sum_dep$SRS_bias))`, so BSS is not the less biased design. The difference is in the spread of errors across allocations: the standard deviation of MSE across allocations is `r f3(sum_dep$BSS_SD)` for the two BSS allocations and `r f3(sum_dep$SRS_SD)` for the 70 SRS allocations, and the SRS mean is raised by its large-error allocations. Without dependence the BSS bias is `r sub("^-", "−", f3(sum_ind$BSS_bias))`. Why dependence reduces the checkerboard bias has not been established.
 
 <!-- Chapter 2 lines 657–668, 863 and 1175–1206. The 3×4 example also matches the saved corrected summaries. -->
 :::
