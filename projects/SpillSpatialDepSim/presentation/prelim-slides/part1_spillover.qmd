@@ -443,11 +443,17 @@ The number of allocations is $\binom{N}{\lfloor N/2 \rfloor}$ for $N$ clusters. 
 ::: {.notes}
 [1.25 min | running 8.5]
 
-- The figure shows one example of each rule on each grid. The left column is block stratified sampling, and it is always a checkerboard: treatment and control alternate across every shared edge. The right column is one possible random draw, which here happens to put several treated clusters next to each other. Simple random sampling can also produce the checkerboard, but it is only one of many allocations it can draw. On the three-by-three grid, the odd dimensions leave one extra control, so the block stratified allocations there are near-checkerboards.
+- The figure shows one example of each rule on each grid. Block stratified sampling, on the left, gives a checkerboard: treatment and control alternate across every shared edge. The random draw on the right happens to put several treated clusters next to each other. Simple random sampling can also produce a checkerboard, but only as one of many allocations.
 
-- The table shows how much the restriction shrinks the set of allocations. Each grid assigns half of the clusters to treatment, rounded down, so the number of balanced allocations is N choose floor of N over 2. That gives 70 on the two-by-four grid, 126 on the three-by-three grid and 924 on the three-by-four grid. Block stratified sampling keeps only the allocations in which no treated cluster is adjacent to another treated cluster, which leaves 2, 6 and 2. Under simple random sampling every balanced allocation is equally likely, and block stratified sampling draws uniformly from the smaller set. This restriction creates the different exposure patterns that we compare.
+- Each grid treats half of the clusters, rounded down, so the number of balanced allocations is N choose floor of N over 2: 70 on the 2×4 grid, 126 on the 3×3 grid and 924 on the 3×4 grid. Block stratified sampling keeps only the allocations in which no treated cluster is adjacent to another, which leaves 2, 6 and 2.
 
-- We draw one allocation for the whole grid. We do not draw each cluster separately.
+- Under simple random sampling every balanced allocation is equally likely, and block stratified sampling draws uniformly from the smaller set. We draw one allocation for the whole grid, not each cluster separately.
+
+-----
+
+- **Question: Why only two BSS allocations on the 2×4 and 3×4 grids?** With rook neighbors and an even number of clusters, the only ways to treat half of them with no two treated clusters adjacent are the two checkerboard colorings.
+
+- **Question: Does BSS ever give the same allocation twice?** With only 2 to 6 allocations, a given allocation is repeated often. A backup slide shows that this limits randomization tests.
 
 <!-- Chapter 2 lines 353–440 and 600–606. Counts read from presentation loader; SRS counts checked against choose(N, floor(N/2)). -->
 :::
