@@ -48,6 +48,10 @@ scenario <- function(tab, grid, spill, rho, psi = 0.5) {
 }
 co_dep <- scenario(rank_tab, "2x4", CO, 0.01)
 co_ind <- scenario(rank_tab, "2x4", CO, 0)
+# Slide 17: SRS allocations (BSS excluded) with higher MSE than the worse BSS allocation.
+risk_alloc <- subset(all_alloc, grid == "2x4" & spill == CO & Psi == 0.5 & Rho == 0.01)
+n_srs_above <- sum(risk_alloc$MSE > co_dep$BSS_max)
+stopifnot(nrow(risk_alloc) == 70L, n_srs_above == 39L)
 co_high <- scenario(rank_tab, "2x4", CO, 0.01, 0.8)
 ci_dep <- scenario(rank_tab, "2x4", CI, 0.01)
 ci_ind <- scenario(rank_tab, "2x4", CI, 0)
@@ -721,29 +725,32 @@ $R$ is the number of replications for allocation $a$.
 <!-- Chapter 2 lines 657–668, 863 and 1175–1206. The 3×4 example also matches the saved corrected summaries. -->
 :::
 
-## Under spatial dependence, BSS avoids the worst error allocations in the 2×4 grid {#with-dependence-bss-avoided-the-largest-errors-on-the-2x4-grid data-menu-title="Largest errors" data-footer-part="Part I - Simulation Results"}
+## Under spatial dependence, BSS avoids the largest-error allocations in the 2×4 grid {#with-dependence-bss-avoided-the-largest-errors-on-the-2x4-grid data-menu-title="Largest errors" data-footer-part="Part I - Simulation Results"}
 
 <img class="fig-full" src="../figures/standalone_risk_dependence.png" alt="Assignment errors under control-only spillover with spatial dependence" style="max-height: 640px;">
 
-<p class="fig-note">2×4 grid, controls-only spillover, ψ = `r co_dep$Psi`, ρ = `r co_dep$Rho`. Each point is one assignment. The horizontal axis uses a square-root scale.</p>
+<p class="fig-note">2×4 grid, control-only spillover, ψ = `r co_dep$Psi`, ρ = `r co_dep$Rho`. Each point is one assignment. The horizontal axis uses a square-root scale.</p>
 
-::: {.cards .two}
-::: {.card}
-<span class="big-stat">`r f2(co_dep$SRS_max)`</span><br/>Worst SRS assignment MSE
-:::
-::: {.card .navy}
-<span class="big-stat">`r f2(co_dep$BSS_max)`</span><br/>Worst BSS assignment MSE
-:::
+::: {.card .navy style="text-align: center; font-size: 1.15em;"}
+Worst assignment MSE: <strong>`r f2(co_dep$BSS_max)`</strong> (BSS), <strong>`r f2(co_dep$SRS_max)`</strong> (SRS)
 :::
 
 ::: {.notes}
 [1.25 min | running 16]
 
-- Now look at individual assignments in the spatial dependence example on the two-by-four grid. Each point is an assignment eligible under SRS. The horizontal axis is its mean squared error on a square-root scale. The vertical displacement only helps separate points that would otherwise overlap. Blue shows assignments with at least one unexposed control. Gray shows the assignments without that contrast. The dashed line is the SRS mean and the diamonds mark the two BSS assignments.
+- This slide shows every allocation eligible under SRS on the 2×4 grid, with control-only spillover, spatial dependence and ψ = `r co_dep$Psi`. Each point is one allocation, placed by its mean squared error, and the dashed line is the SRS mean. The two diamonds are the BSS allocations, and both fall to the left of that mean.
 
-- The far-right SRS point gives the first card. Its MSE is `r f2(co_dep$SRS_max)`, compared with `r f2(co_dep$BSS_max)` for the worse BSS assignment. The point is blue. An unexposed control gives useful exposure variation, but an assignment with that variation can still estimate the treatment effect poorly. The cards show the extreme outcomes; the means alone do not show this difference.
+- With SRS, a trial could draw any of these points. `r n_srs_above` of the `r n24` have a higher error than the worse BSS allocation, and the worst is `r f2(co_dep$SRS_max)`, about `r round(co_dep$SRS_max / co_dep$BSS_max)` times larger.
 
-- This comparison pertains to generating rho equal to `r co_dep$Rho`. Without spatial dependence, a checkerboard was one of the largest-error SRS assignments. That is why the scenario matters when we describe an assignment rule as controlling the upper end of the error distribution.
+- This pattern depends on spatial dependence. Without it, a checkerboard was among the largest-error SRS allocations.
+
+-----
+
+- **Question: Isn't comparing the two maximums unfair, since SRS has more allocations?** Yes, a maximum over 70 allocations tends to be larger than one over 2. That is why the notes also count how many SRS allocations exceed the worse BSS allocation (`r n_srs_above` of `r n24`).
+
+- **Question: Why are the largest errors on allocations with an unexposed control?** I have not traced the two largest allocations individually; the saved per-allocation file would show their patterns.
+
+- **Note: ρ.** The result is for ρ = `r co_dep$Rho` on the generating scale (about 0.5 fitted). The no-dependence case is on the control-only results slide, where BSS has the higher mean.
 
 <!-- Chapter 2 lines 690–754; saved assignment ranks. -->
 :::
