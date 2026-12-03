@@ -865,7 +865,7 @@ Potential block stratified sampling allocation across the NC map of judicial dis
 
 - Under spatial dependence, BSS had lower average error on all three grids.
 - In the 2×4 grid, BSS avoided the largest single-allocation errors. Worst MSE at ψ = `r co_dep$Psi`, generating ρ = `r co_dep$Rho`: `r f2(co_dep$SRS_max)` SRS, `r f2(co_dep$BSS_max)` BSS.
-- At ψ = `r co_high$Psi`, the means were nearly equal on the rectangular grids.
+- At ψ = `r co_high$Psi`, the means were nearly equal on the 2×4 and 3×4 grids.
 - Without spatial dependence, the comparison varied by grid.
 :::
 
@@ -888,9 +888,9 @@ Potential block stratified sampling allocation across the NC map of judicial dis
 ::: {.notes}
 [1 min | running 19.25]
 
-- The main consideration for choosing an assignment rule is how spillover is expected to propagate. When it reaches control clusters only and outcomes are spatially dependent, BSS had lower average error on all three grids, and on the 2×4 grid it avoided the largest single-allocation errors: the worst MSE was `r f2(co_dep$SRS_max)` for SRS and `r f2(co_dep$BSS_max)` for BSS. At the largest spillover effect, the means were nearly equal on the rectangular grids.
+- The main consideration for choosing an assignment rule is how spillover is expected to propagate. When it reaches control clusters only and outcomes are spatially dependent, BSS had lower average error on all three grids, and on the 2×4 grid it avoided the largest single-allocation errors: the worst MSE was `r f2(co_dep$SRS_max)` for SRS and `r f2(co_dep$BSS_max)` for BSS. At the largest spillover effect, the means were nearly equal on the 2×4 and 3×4 grids.
 
-- When spillover reaches both arms, SRS had lower average error in all settings we considered, so SRS is well suited to that case.
+- When spillover reaches both arms, SRS had lower average error in all settings we considered, which makes SRS well suited to that case.
 
 - For the probation studies, if spillover mainly reaches controls, we would consider BSS within the divisions, particularly where shared courts and providers also make outcomes dependent. If a study also needs a spillover estimate, we would check that exposure varies among controls, since a checkerboard exposes every control.
 
