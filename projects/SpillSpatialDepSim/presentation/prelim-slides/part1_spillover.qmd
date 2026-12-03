@@ -832,15 +832,17 @@ Potential block stratified sampling allocation across the NC map of judicial dis
 ::: {.notes}
 [0.75 min | running 18.25]
 
-- Here we apply block stratified sampling to the proposed trauma-informed supervision trial. The intervention is a training program for probation officers who supervise specialty caseloads. Officers within an office work together, so we assign whole districts rather than individual officers.
+- Here we apply block stratified sampling to the proposed trauma-informed supervision trial. The intervention is a training program for probation officers who supervise specialty caseloads. Officers within an office work together, and we therefore assign whole districts rather than individual officers.
 
-- The `r n_districts` judicial districts are grouped into `r n_divisions` divisions, outlined in gold, and the divisions serve as the strata. Navy districts are intervention and light blue districts are control. The map shows one possible block stratified allocation within the divisions.
+- The `r n_districts` judicial districts are grouped into `r n_divisions` divisions, outlined in gold, and the divisions serve as the strata, meaning the assignment is made within each division and each division has both intervention and control districts. Navy districts are intervention and light blue districts are control. The map shows one possible block stratified allocation within the divisions.
 
 - Unlike the grids, this map is irregular, so some districts in the same arm still share a border. The allocation limits those shared borders where possible, and it is a candidate pattern for discussing feasibility rather than a result.
 
 -----
 
 - **Question: Why stratify by division?** It keeps treated districts spread across the state, so the intervention effect is not confounded with a region.
+
+- **Question: How many same-arm districts border each other on this map?** Of the 72 pairs of districts that share a border, 10 pairs are both intervention districts and 14 pairs are both control districts in this illustrated allocation. The count treats district 19A and 19B as separate units and uses the 2023 Census county boundaries (presentation/tools/nc_district_adjacency.R).
 
 - **Question: Do the borders on this map capture the contacts that matter?** Possibly not. If a provider serves districts on both sides of a boundary, or officers share a court across divisions, the contact structure differs from the map. We would check the assignment against those relationships before choosing districts.
 
