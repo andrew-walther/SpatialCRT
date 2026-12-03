@@ -42,13 +42,13 @@ save_slide_plot <- function(plot, name, width, height) {
 
 # Neighbor definitions and exposure patterns ----
 neighbours <- expand.grid(column = -2:2, row = -2:2,
-                          panel = c("Rook (edge)", "Queen (edge & vertex)", "Distance-based (N-clusters)"))
+                          panel = c("Rook (edge)", "Queen (edge & vertex)", "Distance-based (fixed radius)"))
 neighbours$panel <- factor(neighbours$panel, levels = unique(neighbours$panel))
 x <- abs(neighbours$column)
 y <- abs(neighbours$row)
 adjacent <- (neighbours$panel == "Rook (edge)" & x + y == 1) |
   (neighbours$panel == "Queen (edge & vertex)" & pmax(x, y) == 1) |
-  (neighbours$panel == "Distance-based (N-clusters)" & x^2 + y^2 <= 4)
+  (neighbours$panel == "Distance-based (fixed radius)" & x^2 + y^2 <= 4)
 neighbours$type <- factor(ifelse(x + y == 0, "Reference", ifelse(adjacent, "Neighbor", "Other cluster")),
                           levels = c("Reference", "Neighbor", "Other cluster"))
 nb_plot <- ggplot(neighbours, aes(column, row, fill = type)) +
