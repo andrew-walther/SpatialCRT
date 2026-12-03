@@ -452,7 +452,7 @@ The number of allocations is $\binom{N}{\lfloor N/2 \rfloor}$ for $N$ clusters. 
 :::
 
 ::: {.notes}
-[1 min | running 10]
+[1.25 min | running 10.25]
 
 - The figure shows one example of each rule on each grid. Block stratified sampling, on the left, gives a checkerboard: treatment and control alternate across every shared edge. The name refers to blocking treated and control clusters together in this pattern. The random draw on the right happens to put several treated clusters next to each other. Simple random sampling can also produce a checkerboard, but only as one of many allocations.
 
@@ -508,7 +508,7 @@ $w_{ij}$ weights neighbor $j$'s outcome for cluster $i$. In the fitted model, $w
 :::
 
 ::: {.notes}
-[1.25 min | running 11.25]
+[1.25 min | running 11.5]
 
 - This is the spatial autoregressive, or SAR, model we use to generate outcomes and, with row-standardized weights, to analyze them. α is the intercept. The indicator x marks whether a cluster is treated, and β is the intervention effect, the quantity we want to estimate. The indicator z marks exposure to spillover, meaning the cluster has at least one treated neighbor under the mechanism in use, and ψ is the added effect for an exposed cluster.
 
@@ -619,7 +619,7 @@ $R$ is the number of replications for allocation $a$.
 ::::
 
 ::: {.notes}
-[1 min | running 12.25]
+[1 min | running 12.5]
 
 - This flowchart follows the simulation setup. We start by choosing a scenario, which includes the grid dimension, spillover mechanism, spillover effect, and spatial dependence value. We also enumerate the possible treatment allocations for both sampling designs.
 
@@ -652,7 +652,7 @@ $R$ is the number of replications for allocation $a$.
 <p class="fig-note">Without spatial dependence, `r sum(!i7_exposed)` of `r n24` assignments leave a control unexposed (MSE up to `r f3(i7_some_unexposed[2])`). The other `r sum(i7_exposed)`, including both BSS assignments, have MSE `r paste(f2(i7_all_exposed), collapse = "–")`.</p>
 
 ::: {.notes}
-[1.25 min | running 13.5]
+[1.25 min | running 13.75]
 
 - Here we present results for the 2×4 grid when spillover reaches control clusters only. The horizontal axis is the spillover effect ψ, and the vertical axis is the mean squared error of the estimated treatment effect. Each box shows the spread across SRS allocations, the navy diamond is the BSS mean and the cross is the SRS mean. The two panels use different vertical scales.
 
@@ -682,7 +682,7 @@ $R$ is the number of replications for allocation $a$.
 
 
 ::: {.notes}
-[1.25 min | running 14.75]
+[1.25 min | running 15]
 
 - This is the same 2×4 grid, and spillover now reaches both arms. The BSS means are the same as on the previous slide, because a checkerboard has the same exposure pattern under either mechanism. The SRS mean is lower than the BSS mean in both panels, and the same pattern holds across the spillover settings on this grid and on the two larger grids.
 
@@ -715,7 +715,7 @@ $R$ is the number of replications for allocation $a$.
 <p class="fig-note">2×4 grid. Exposure (z) is shown under control-only spillover. On the 3×3 grid, one of the six BSS assignments exposes every control and the other five leave one control unexposed.</p>
 
 ::: {.notes}
-[1 min | running 15.75]
+[1 min | running 16]
 
 - Consider the figure on the left. Every control borders a treated cluster and no two treated clusters share an edge. Under either spillover mechanism every control is therefore exposed, and z equals one minus x. The model can then estimate only the combined coefficient β − ψ, not β and ψ separately.
 
@@ -731,7 +731,7 @@ $R$ is the number of replications for allocation $a$.
 
 - **Question: Why not add an unexposed control to the BSS design?** On 3×3 that already happens in five of the six allocations. On the 2×4 and 3×4 grids the only allocations with no adjacent treated pair are the two checkerboards, and leaving a control unexposed there would require some treated clusters to share an edge. Whether such a design performs better is the open design question in the guidance slide.
 
-- **Question: With spatial dependence the checkerboard is still collinear, so why does BSS have the lower mean error?** The checkerboard still gives z = 1 − x. On the 2×4 grid at ψ = `r co_dep$Psi` with control-only spillover, the BSS mean bias is `r sub("^-", "−", f3(sum_dep$BSS_bias))` and the SRS mean bias is `r sub("^-", "−", f3(sum_dep$SRS_bias))`, so BSS is not the less biased design. The difference is in the spread of errors across allocations: the standard deviation of MSE across allocations is `r f3(sum_dep$BSS_SD)` for the two BSS allocations and `r f3(sum_dep$SRS_SD)` for the 70 SRS allocations, and the SRS mean is raised by its large-error allocations. Without dependence the BSS bias is `r sub("^-", "−", f3(sum_ind$BSS_bias))`. Why dependence reduces the checkerboard bias has not been established.
+- **Question: With spatial dependence the checkerboard is still collinear, so why does BSS have the lower mean error?** The checkerboard still gives z = 1 − x. On the 2×4 grid at ψ = `r co_dep$Psi` with control-only spillover, the BSS mean bias is `r sub("^-", "−", f3(sum_dep$BSS_bias))` and the SRS mean bias is `r sub("^-", "−", f3(sum_dep$SRS_bias))`, which means BSS is not the less biased design. The difference is in the spread of errors across allocations: the standard deviation of MSE across allocations is `r f3(sum_dep$BSS_SD)` for the two BSS allocations and `r f3(sum_dep$SRS_SD)` for the 70 SRS allocations, and the SRS mean is raised by its large-error allocations. Without dependence the BSS bias is `r sub("^-", "−", f3(sum_ind$BSS_bias))`. Why dependence reduces the checkerboard bias has not been established.
 
 <!-- Chapter 2 lines 657–668, 863 and 1175–1206. The 3×4 example also matches the saved corrected summaries. -->
 :::
@@ -747,7 +747,7 @@ Worst assignment MSE: <strong>`r f2(co_dep$BSS_max)`</strong> (BSS), <strong>`r 
 :::
 
 ::: {.notes}
-[0.75 min | running 16.5]
+[0.75 min | running 16.75]
 
 - This slide shows every allocation eligible under SRS on the 2×4 grid, with control-only spillover, spatial dependence and ψ = `r co_dep$Psi`. Each point is one allocation, placed by its mean squared error, and the dashed line is the SRS mean. The two diamonds are the BSS allocations, and both fall to the left of that mean.
 
@@ -777,11 +777,11 @@ Worst assignment MSE: <strong>`r f2(co_dep$BSS_max)`</strong> (BSS), <strong>`r 
 :::
 
 ::: {.notes}
-[1 min | running 17.5]
+[1.75 min | running 18.5]
 
 - The earlier slides compared averages. This plot compares the BSS mean with the individual SRS allocations. The horizontal axis is the percentage of SRS allocations with an error higher than the BSS mean, and there is one point for each spillover effect value on each grid, with the two dependence settings in separate rows. The dashed line at 50 percent marks where the BSS mean equals the median SRS error.
 
-- Under control-only spillover with spatial dependence, the percentages run from `r sprintf('%.0f', co_dep_rank[1])` to `r sprintf('%.0f', co_dep_rank[2])`, so the BSS mean sits in the middle of the SRS errors. BSS reaches that level while avoiding the largest-error allocations, and it has a lower mean error than SRS in these settings. In the row without spatial dependence the percentages run from `r sprintf('%.0f', co_ind_rank[1])` to `r sprintf('%.0f', co_ind_rank[2])`. At ψ = `r co_ind$Psi` the SRS mean is lower than the BSS mean on the 2×4 grid (`r f3(co_ind$SRS_mean)` against `r f3(co_ind$BSS_mean)`) and on the 3×4 grid (`r f3(co34$SRS_mean)` against `r f3(co34$BSS_mean)`), and the BSS mean is lower on the 3×3 grid (`r f3(co33$BSS_mean)` against `r f3(co33$SRS_mean)`).
+- Under control-only spillover with spatial dependence, the percentages run from `r sprintf('%.0f', co_dep_rank[1])` to `r sprintf('%.0f', co_dep_rank[2])`, which puts the BSS mean in the middle of the SRS errors. BSS reaches that level while avoiding the largest-error allocations, and it has a lower mean error than SRS in these settings. In the row without spatial dependence the percentages run from `r sprintf('%.0f', co_ind_rank[1])` to `r sprintf('%.0f', co_ind_rank[2])`. At ψ = `r co_ind$Psi` the SRS mean is lower than the BSS mean on the 2×4 grid (`r f3(co_ind$SRS_mean)` against `r f3(co_ind$BSS_mean)`) and on the 3×4 grid (`r f3(co34$SRS_mean)` against `r f3(co34$BSS_mean)`), and the BSS mean is lower on the 3×3 grid (`r f3(co33$BSS_mean)` against `r f3(co33$SRS_mean)`).
 
 - Under both-arms spillover, SRS has the lower mean error, and the percentages stay below `r sprintf('%.0f', ceiling(ci_rank_max / 10) * 10)`. When spillover is expected to reach both arms, simple random sampling is the better choice, and BSS is better suited to control-only spillover when outcomes are spatially dependent.
 
@@ -791,7 +791,7 @@ Worst assignment MSE: <strong>`r f2(co_dep$BSS_max)`</strong> (BSS), <strong>`r 
 
 - **Question: Does the share change with ψ?** On the 3×4 grid it falls from 56% to 40% as ψ rises, so the BSS mean moves above the SRS median at the largest spillover effect. On 2×4 and 3×3 it stays at 57–60%.
 
-- **Note: mean and median.** On the 3×4 grid without spatial dependence, `r sprintf('%.0f', co34$pct_SRS_worse)`% of SRS allocations have higher error than the BSS mean of `r f3(co34$BSS_mean)`, which puts the BSS mean below the SRS median, while the SRS mean of `r f3(co34$SRS_mean)` is lower than the BSS mean. The SRS mean lies below the SRS median in that setting, so the two comparisons can point in different directions.
+- **Note: mean and median.** On the 3×4 grid without spatial dependence, `r sprintf('%.0f', co34$pct_SRS_worse)`% of SRS allocations have higher error than the BSS mean of `r f3(co34$BSS_mean)`, which puts the BSS mean below the SRS median, while the SRS mean of `r f3(co34$SRS_mean)` is lower than the BSS mean. The SRS mean lies below the SRS median in that setting, and the two comparisons can point in different directions.
 
 - **Note: other grids.** With spatial dependence and control-only spillover at ψ = `r co_dep$Psi`, BSS also avoided the largest errors on the other two grids: worst MSE `r f2(co33_dep$BSS_max)` for BSS against `r f2(co33_dep$SRS_max)` for SRS on 3×3, and `r f2(co34_dep$BSS_max)` against `r f2(co34_dep$SRS_max)` on 3×4.
 
@@ -830,7 +830,7 @@ Potential block stratified sampling allocation across the NC map of judicial dis
 :::
 
 ::: {.notes}
-[0.75 min | running 18.25]
+[1 min | running 19.5]
 
 - Here we apply block stratified sampling to the proposed trauma-informed supervision trial. The intervention is a training program for probation officers who supervise specialty caseloads. Officers within an office work together, and we therefore assign whole districts rather than individual officers.
 
@@ -886,7 +886,7 @@ Potential block stratified sampling allocation across the NC map of judicial dis
 :::
 
 ::: {.notes}
-[1 min | running 19.25]
+[1 min | running 20.5]
 
 - The main consideration for choosing an assignment rule is how spillover is expected to propagate. When it reaches control clusters only and outcomes are spatially dependent, BSS had lower average error on all three grids, and on the 2×4 grid it avoided the largest single-allocation errors: the worst MSE was `r f2(co_dep$SRS_max)` for SRS and `r f2(co_dep$BSS_max)` for BSS. At the largest spillover effect, the means were nearly equal on the 2×4 and 3×4 grids.
 
@@ -929,7 +929,7 @@ Potential block stratified sampling allocation across the NC map of judicial dis
 :::
 
 ::: {.notes}
-[1 min | running 20.25]
+[1 min | running 21.5]
 
 - A few limitations apply to these simulations. They cover small regular grids, with one neighbor structure for both spillover and spatial dependence and a binary exposure indicator. With binary exposure, once one neighbor is treated, a second treated neighbor adds nothing, but a real intervention might spread more strongly when several nearby districts are treated, or more weakly over longer distances. Spillover and spatial dependence were varied over a limited set of values, and checkerboards expose every control cluster.
 
