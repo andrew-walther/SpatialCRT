@@ -817,11 +817,19 @@ Potential block stratified sampling allocation across the NC map of judicial dis
 ::: {.notes}
 [1.5 min | running 18.75]
 
-- This map applies block stratified sampling to the proposed trauma-informed supervision trial. The intervention is intensive training and follow-up for probation officers who supervise specialty caseloads. Randomizing individual officers is not feasible because of spillover within a county office, so the study assigns whole districts, and the choice between SRS and BSS affects how accurately we can estimate the intervention and spillover effects. The study assigns `r n_districts` judicial districts, and the `r n_divisions` judicial divisions, outlined in pale gold, serve as strata. Navy districts illustrate the intervention and light blue districts illustrate control. The map shows one potential block stratified allocation within the divisions.
+- Here we apply block stratified sampling to the proposed trauma-informed supervision trial. The intervention is a training program for probation officers who supervise specialty caseloads. Officers within an office work together, so we assign whole districts rather than individual officers.
 
-- On a regular grid, a checkerboard keeps every treated cluster apart from the others. The district map is irregular, so some districts in the same arm still share a border, and same-arm districts cannot be perfectly isolated from each other. The illustration places treatment and control to limit same-arm borders where possible. It is a candidate pattern for discussing feasibility, with no outcomes attached to it.
+- The `r n_districts` judicial districts are grouped into `r n_divisions` divisions, outlined in gold, and the divisions serve as the strata. Navy districts are intervention and light blue districts are control. The map shows one possible block stratified allocation within the divisions.
 
-- In a real trial we would ask whether the borders on this map capture the contacts that matter. If a provider serves districts on both sides of a boundary, or officers share a court across divisions, the contact graph may differ from the map. We can use those relationships to check the proposed assignment rule before choosing which districts receive treatment. Judicial divisions are administrative units, and the randomization has to respect how supervision is organized, so we would first discuss which patterns the agency could implement.
+- Unlike the grids, this map is irregular, so some districts in the same arm still share a border. The allocation limits those shared borders where possible, and it is a candidate pattern for discussing feasibility rather than a result.
+
+-----
+
+- **Question: Why stratify by division?** It keeps treated districts spread across the state, so the intervention effect is not confounded with a region.
+
+- **Question: Do the borders on this map capture the contacts that matter?** Possibly not. If a provider serves districts on both sides of a boundary, or officers share a court across divisions, the contact structure differs from the map. We would check the assignment against those relationships before choosing districts.
+
+- **Note: district count.** There are 31 units: districts 1 to 30, with district 19 split into 19A and 19B on the map.
 
 <!-- Source: Chapter 2 lines 922–1065. -->
 :::
