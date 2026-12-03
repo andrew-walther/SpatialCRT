@@ -221,4 +221,10 @@ def main():
 
 
 if __name__ == "__main__":
+    import sys
+    # Since 2026-12-03 the prelim part deck is edited directly (speaker-note rewrite); rerunning
+    # this script would overwrite those edits, so it needs --force.
+    if "--force" not in sys.argv:
+        sys.exit("Refusing to overwrite %s: it is now edited by hand. Pass --force to regenerate it "
+                 "from the standalone deck." % OUT)
     main()
