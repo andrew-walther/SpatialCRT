@@ -528,7 +528,7 @@ $w_{ij}$ weights neighbor $j$'s outcome for cluster $i$. In the fitted model, $w
 ::: {.sim-node}
 <h3>Choose a scenario</h3>
 
-Grid, spillover regime, $\psi$ and $\rho$
+Grid, spillover mechanism, $\psi$ and $\rho$
 :::
 
 <div class="sim-arrow" aria-hidden="true">→</div>
@@ -620,7 +620,7 @@ $R$ is the number of replications for allocation $a$.
 
 - For each allocation, we run replications that generate outcomes from the spatial lag model, fit the model to the obtained outcomes and record the estimated treatment effect. We then compute the bias, variance, and mean squared error for each allocation over the specified replications.
 
-- The values in the cards are the ones we vary or fix: ψ from 0.5 to 0.8, ρ of 0 or 0.01, and 50 replications per allocation on the 2×4 and 3×3 grids. The 3×4 grid has 924 allocations, so we used 10 there to limit compute time. Last, we average the allocation-level errors over all balanced allocations for SRS and over the allowed subset for BSS.
+- The values in the cards are the ones we vary or fix: ψ from 0.5 to 0.8, ρ of 0 or 0.01, and 50 replications per allocation on the 2×4 and 3×3 grids. The 3×4 grid has 924 allocations, and we used 10 there to limit compute time. Last, we average the allocation-level errors over all balanced allocations for SRS and over the allowed subset for BSS.
 
 -----
 
@@ -630,7 +630,7 @@ $R$ is the number of replications for allocation $a$.
 
 - **Question: Why only 10 replications on the 3×4 grid?** There are 924 allocations, each needing its own replications and model fits, so 10 per allocation keeps compute manageable. Each allocation's MSE is noisier, but the SRS and BSS averages are taken over many allocations.
 
-- **Question: Why MSE as the criterion?** It combines bias and variance (MSE = bias² + variance), so it penalizes both the collinearity bias under control-only spillover and the allocation-to-allocation spread.
+- **Question: Why MSE as the criterion?** The average of the per-allocation MSE equals the average squared bias plus the average variance, and it counts both the collinearity bias under control-only spillover and the variance. The backup slide on 2×4 results shows both.
 
 <!-- Chapter 2 lines 580–723; saved grid settings and loader; error SD from code/UnifiedSpatialSim/02_simulation_core.R. -->
 :::
