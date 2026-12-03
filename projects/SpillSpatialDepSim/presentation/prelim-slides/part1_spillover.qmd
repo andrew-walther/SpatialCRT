@@ -483,7 +483,7 @@ $$
 ::: {.card}
 <h3>Intervention effect</h3>
 
-$\beta$ is the treatment effect and the estimand of interest. $x_i = 1$ if cluster $i$ is treated.
+$\beta$ is the treatment effect, the effect we want to estimate. $x_i = 1$ if cluster $i$ is treated.
 :::
 ::: {.card .navy}
 <h3>Spillover effect</h3>
@@ -505,11 +505,11 @@ $w_{ij}$ weights neighbor $j$'s outcome for cluster $i$. In the fitted model, $w
 ::: {.notes}
 [1.25 min | running 11.25]
 
-- This is the model we use to generate and to analyze the outcomes. α is the intercept. The indicator x marks whether a cluster is treated, and β is the intervention effect, the quantity we want to estimate. The indicator z marks exposure to spillover, meaning the cluster has at least one treated neighbor under the mechanism in use, and ψ is the added effect for an exposed cluster.
+- This is the spatial autoregressive, or SAR, model we use to generate outcomes and, with row-standardized weights, to analyze them. α is the intercept. The indicator x marks whether a cluster is treated, and β is the intervention effect, the quantity we want to estimate. The indicator z marks exposure to spillover, meaning the cluster has at least one treated neighbor under the mechanism in use, and ψ is the added effect for an exposed cluster.
 
-- The ρ term links a cluster's outcome to its neighbors' outcomes. In the fitted model the weight is one over the number of rook neighbors for each neighbor of the cluster and zero otherwise, which means ρ multiplies the average outcome among a cluster's rook neighbors. A change spreads through the map, since each neighbor's outcome depends on its own neighbors. The errors are independent and normal with mean zero and variance σ².
+- The ρ term links a cluster's outcome to its neighbors' outcomes. In the fitted model the weight is one over the number of rook neighbors for each neighbor of the cluster and zero otherwise, which means ρ multiplies the average outcome among a cluster's rook neighbors. A change in one cluster's outcome spreads to its neighbors, and from them onward. The errors are independent and normal with mean zero and variance σ².
 
-- The key issue for the assignment comparison is whether x and z carry different information. If one can be written in terms of the other and the intercept, the model cannot separate β from ψ.
+- If z can be written in terms of x and the intercept, the model cannot separate β from ψ. The assignment rule determines whether that happens.
 
 -----
 
@@ -517,7 +517,7 @@ $w_{ij}$ weights neighbor $j$'s outcome for cluster $i$. In the fitted model, $w
 
 - **Question: Is β the total effect of treating a cluster?** No. β and ψ are structural coefficients. With ρ not equal to 0, a change in one cluster's treatment spreads through the weights, so the marginal effect depends on β, ψ, ρ and the weights together. The simulations evaluate how well each design recovers β.
 
-- **Question: Did the different weight scales produce the BSS advantage?** A small exploratory rerun with matching weights showed no BSS advantage in that setting, and it did not reproduce the stored BSS error, so it does not establish how much the weights explain. A fuller check is planned after the prelim.
+- **Question: Did the different weight scales produce the BSS advantage?** A small exploratory rerun with matching weights, at one spillover size, showed no BSS advantage in that setting. It did not reproduce the stored BSS error even with the original binary weights, which means it does not establish how much the weights explain. A fuller check is planned after the prelim.
 
 :::
 
