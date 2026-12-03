@@ -384,9 +384,9 @@ Randomly choose among balanced allocations in which no treated cluster borders a
 
 - Before we can define exposure, we have to decide which clusters count as neighbors. In each panel the navy cluster is the reference, and the amber clusters are its neighbors under that panel's rule.
 
-- Rook neighbors share an edge with the reference cluster. Queen neighbors also include clusters that touch only at a corner. Distance-based neighbors are all clusters whose centers fall within a set radius, so they can include clusters that share neither an edge nor a corner.
+- Rook neighbors share an edge with the reference cluster. Queen neighbors also include clusters that touch only at a corner. Distance-based neighbors are all clusters whose centers fall within a set radius, which means they can include clusters that share neither an edge nor a corner.
 
-- All of the grid simulations in Part I use rook neighbors. A treated cluster directly exposes a control through a shared edge, and the same rook neighbors determine which outcomes enter a cluster's spatial lag, which makes exposures easy to count on a grid. In a real trial, the neighbor definition would have to reflect how officers, courts and providers actually interact. Part II uses queen neighbors.
+- All of the grid simulations in Part I use rook neighbors. A treated cluster directly exposes a control through a shared edge, which makes exposures easy to count on a grid, and the same rook neighbors determine which outcomes enter the model's neighbor-outcome term. In a real trial, the neighbor definition would have to reflect how officers, courts and providers actually interact. Part II uses queen neighbors.
 
 -----
 
