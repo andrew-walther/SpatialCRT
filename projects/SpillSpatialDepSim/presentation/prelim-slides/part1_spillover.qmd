@@ -653,7 +653,7 @@ $R$ is the number of replications for allocation $a$.
 
 - In the left panel, with spatial dependence, the BSS mean is below the SRS mean at each ψ except the largest, where they nearly meet. At ψ = `r co_dep$Psi`, the MSEs are `r f3(co_dep$BSS_mean)` for BSS and `r f3(co_dep$SRS_mean)` for SRS. The right panel has no spatial dependence, and there the SRS mean is lower, `r f3(co_ind$SRS_mean)` against `r f3(co_ind$BSS_mean)`.
 
-- We can explain the right panel by splitting the `r n24` allocations. `r sum(!i7_exposed)` leave at least one control unexposed, and their errors are close to zero. The other `r sum(i7_exposed)` expose every control and have MSE between `r f2(i7_all_exposed[1])` and `r f2(i7_all_exposed[2])`. Both BSS allocations are in that second group, and the next slides use their exposure pattern to explain why.
+- We can explain the right panel by splitting the `r n24` allocations. `r sum(!i7_exposed)` leave at least one control unexposed, and their errors are close to zero. The other `r sum(i7_exposed)` expose every control and have MSE between `r f2(i7_all_exposed[1])` and `r f2(i7_all_exposed[2])`. Both BSS allocations are in that second group, and the checkerboard exposure slide shows why that pattern raises their error without spatial dependence.
 
 -----
 
