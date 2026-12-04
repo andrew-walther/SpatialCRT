@@ -123,6 +123,11 @@ stopifnot(all(nc_both$Year %in% y_order),
           identical(reach_names, sub("2x2", "2×2", sub(" Regions$| [(]graph adaptation[)]$", "",
                                                         reach_source_names))))
 
+# How rho spreads a change between neighbors (tools/rho_spread.R, 10 x 10 queen grid).
+rho_tab <- read.csv("../data/rho_spread.csv")
+stopifnot(nrow(rho_tab) == 4L, identical(rho_tab$rho, c(0, 0.01, 0.2, 0.5)), all(is.finite(as.matrix(rho_tab))))
+f3 <- function(x) sprintf("%.3f", x)
+
 translation <- read.csv(file.path(ext_dir, "a3_translation_m_icc.csv"))
 translation <- subset(translation, Rho == .5 & Kappa == .8 & d == .3 & ICC == .05 &
                         Design_ID %in% c(8L, 9L) & m %in% c(10L, 25L, 50L) &
@@ -359,7 +364,7 @@ $$
 
 - Beta is the effect of a cluster's treatment before the outcomes spread between neighbors and it is the quantity of interest in the model. Psi scales exposure to treated neighbors, and rho is the spatial dependence parameter.
 
-- We define rho with row-standardized weights, and the values we consider range from 0, which is independence, through 0.01, which is weak dependence, to 0.5, which is strong dependence.
+- We define rho with row-standardized weights and consider values from 0 as independence up to 0.5 which represents strong dependence.
 
 - Tau is the change in a cluster's outcome from the lowest to the highest incidence, before the outcomes spread between neighbors. In the grid simulations, tau is specified as one, and we also varied it from 0 to 2 in sensitivity analyses. In the case study, we assume incidence is not associated with the education outcome, and therefore tau is zero, such that incidence only guides treatment assignments.
 
@@ -954,6 +959,25 @@ $$d=\beta\sqrt{\operatorname{ICC}+(1-\operatorname{ICC})/m}$$
 - Use for estimator sensitivity. The Bayesian CAR mismatch lost saturation's advantage at stronger dependence.
 
 <!-- car -->
+:::
+
+## Backup &middot; How $\rho$ spreads outcomes between neighboring clusters {.backup-slide data-menu-title="B: Spatial dependence" data-footer-part="Backup - Part II"}
+
+<table class="deck" style="margin: 0.8em auto 0; font-size: 0.95em;">
+<thead><tr><th style="text-align:center">$\rho$</th><th>Own outcome</th><th>Each queen neighbor</th><th>All clusters combined</th><th>Correlation of adjacent outcomes</th></tr></thead>
+<tbody>
+<tr><td style="text-align:center">`r rho_tab$rho[1]`</td><td>`r f3(rho_tab$own[1])`</td><td>`r f3(rho_tab$neighbor[1])`</td><td>`r sprintf("%.2f", rho_tab$total[1])`</td><td>`r f3(rho_tab$nbr_cor[1])`</td></tr>
+<tr><td style="text-align:center">`r rho_tab$rho[2]`</td><td>`r f3(rho_tab$own[2])`</td><td>`r f3(rho_tab$neighbor[2])`</td><td>`r sprintf("%.2f", rho_tab$total[2])`</td><td>`r f3(rho_tab$nbr_cor[2])`</td></tr>
+<tr><td style="text-align:center">`r rho_tab$rho[3]`</td><td>`r f3(rho_tab$own[3])`</td><td>`r f3(rho_tab$neighbor[3])`</td><td>`r sprintf("%.2f", rho_tab$total[3])`</td><td>`r f3(rho_tab$nbr_cor[3])`</td></tr>
+<tr><td style="text-align:center">`r rho_tab$rho[4]`</td><td>`r f3(rho_tab$own[4])`</td><td>`r f3(rho_tab$neighbor[4])`</td><td>`r sprintf("%.2f", rho_tab$total[4])`</td><td>`r f3(rho_tab$nbr_cor[4])`</td></tr>
+</tbody>
+</table>
+<p class="fig-note" style="text-align:center;">Change in outcomes after spatial spread from a one-unit change in the error of one interior cluster, on the 10×10 grid with row-standardized queen weights. Correlation assumes independent noise.</p>
+
+<div class="callout-center" style="margin-top: 0.8em;">At $\rho = 0.01$, a change in one cluster barely reaches its neighbors (about `r f3(rho_tab$neighbor[2])` each). At $\rho = 0.5$, each queen neighbor rises by about `r sprintf("%.2f", rho_tab$neighbor[4])`, adjacent clusters have a correlation of about `r sprintf("%.2f", rho_tab$nbr_cor[4])`, and the change summed across the grid is about double.</div>
+
+::: {.notes}
+- **Question: How does $\rho$ spread outcomes between neighboring clusters, and how strong is $\rho = 0.5$?** The spatial multiplier $(\mathbf I-\rho\mathbf W)^{-1}$ passes a change in one cluster to its neighbors, and from them onward. With row-standardized queen weights on the 10×10 grid, $\rho = 0.01$ leaves neighboring outcomes essentially uncorrelated (`r f3(rho_tab$nbr_cor[2])`). $\rho = 0.5$ gives a correlation of about `r sprintf("%.2f", rho_tab$nbr_cor[4])` between adjacent clusters and roughly doubles the total effect of any change across the grid. In the grid simulations, moving $\rho$ from 0 to 0.5 changed no design's MSE by more than 0.020 under queen neighbors.
 :::
 
 ## Backup &middot; Other forms of spillover {.backup-slide data-menu-title="B: Exposure forms" data-footer-part="Backup - Part II"}
