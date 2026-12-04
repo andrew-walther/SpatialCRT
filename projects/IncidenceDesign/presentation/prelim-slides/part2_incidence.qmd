@@ -324,7 +324,7 @@ Spatial CRT - Incidence
 - **Question: Do the results depend on rook versus queen neighbors?** Queen is the primary definition and rook is a sensitivity analysis. Under rook neighbors, Checkerboard ties treatment to exposure and identifies β minus ψ instead of the two separately (see the Rook Checkerboard backup).
 :::
 
-## The spatial autoregressive (SAR) model generates outcomes and estimates the treatment effect {data-menu-title="Outcome model" data-footer-part="Part II - Methods"}
+## The spatial autoregressive model generates outcomes and estimates the treatment effect {data-menu-title="Outcome model" data-footer-part="Part II - Methods"}
 
 <div style="margin-top:0.1em;text-align:center;font-size:0.90em">
 
@@ -359,9 +359,9 @@ $$
 
 - Beta is the effect of a cluster's treatment before the outcomes spread between neighbors and it is the quantity of interest in the model. Psi scales exposure to treated neighbors, and rho is the spatial dependence parameter.
 
-- We define rho with row-standardized weights, and the values we consider range from 0, which is independence, to 0.5, which is strong dependence.
+- We define rho with row-standardized weights, and the values we consider range from 0, which is independence, through 0.01, which is weak dependence, to 0.5, which is strong dependence.
 
-- In the grid simulations, tau is specified as one, and we also varied it from 0 to 2 in sensitivity analyses. In the case study, we assume incidence is not associated with the education outcome, and therefore tau is zero, such that incidence only guides treatment assignments.
+- Tau is the change in a cluster's outcome from the lowest to the highest incidence, before the outcomes spread between neighbors. In the grid simulations, tau is specified as one, and we also varied it from 0 to 2 in sensitivity analyses. In the case study, we assume incidence is not associated with the education outcome, and therefore tau is zero, such that incidence only guides treatment assignments.
 
 -----
 
