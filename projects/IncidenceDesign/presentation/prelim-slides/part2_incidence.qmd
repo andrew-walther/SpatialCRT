@@ -412,13 +412,25 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 <div class="take-home">Simple random sampling (SRS) treats a random half of the clusters. A ratio to SRS below 1 means lower error.</div>
 
 ::: {.notes}
-[0.75 min | running 7.75]
+[1 min | running 8]
 
-- We simulate 25 assignments per incidence surface on ten grid surfaces. The grid comparisons pair 50 configuration-by-surface units. The allocation-risk work examines the error for individual fixed allocations. In North Carolina we sampled 100 assignments and initially simulated 100 outcomes per distinct randomized assignment. The refinement reused those assignments and ran at least 400 outcomes per randomized assignment or 1,000 for one-assignment designs.
+- We estimate beta by maximum likelihood in the spatial autoregressive lag model, and we judge each design on three criteria.
 
-- The adjusted t intervals generally cover more often than Wald intervals. On the grid, the difference is about a percentage point. N is the number of clusters and p is the number of fitted coefficients including rho; the factor square root of N over N minus p is the standard error correction.
+- The first is mean squared error or the averaged squared difference between the estimate and true beta across simulated trials. Lower is better.
 
-<!-- Chapter 3 lines 150–170 and interval comparison. -->
+- Next is coverage, the share of 95 percent intervals containing the true parameter value. We used t-based intervals with a standard error correction to meet the nominal coverage level.
+
+- We also consider the allocation risk. In practice, a trial draws only one assignment so we consider how large the estimation error can be for a particular allocation. For each assignment, we calculate the expected squared error and average the worst 10 percent of those across all sampled assignments.
+
+- In evaluation, we consider random sampling as a benchmark and report error ratios relative to SRS for the candidate designs.
+
+-----
+
+- **Question: Why a t interval instead of the Wald interval?** In the North Carolina simulations the Wald intervals covered only 0.926 to 0.936, and the corrected t intervals covered 0.941 to 0.949. On the grid, the t intervals covered 0.946 to 0.952 for every identifiable design. The correction multiplies the standard error by the square root of N over N minus p, where N is the number of clusters and p is the number of fitted coefficients.
+
+- **Question: How many assignments and outcomes were simulated?** On the grid, 25 assignments for each of 10 incidence surfaces, which gives 250 fits per scenario. In North Carolina, 100 sampled assignments, with 100 simulated outcomes per distinct randomized assignment at first. A refinement reused the assignments and extended the randomized designs to 400 outcomes each, keeping 1,000 for designs with a single assignment.
+
+- **Question: How reliable is the worst-decile estimate?** With 100 sampled assignments, each worst decile contains ten draws, and its membership was flagged as uncertain in all 112 refinement settings for designs with more than one possible assignment.
 :::
 
 ## Candidate designs and random sampling assign treated clusters differently {data-menu-title="Assignment designs" data-footer-part="Part II - Methods"}
@@ -428,7 +440,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 <div class="callout-center">Incidence-Guided Saturation Quadrants (guided saturation) assigns treatment shares of 80%, 60%, 40% and 20% from highest to lowest regional incidence. Saturation Quadrants uses the same shares in random order.</div>
 
 ::: {.notes}
-[0.5 min | running 8.25]
+[0.5 min | running 8.5]
 
 - High Incidence Focus chooses the highest incidence clusters. Balanced Quartiles balances incidence between arms. Checkerboard alternates, Isolation Buffer separates treated clusters, and two-by-two blocking treats half of each block.
 
@@ -453,7 +465,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 </table>
 
 ::: {.notes}
-[0.25 min | running 8.5]
+[0.25 min | running 8.75]
 
 - The grid lets us vary spillover, dependence and incidence before moving to the irregular map. I'll focus on a treatment effect of one residual standard deviation.
 
@@ -483,7 +495,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 :::
 
 ::: {.notes}
-[0.5 min | running 9]
+[0.5 min | running 9.25]
 
 - In the paired comparison under control only spillover, guided saturation reduced MSE by `r grid_reduction`. Mean MSE was `r sprintf('%.3f', grid_igs)` versus `r sprintf('%.3f', grid_srs[1])`. Staggering treatment shares across regions creates variation in exposure among controls.
 
@@ -501,7 +513,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 - Under control only spillover, the worst-decile error of guided saturation was `r sprintf('%.2f', tail$Worst10_Ratio_SRS[1])` times that of SRS across the extreme grid settings, $\rho = 0$ or $0.5$ and $\psi = 0.5$ or $0.8$.
 
 ::: {.notes}
-[0.5 min | running 9.5]
+[0.5 min | running 9.75]
 
 - A trial draws one assignment, so the spread across assignments matters as well as the average. The plot shows each design's error across its possible assignments, relative to the average SRS assignment.
 
@@ -525,7 +537,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 :::
 
 ::: {.notes}
-[0.25 min | running 9.75]
+[0.25 min | running 10]
 
 - Ashkan Habib applied the algorithm to North Carolina death certificates. It excludes institutional, external-cause, and cancer deaths. The count includes heart-failure deaths, which the algorithm treats as presumed SUD.
 
@@ -539,7 +551,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 <p class="fig-note">Adults aged 18–64, 2018–2021. A and C share the same scale.</p>
 
 ::: {.notes}
-[0.5 min | running 10.25]
+[0.5 min | running 10.5]
 
 - Pooled service-area rates range from `r sprintf('%.1f', college_rates[1])` to `r sprintf('%.1f', college_rates[2])` per 100,000. Yearly rates shift even when the geographic units stay fixed.
 
@@ -555,7 +567,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 <p class="fig-note">Example assignments on the 2018 service-area map. Blue indicates treatment.</p>
 
 ::: {.notes}
-[0.5 min | running 10.75]
+[0.5 min | running 11]
 
 - We formed the college adjacency graph and fixed the assignment rules before comparing results. Checkerboard uses greedy alternation on the irregular graph, and two-by-two blocking becomes spatial blocking. Guided saturation uses the same four predefined regions. We simulated education outcomes on each year’s map and fit the same treatment and spillover model for every design.
 
@@ -574,7 +586,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 - **Both arms.** Guided saturation, Balanced Quartiles and SRS had similar error. Checkerboard and Isolation Buffer had roughly three to four times the SRS error.
 
 ::: {.notes}
-[0.5 min | running 11.25]
+[0.5 min | running 11.5]
 
 - Across four years guided saturation lowered error by `r paste(nc_igs_drop, collapse = ' to ')` under control only spillover. Saturation Quadrants reduced error by `r nc_sq_drop` on average, which supports the role of varying saturation.
 
@@ -592,7 +604,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 - Worst-decile error relative to SRS’s own worst decile was `r sprintf('%.2f', tail$Worst10_Ratio_SRS[2])` in the refined settings ($\rho = 0$ and $0.5$, $\psi = 0.8$), which were simulated further to tighten the estimates.
 
 ::: {.notes}
-[0.5 min | running 11.75]
+[0.5 min | running 12]
 
 - The plot shows average error and the distribution across assignments. The ratios compare mean error in the worst tenth of the two designs' assignments.
 
@@ -612,7 +624,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 - At β = 1.5 under control only spillover, guided saturation needed `r ceiling(n80_co$N80_Tdf_Mean[n80_co$Design_ID == 8L])` colleges for 80% power and SRS needed `r ceiling(n80_co$N80_Tdf_Mean[n80_co$Design_ID == 9L])`.
 
 ::: {.notes}
-[0.5 min | running 12.25]
+[0.5 min | running 12.5]
 
 - At beta one under both-arms spillover, most designs need `r paste(range(ceiling(na.omit(n80_both$N80_Tdf_Mean))), collapse = ' to ')` colleges on average. Checkerboard and Isolation Buffer fall short with all 58.
 
@@ -640,7 +652,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 :::
 
 ::: {.notes}
-[0.5 min | running 12.75]
+[0.5 min | running 13]
 
 - With control only spillover, fewer participating colleges create exposure variation even under SRS. That reduces the gain from saturation.
 
@@ -677,7 +689,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 - High Incidence Focus uses a fixed assignment and relies on the outcome model.
 
 ::: {.notes}
-[1 min | running 13.75]
+[1 min | running 14]
 
 - The refined settings are the two NC settings with ρ = 0 and ρ = 0.5 at ψ = 0.8. We simulated them further to tighten the allocation-risk estimates.
 
@@ -713,7 +725,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 <p class="fig-note">The guidance largely held under conditional autoregressive (CAR) models, Bayesian spatial lag, and rook neighbors. A misspecified Bayesian CAR fit lost the saturation advantage.</p>
 
 ::: {.notes}
-[1 min | running 14.75]
+[1 min | running 15]
 
 - The main fit includes the true spillover term, so treatment estimates are biased if a model omits it. Historical incidence is treated as fixed, and no outcome data were available, so the education score is an intermediate endpoint. Cluster borders only approximate how the intervention propagates, and some candidate designs treat more or fewer colleges than others.
 
