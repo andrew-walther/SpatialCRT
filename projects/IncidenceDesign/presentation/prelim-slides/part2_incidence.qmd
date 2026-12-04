@@ -458,6 +458,8 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 
 - **Question: Why does Isolation Buffer treat fewer clusters?** It chooses clusters one at a time at random from those that are neither treated nor adjacent to a treated cluster, until none remain. That treats about 38 clusters under rook neighbors and 21 under queen.
 
+- **Question: Do all the designs treat the same number of clusters?** On the grid, every design treats exactly 50 of the 100 clusters except Isolation Buffer, which treats about 38 under rook neighbors and 21 under queen. The treatment budgets therefore differ, and the results are evaluations of the retained designs and not an equal-cost optimization.
+
 - **Question: Which designs are random?** All except Checkerboard, which is fixed. High Incidence Focus varies only through the random tie-breaking in incidence ranks.
 :::
 
