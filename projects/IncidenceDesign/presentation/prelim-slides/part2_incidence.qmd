@@ -324,7 +324,7 @@ Spatial CRT - Incidence
 - **Question: Do the results depend on rook versus queen neighbors?** Queen is the primary definition and rook is a sensitivity analysis. Under rook neighbors, Checkerboard ties treatment to exposure and identifies β minus ψ instead of the two separately (see the Rook Checkerboard backup).
 :::
 
-## The Spatial Autoregressive (SAR) model estimates outcomes {data-menu-title="Outcome model" data-footer-part="Part II - Methods"}
+## The spatial autoregressive (SAR) model generates outcomes and estimates the treatment effect {data-menu-title="Outcome model" data-footer-part="Part II - Methods"}
 
 <div style="margin-top:0.1em;text-align:center;font-size:0.90em">
 
@@ -348,18 +348,32 @@ $$
 <span class="sym">$\boldsymbol{\varepsilon}$</span><span>independent noise, $\varepsilon_i \sim \mathrm N(0,1)$</span><span></span><span></span>
 </div>
 
-<div class="callout-center" style="margin-top:1.1em;">$\beta$ is the quantity of interest; $\psi$ and $\rho$ account for spillover and spatial dependence</div>
+<p class="src" style="text-align:center; margin-top:0.6em;">Notation change from Part I: treatment $x$ is now $\mathbf Z$, spillover exposure $z$ is now $\mathbf S(\mathbf Z)$, and $\mathbf X$ is incidence</p>
+
+<div class="callout-center" style="margin-top:0.6em;">$\beta$ is the quantity of interest; $\psi$ and $\rho$ account for spillover and spatial dependence</div>
 
 ::: {.notes}
-[0.75 min | running 6.5]
+[1.25 min | running 7]
 
-- This is the spatial lag model from Part I with one new term. Tau times X adds the incidence rates, so a cluster with higher incidence can have a different outcome before any spatial propagation. Beta, psi and rho keep the meanings they had in Part I.
+- We use a similar spatial lag model as in Part I, which is written in matrix form with some updated notation. Z is the treatment vector and S(Z) is the spillover exposure function. X is a new quantity which holds scaled incidence rates, and tau is its corresponding coefficient. Beta, psi, and rho all keep their prior definitions.
 
-- Beta is the effect of own treatment before spatial propagation, in residual standard deviations, and it is the quantity of interest. Psi scales exposure to treated neighbors, and rho is the spatial dependence parameter.
+- Beta is the effect of a cluster's treatment before the outcomes spread between neighbors and it is the quantity of interest in the model. Psi scales exposure to treated neighbors, and rho is the spatial dependence parameter.
 
-- Tau is one on the grid and zero in the primary North Carolina analysis. The primary spatial lag fit includes the true exposure form.
+- We define rho with row-standardized weights, and the values we consider range from 0, which is independence, to 0.5, which is strong dependence.
 
-<!-- Chapter 3 lines 73–87 and 146; archived II.4. -->
+- In the grid simulations, tau is specified as one, and we also varied it from 0 to 2 in sensitivity analyses. In the case study, we assume incidence is not associated with the education outcome, and therefore tau is zero, such that incidence only guides treatment assignments.
+
+-----
+
+- **Question: Why are effects in residual standard deviations?** The noise ε has standard deviation 1, so β is measured in units of the noise standard deviation. Measured before spatial spread, τ = 1 raises the outcome by one noise standard deviation from the lowest to the highest incidence, which equals the primary effect β = 1.
+
+- **Question: What are the control-only and both-arms forms of S(Z)?** With row-standardized weights, WZ is the share of a cluster's neighbors that are treated. Under both arms, S(Z) = WZ for every cluster. Under control only, S(Z) = (1 − Z) ∘ WZ, so only untreated clusters receive spillover.
+
+- **Question: Why is τ zero in the North Carolina analysis?** The investigator specifies τ according to whether incidence is expected to shift the outcome, and observed incidence guides the assignments here without shifting the education score. A matched hypothetical sensitivity analysis lets incidence shift the simulated outcome (τ = 1) and adds incidence to the fitted model.
+
+- **Question: Is Part I's ρ = 0.01 really weak dependence?** Part I's generating weights were not row-standardized, so 0.01 corresponds to about 0.4 to 0.6 on the row-standardized scale used for fitting. A matched-weight rerun is planned after the prelim.
+
+- **Question: Where is the intercept?** The generating model has none, and the fitted model includes one.
 :::
 
 ## Candidate designs are judged by their average error, coverage intervals, and downside risk {data-menu-title="Design criteria" data-footer-part="Part II - Methods"}
@@ -393,7 +407,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 <div class="take-home">Simple random sampling (SRS) treats a random half of the clusters. A ratio to SRS below 1 means lower error.</div>
 
 ::: {.notes}
-[0.75 min | running 7.25]
+[0.75 min | running 7.75]
 
 - We simulate 25 assignments per incidence surface on ten grid surfaces. The grid comparisons pair 50 configuration-by-surface units. The allocation-risk work examines the error for individual fixed allocations. In North Carolina we sampled 100 assignments and initially simulated 100 outcomes per distinct randomized assignment. The refinement reused those assignments and ran at least 400 outcomes per randomized assignment or 1,000 for one-assignment designs.
 
@@ -409,7 +423,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 <div class="callout-center">Incidence-Guided Saturation Quadrants (guided saturation) assigns treatment shares of 80%, 60%, 40% and 20% from highest to lowest regional incidence. Saturation Quadrants uses the same shares in random order.</div>
 
 ::: {.notes}
-[0.5 min | running 7.75]
+[0.5 min | running 8.25]
 
 - High Incidence Focus chooses the highest incidence clusters. Balanced Quartiles balances incidence between arms. Checkerboard alternates, Isolation Buffer separates treated clusters, and two-by-two blocking treats half of each block.
 
@@ -434,7 +448,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 </table>
 
 ::: {.notes}
-[0.25 min | running 8]
+[0.25 min | running 8.5]
 
 - The grid lets us vary spillover, dependence and incidence before moving to the irregular map. I'll focus on a treatment effect of one residual standard deviation.
 
@@ -464,7 +478,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 :::
 
 ::: {.notes}
-[0.5 min | running 8.5]
+[0.5 min | running 9]
 
 - In the paired comparison under control only spillover, guided saturation reduced MSE by `r grid_reduction`. Mean MSE was `r sprintf('%.3f', grid_igs)` versus `r sprintf('%.3f', grid_srs[1])`. Staggering treatment shares across regions creates variation in exposure among controls.
 
@@ -482,7 +496,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 - Under control only spillover, the worst-decile error of guided saturation was `r sprintf('%.2f', tail$Worst10_Ratio_SRS[1])` times that of SRS across the extreme grid settings, $\rho = 0$ or $0.5$ and $\psi = 0.5$ or $0.8$.
 
 ::: {.notes}
-[0.5 min | running 9]
+[0.5 min | running 9.5]
 
 - A trial draws one assignment, so the spread across assignments matters as well as the average. The plot shows each design's error across its possible assignments, relative to the average SRS assignment.
 
@@ -506,7 +520,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 :::
 
 ::: {.notes}
-[0.25 min | running 9.25]
+[0.25 min | running 9.75]
 
 - Ashkan Habib applied the algorithm to North Carolina death certificates. It excludes institutional, external-cause, and cancer deaths. The count includes heart-failure deaths, which the algorithm treats as presumed SUD.
 
@@ -520,7 +534,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 <p class="fig-note">Adults aged 18–64, 2018–2021. A and C share the same scale.</p>
 
 ::: {.notes}
-[0.5 min | running 9.75]
+[0.5 min | running 10.25]
 
 - Pooled service-area rates range from `r sprintf('%.1f', college_rates[1])` to `r sprintf('%.1f', college_rates[2])` per 100,000. Yearly rates shift even when the geographic units stay fixed.
 
@@ -536,7 +550,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 <p class="fig-note">Example assignments on the 2018 service-area map. Blue indicates treatment.</p>
 
 ::: {.notes}
-[0.5 min | running 10.25]
+[0.5 min | running 10.75]
 
 - We formed the college adjacency graph and fixed the assignment rules before comparing results. Checkerboard uses greedy alternation on the irregular graph, and two-by-two blocking becomes spatial blocking. Guided saturation uses the same four predefined regions. We simulated education outcomes on each year’s map and fit the same treatment and spillover model for every design.
 
@@ -555,7 +569,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 - **Both arms.** Guided saturation, Balanced Quartiles and SRS had similar error. Checkerboard and Isolation Buffer had roughly three to four times the SRS error.
 
 ::: {.notes}
-[0.5 min | running 10.75]
+[0.5 min | running 11.25]
 
 - Across four years guided saturation lowered error by `r paste(nc_igs_drop, collapse = ' to ')` under control only spillover. Saturation Quadrants reduced error by `r nc_sq_drop` on average, which supports the role of varying saturation.
 
@@ -573,7 +587,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 - Worst-decile error relative to SRS’s own worst decile was `r sprintf('%.2f', tail$Worst10_Ratio_SRS[2])` in the refined settings ($\rho = 0$ and $0.5$, $\psi = 0.8$), which were simulated further to tighten the estimates.
 
 ::: {.notes}
-[0.5 min | running 11.25]
+[0.5 min | running 11.75]
 
 - The plot shows average error and the distribution across assignments. The ratios compare mean error in the worst tenth of the two designs' assignments.
 
@@ -593,7 +607,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 - At β = 1.5 under control only spillover, guided saturation needed `r ceiling(n80_co$N80_Tdf_Mean[n80_co$Design_ID == 8L])` colleges for 80% power and SRS needed `r ceiling(n80_co$N80_Tdf_Mean[n80_co$Design_ID == 9L])`.
 
 ::: {.notes}
-[0.5 min | running 11.75]
+[0.5 min | running 12.25]
 
 - At beta one under both-arms spillover, most designs need `r paste(range(ceiling(na.omit(n80_both$N80_Tdf_Mean))), collapse = ' to ')` colleges on average. Checkerboard and Isolation Buffer fall short with all 58.
 
@@ -621,7 +635,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 :::
 
 ::: {.notes}
-[0.5 min | running 12.25]
+[0.5 min | running 12.75]
 
 - With control only spillover, fewer participating colleges create exposure variation even under SRS. That reduces the gain from saturation.
 
@@ -658,7 +672,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 - High Incidence Focus uses a fixed assignment and relies on the outcome model.
 
 ::: {.notes}
-[1 min | running 13.25]
+[1 min | running 13.75]
 
 - The refined settings are the two NC settings with ρ = 0 and ρ = 0.5 at ψ = 0.8. We simulated them further to tighten the allocation-risk estimates.
 
@@ -694,7 +708,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 <p class="fig-note">The guidance largely held under conditional autoregressive (CAR) models, Bayesian spatial lag, and rook neighbors. A misspecified Bayesian CAR fit lost the saturation advantage.</p>
 
 ::: {.notes}
-[1 min | running 14.25]
+[1 min | running 14.75]
 
 - The main fit includes the true spillover term, so treatment estimates are biased if a model omits it. Historical incidence is treated as fixed, and no outcome data were available, so the education score is an intermediate endpoint. Cluster borders only approximate how the intervention propagates, and some candidate designs treat more or fewer colleges than others.
 
