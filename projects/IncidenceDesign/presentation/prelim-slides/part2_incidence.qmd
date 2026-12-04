@@ -298,24 +298,30 @@ Spatial CRT - Incidence
 - **Question: Do these service areas match the real catchments of each college?** No. We made the county-to-college assignments for the analysis only, and they do not limit which counties a college serves in practice. Every county is assigned to a single primary college so that the clusters partition the state.
 :::
 
-## The spillover mechanism determines which clusters are affected {data-menu-title="Spillover regimes" data-footer-part="Part II - Methods"}
+## Spillover reaches controls or both arms and grows with the share of treated neighbors {data-menu-title="Spillover regimes" data-footer-part="Part II - Methods"}
 
 <img src="../figures/fig_spillover_regimes.png" class="fig-full" style="max-height:500px;" alt="Spillover across the same assignment under the two regimes">
 
 - **Control only:** untreated clusters gain from treated neighbors
 - **Both arms:** treated clusters can also gain from spillover
-- **Proportional spillover:** spillover gains increase with the proportion of treated neighbors for this study
+- **Proportional exposure:** a cluster's gain grows with the share of its neighbors that are treated
 
-<div class="callout-center">This study uses queen (edge and corner) neighbors</div>
+<div class="callout-center">This study uses queen (edge and corner) neighbors; Part I used rook (edge only)</div>
 
 ::: {.notes}
-[0.5 min | running 5.25]
+[1 min | running 5.75]
 
-- Part I defined the two spillover regimes, so this slide only notes what carries into this project. Spillover is proportional: the gain grows with the share of treated neighbors.
+- Part I defined two spillover mechanisms, and both carry into this part. Under control only, untreated clusters gain from treated neighbors. Under both arms, treated clusters can also gain. The figure shows the same assignment under each, and each amber circle marks a cluster that gains from treated neighbors.
 
-- Part I used rook neighbors on its grids. This project uses queen neighbors, which share an edge or a corner, as the primary definition, and rook neighbors appear as a sensitivity analysis.
+- The change here is that in Part I, spillover exposure was binary such that adjacency to one treated neighbor was sufficient. Now we model proportional exposure so that a cluster's gain from spillover grows with the share of its neighbors that are treated.
 
-<!-- Chapter 3 lines 73–87 and archived Part II slide II.4. -->
+- We also adjusted the definition of a neighbor from rook contiguity in Part I to now considering queen contiguity where neighbors share either an edge or corner. In Part II, we also considered rook neighbors for a sensitivity analysis.
+
+-----
+
+- **Question: Does the binary versus proportional choice change the conclusions?** It can. With "any treated neighbor" exposure, every Isolation Buffer control is exposed, which leaves its effect unidentified, and under control only spillover every design had some unidentified fits. The saturation designs were identified in 90–92% of fits, with MSE 0.70–0.71 of SRS when identified. The Exposure forms backup slide has the full table.
+
+- **Question: Do the results depend on rook versus queen neighbors?** Queen is the primary definition and rook is a sensitivity analysis. Under rook neighbors, Checkerboard ties treatment to exposure and identifies β minus ψ instead of the two separately (see the Rook Checkerboard backup).
 :::
 
 ## The Spatial Autoregressive (SAR) model estimates outcomes {data-menu-title="Outcome model" data-footer-part="Part II - Methods"}
@@ -345,7 +351,7 @@ $$
 <div class="callout-center" style="margin-top:1.1em;">$\beta$ is the quantity of interest; $\psi$ and $\rho$ account for spillover and spatial dependence</div>
 
 ::: {.notes}
-[0.75 min | running 6]
+[0.75 min | running 6.5]
 
 - This is the spatial lag model from Part I with one new term. Tau times X adds the incidence rates, so a cluster with higher incidence can have a different outcome before any spatial propagation. Beta, psi and rho keep the meanings they had in Part I.
 
@@ -387,7 +393,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 <div class="take-home">Simple random sampling (SRS) treats a random half of the clusters. A ratio to SRS below 1 means lower error.</div>
 
 ::: {.notes}
-[0.75 min | running 6.75]
+[0.75 min | running 7.25]
 
 - We simulate 25 assignments per incidence surface on ten grid surfaces. The grid comparisons pair 50 configuration-by-surface units. The allocation-risk work examines the error for individual fixed allocations. In North Carolina we sampled 100 assignments and initially simulated 100 outcomes per distinct randomized assignment. The refinement reused those assignments and ran at least 400 outcomes per randomized assignment or 1,000 for one-assignment designs.
 
@@ -403,7 +409,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 <div class="callout-center">Incidence-Guided Saturation Quadrants (guided saturation) assigns treatment shares of 80%, 60%, 40% and 20% from highest to lowest regional incidence. Saturation Quadrants uses the same shares in random order.</div>
 
 ::: {.notes}
-[0.5 min | running 7.25]
+[0.5 min | running 7.75]
 
 - High Incidence Focus chooses the highest incidence clusters. Balanced Quartiles balances incidence between arms. Checkerboard alternates, Isolation Buffer separates treated clusters, and two-by-two blocking treats half of each block.
 
@@ -428,7 +434,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 </table>
 
 ::: {.notes}
-[0.25 min | running 7.5]
+[0.25 min | running 8]
 
 - The grid lets us vary spillover, dependence and incidence before moving to the irregular map. I'll focus on a treatment effect of one residual standard deviation.
 
@@ -458,7 +464,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 :::
 
 ::: {.notes}
-[0.5 min | running 8]
+[0.5 min | running 8.5]
 
 - In the paired comparison under control only spillover, guided saturation reduced MSE by `r grid_reduction`. Mean MSE was `r sprintf('%.3f', grid_igs)` versus `r sprintf('%.3f', grid_srs[1])`. Staggering treatment shares across regions creates variation in exposure among controls.
 
@@ -476,7 +482,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 - Under control only spillover, the worst-decile error of guided saturation was `r sprintf('%.2f', tail$Worst10_Ratio_SRS[1])` times that of SRS across the extreme grid settings, $\rho = 0$ or $0.5$ and $\psi = 0.5$ or $0.8$.
 
 ::: {.notes}
-[0.5 min | running 8.5]
+[0.5 min | running 9]
 
 - A trial draws one assignment, so the spread across assignments matters as well as the average. The plot shows each design's error across its possible assignments, relative to the average SRS assignment.
 
@@ -500,7 +506,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 :::
 
 ::: {.notes}
-[0.25 min | running 8.75]
+[0.25 min | running 9.25]
 
 - Ashkan Habib applied the algorithm to North Carolina death certificates. It excludes institutional, external-cause, and cancer deaths. The count includes heart-failure deaths, which the algorithm treats as presumed SUD.
 
@@ -514,7 +520,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 <p class="fig-note">Adults aged 18–64, 2018–2021. A and C share the same scale.</p>
 
 ::: {.notes}
-[0.5 min | running 9.25]
+[0.5 min | running 9.75]
 
 - Pooled service-area rates range from `r sprintf('%.1f', college_rates[1])` to `r sprintf('%.1f', college_rates[2])` per 100,000. Yearly rates shift even when the geographic units stay fixed.
 
@@ -530,7 +536,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 <p class="fig-note">Example assignments on the 2018 service-area map. Blue indicates treatment.</p>
 
 ::: {.notes}
-[0.5 min | running 9.75]
+[0.5 min | running 10.25]
 
 - We formed the college adjacency graph and fixed the assignment rules before comparing results. Checkerboard uses greedy alternation on the irregular graph, and two-by-two blocking becomes spatial blocking. Guided saturation uses the same four predefined regions. We simulated education outcomes on each year’s map and fit the same treatment and spillover model for every design.
 
@@ -549,7 +555,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 - **Both arms.** Guided saturation, Balanced Quartiles and SRS had similar error. Checkerboard and Isolation Buffer had roughly three to four times the SRS error.
 
 ::: {.notes}
-[0.5 min | running 10.25]
+[0.5 min | running 10.75]
 
 - Across four years guided saturation lowered error by `r paste(nc_igs_drop, collapse = ' to ')` under control only spillover. Saturation Quadrants reduced error by `r nc_sq_drop` on average, which supports the role of varying saturation.
 
@@ -567,7 +573,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 - Worst-decile error relative to SRS’s own worst decile was `r sprintf('%.2f', tail$Worst10_Ratio_SRS[2])` in the refined settings ($\rho = 0$ and $0.5$, $\psi = 0.8$), which were simulated further to tighten the estimates.
 
 ::: {.notes}
-[0.5 min | running 10.75]
+[0.5 min | running 11.25]
 
 - The plot shows average error and the distribution across assignments. The ratios compare mean error in the worst tenth of the two designs' assignments.
 
@@ -587,7 +593,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 - At β = 1.5 under control only spillover, guided saturation needed `r ceiling(n80_co$N80_Tdf_Mean[n80_co$Design_ID == 8L])` colleges for 80% power and SRS needed `r ceiling(n80_co$N80_Tdf_Mean[n80_co$Design_ID == 9L])`.
 
 ::: {.notes}
-[0.5 min | running 11.25]
+[0.5 min | running 11.75]
 
 - At beta one under both-arms spillover, most designs need `r paste(range(ceiling(na.omit(n80_both$N80_Tdf_Mean))), collapse = ' to ')` colleges on average. Checkerboard and Isolation Buffer fall short with all 58.
 
@@ -615,7 +621,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 :::
 
 ::: {.notes}
-[0.5 min | running 11.75]
+[0.5 min | running 12.25]
 
 - With control only spillover, fewer participating colleges create exposure variation even under SRS. That reduces the gain from saturation.
 
@@ -652,7 +658,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 - High Incidence Focus uses a fixed assignment and relies on the outcome model.
 
 ::: {.notes}
-[1 min | running 12.75]
+[1 min | running 13.25]
 
 - The refined settings are the two NC settings with ρ = 0 and ρ = 0.5 at ψ = 0.8. We simulated them further to tighten the allocation-risk estimates.
 
@@ -688,7 +694,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 <p class="fig-note">The guidance largely held under conditional autoregressive (CAR) models, Bayesian spatial lag, and rook neighbors. A misspecified Bayesian CAR fit lost the saturation advantage.</p>
 
 ::: {.notes}
-[1 min | running 13.75]
+[1 min | running 14.25]
 
 - The main fit includes the true spillover term, so treatment estimates are biased if a model omits it. Historical incidence is treated as fixed, and no outcome data were available, so the education score is an intermediate endpoint. Cluster borders only approximate how the intervention propagates, and some candidate designs treat more or fewer colleges than others.
 
