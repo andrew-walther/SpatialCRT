@@ -568,13 +568,18 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 <p class="fig-note">Adults aged 18–64, 2018–2021. A and C share the same scale.</p>
 
 ::: {.notes}
-[0.5 min | running 11.75]
+[0.75 min | running 12]
 
-- Pooled service-area rates range from `r sprintf('%.1f', college_rates[1])` to `r sprintf('%.1f', college_rates[2])` per 100,000. Yearly rates shift even when the geographic units stay fixed.
+- We now transition from the simulated grid to the North Carolina case study, where prior incidence is observed and varies across the region. Panel A shows the pooled SUD rates for the college service areas, ranging from about `r round(college_rates[1])` to `r round(college_rates[2])` per 100,000.
 
-- We assigned county death counts and population denominators to their primary college service areas and calculated a rate for each planning year. Each year was a separate planning input. Four compact regions were fixed for the main saturation design.
+- Panel C shows the progression of these rates from year to year, which gives us several variations of incidence data. Panel B shows the statewide map segmented into four regions for the saturation designs. We also adapted the candidate designs from the grid to this irregular map for further analysis.
 
-<!-- Chapter 3 lines 376–405; observed cluster aggregates. -->
+-----
+
+- **Question: How were the four regions chosen?** By k-means clustering on the cluster coordinates, repeated 250 times, keeping the partition that best balanced compactness, population, number of clusters and number of counties. Outcomes were not used.
+- **Question: How were rates built for each year?** County death counts and population denominators were assigned to each college's primary service area, and the rate is deaths divided by population for that cluster and year. Pooled rates divide summed deaths by summed person-years.
+- **Question: Why use annual rates and not the pooled rates?** Each year is a separate planning input, because a real trial would use the most recent data. The pooled rates describe the geography.
+- **Question: How were the designs adapted to the map?** Checkerboard becomes a greedy alternation on the college adjacency graph, and 2×2 Blocking becomes spatial blocking with 14 groups per year. The saturation designs use the four fixed regions. The same model is fit for every design. See the backup "How the designs were adapted to the North Carolina map".
 :::
 
 ## Candidate designs were adapted from the simulation grid to the NC map {data-menu-title="Map assignments" data-footer-part="Part II - Case Study"}
@@ -584,7 +589,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 <p class="fig-note">Example assignments on the 2018 service-area map. Blue indicates treatment.</p>
 
 ::: {.notes}
-[0.5 min | running 12.25]
+[0.5 min | running 12.5]
 
 - We formed the college adjacency graph and fixed the assignment rules before comparing results. Checkerboard uses greedy alternation on the irregular graph, and two-by-two blocking becomes spatial blocking. Guided saturation uses the same four predefined regions. We simulated education outcomes on each year’s map and fit the same treatment and spillover model for every design.
 
@@ -603,7 +608,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 - **Both arms.** Guided saturation, Balanced Quartiles and SRS had similar error. Checkerboard and Isolation Buffer had roughly three to four times the SRS error.
 
 ::: {.notes}
-[0.5 min | running 12.75]
+[0.5 min | running 13]
 
 - Across four years guided saturation lowered error by `r paste(nc_igs_drop, collapse = ' to ')` under control only spillover. Saturation Quadrants reduced error by `r nc_sq_drop` on average, which supports the role of varying saturation.
 
@@ -621,7 +626,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 - Worst-decile error relative to SRS’s own worst decile was `r sprintf('%.2f', tail$Worst10_Ratio_SRS[2])` in the refined settings ($\rho = 0$ and $0.5$, $\psi = 0.8$), which were simulated further to tighten the estimates.
 
 ::: {.notes}
-[0.5 min | running 13.25]
+[0.5 min | running 13.5]
 
 - The plot shows average error and the distribution across assignments. The ratios compare mean error in the worst tenth of the two designs' assignments.
 
@@ -641,7 +646,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 - At β = 1.5 under control only spillover, guided saturation needed `r ceiling(n80_co$N80_Tdf_Mean[n80_co$Design_ID == 8L])` colleges for 80% power and SRS needed `r ceiling(n80_co$N80_Tdf_Mean[n80_co$Design_ID == 9L])`.
 
 ::: {.notes}
-[0.5 min | running 13.75]
+[0.5 min | running 14]
 
 - At beta one under both-arms spillover, most designs need `r paste(range(ceiling(na.omit(n80_both$N80_Tdf_Mean))), collapse = ' to ')` colleges on average. Checkerboard and Isolation Buffer fall short with all 58.
 
@@ -669,7 +674,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 :::
 
 ::: {.notes}
-[0.5 min | running 14.25]
+[0.5 min | running 14.5]
 
 - With control only spillover, fewer participating colleges create exposure variation even under SRS. That reduces the gain from saturation.
 
@@ -706,7 +711,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 - High Incidence Focus uses a fixed assignment and relies on the outcome model.
 
 ::: {.notes}
-[1 min | running 15.25]
+[1 min | running 15.5]
 
 - The refined settings are the two NC settings with ρ = 0 and ρ = 0.5 at ψ = 0.8. We simulated them further to tighten the allocation-risk estimates.
 
@@ -742,7 +747,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 <p class="fig-note">The guidance largely held under conditional autoregressive (CAR) models, Bayesian spatial lag, and rook neighbors. A misspecified Bayesian CAR fit lost the saturation advantage.</p>
 
 ::: {.notes}
-[1 min | running 16.25]
+[1 min | running 16.5]
 
 - The main fit includes the true spillover term, so treatment estimates are biased if a model omits it. Historical incidence is treated as fixed, and no outcome data were available, so the education score is an intermediate endpoint. Cluster borders only approximate how the intervention propagates, and some candidate designs treat more or fewer colleges than others.
 
