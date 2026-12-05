@@ -947,10 +947,10 @@ With incidence scaled to 0–1, $\tau=1$ adds one residual standard deviation fr
 
 <img src="../figures/prelim2_b03.png" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:695px!important;object-fit:contain" alt="Paired MSE ratios to simple random sampling by design and spillover regime">
 
-<p class="fig-note">Grid, queen neighbors, $\beta=1$. Holm adjustment across eight comparisons per regime.</p>
+<p class="fig-note">Grid, queen neighbors, $\beta=1$. Holm adjustment within each regime.</p>
 
 ::: {.notes}
-- **Question: How do all eight designs compare with SRS?** Each design's MSE is divided by the SRS mean in the same regime, which means values below one favor the named design. Under control only spillover, Incidence-Guided Saturation, Saturation Quadrants and Isolation Buffer had 36.9, 36.7 and 25.7 percent lower MSE than SRS, and under both arms guided saturation had 8.3 percent higher MSE. The comparisons use 50 independent configuration-by-incidence-surface units, with Holm adjustment across eight comparisons per regime.
+- **Question: How do all eight designs compare with SRS?** Each design's MSE is divided by the SRS mean in the same regime, which means values below one favor the named design. Under control only spillover, Incidence-Guided Saturation, Saturation Quadrants and Isolation Buffer had 36.9, 36.7 and 25.7 percent lower MSE than SRS, and under both arms guided saturation had 8.3 percent higher MSE. The comparisons use 50 independent configuration-by-incidence-surface units, with Holm adjustment within each regime.
 
 - **Question: Are ten incidence surfaces per configuration enough?** The surface is the primary sampling unit, with 10 independent surfaces per configuration and 50 across the five configurations. We compute Monte Carlo standard errors from surface-level metrics and pair designs on the same surfaces. For the pooled MSE ordering at β = 1, every distinguishable adjacent pair favored the better design in at least 48 of 50 units. SRS and Balanced Quartiles were the close exception, with SRS lower in 29 of 50 units (p = 0.15).
 
