@@ -88,13 +88,16 @@ pick <- do.call(rbind, lapply(split(a, a$tier), function(g) {
 pick$tierlab <- sprintf("%s end-column clusters treated", pick$tier)
 lab2 <- sprintf("MSE %.2f%s", pick$MSE, ifelse(pick$is_BSS, " (BSS)", ""))
 
-## Figure 3: all 70 allocations as small maps, ordered by MSE ----
-all_rows <- d[order(d$MSE), ]
-# BSS panels carry a "BSS" prefix; the others show MSE alone (3 decimals keep the 0.70 pair apart)
-lab3 <- sprintf("%s%.2f", ifelse(all_rows$is_BSS, "BSS ", ""), all_rows$MSE)
-p3 <- draw(make_cells(all_rows, lab3), 10, lab3) +
-  theme_void(base_size = 12) +
-  theme(legend.position = "bottom", strip.text = element_text(size = 12, margin = margin(b = 2, t = 3)),
-        panel.spacing = grid::unit(5, "pt"))
-ggsave("presentation/figures/fig_followup_all_allocations.png", p3, width = 13, height = 6.6, dpi = 150,
+## Figure 3: selected examples (two largest errors, BSS, four lowest errors) ----
+big <- d[order(-d$MSE), ][1:2, ]
+bss <- d[d$is_BSS, ]; bss <- bss[order(bss$MSE), ]
+small <- d[order(d$MSE), ][1:4, ]
+ex <- rbind(big, bss, small)
+grp <- c("Largest errors", "Largest errors", "BSS", "BSS", rep("Smallest errors", 4))
+lab3 <- sprintf("%s: MSE %.2f", grp, ex$MSE)
+p3 <- draw(make_cells(ex, lab3), 4, lab3) +
+  theme_void(base_size = 17) +
+  theme(legend.position = "bottom", strip.text = element_text(size = 17, margin = margin(b = 4, t = 4)),
+        panel.spacing = grid::unit(10, "pt"))
+ggsave("presentation/figures/fig_followup_examples.png", p3, width = 13, height = 4.6, dpi = 150,
        bg = "white", device = ragg::agg_png)
