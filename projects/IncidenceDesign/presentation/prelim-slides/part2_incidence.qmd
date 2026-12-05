@@ -610,22 +610,28 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 - **Question: What was the both-arms MSE?** SRS was 0.076 and guided saturation ranged from 0.074 to 0.077 across the years.
 :::
 
-## Under control only spillover, guided saturation reduced downside allocation risk {data-menu-title="Allocation risk" data-footer-part="Part II - Case Study"}
+## In North Carolina, guided saturation reduced allocation risk under control only spillover {data-menu-title="Allocation risk" data-footer-part="Part II - Case Study"}
 
 <img src="../figures/standalone_allocation_nc.png" alt="Assignment-specific error relative to simple random sampling in the North Carolina case study, by design and spillover regime" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:705px!important;object-fit:contain">
 
 <p class="fig-note">Error across assignments relative to the average SRS assignment. Thin line: 5th–95th percentile. Box: middle half. Circle: mean.</p>
 
-- Worst-decile error relative to SRS’s own worst decile was `r sprintf('%.2f', tail$Worst10_Ratio_SRS[2])` in the refined settings ($\rho = 0$ and $0.5$, $\psi = 0.8$), which were simulated further to tighten the estimates.
+- Under control only spillover, the worst-decile error of guided saturation was `r sprintf('%.2f', tail$Worst10_Ratio_SRS[2])` times that of SRS, consistent with the grid.
+- Under both arms the ratio was `r sprintf('%.2f', tail_both$Worst10_Ratio_SRS[2])`, also consistent with the grid.
 
 ::: {.notes}
 [0.5 min | running 13.25]
 
-- The plot shows average error and the distribution across assignments. The ratios compare mean error in the worst tenth of the two designs' assignments.
+- This is the same allocation-risk comparison as on the grid, now on the North Carolina map. Under control only spillover, the worst 10 percent of guided saturation assignments had about two-thirds the error of the worst 10 percent of SRS assignments, which is consistent with the grid result.
 
-- The refined NC settings reduced worst-decile error by 20.7 to 43.4 percent. Where more than one assignment was possible, membership in the worst decile was uncertain in every refinement setting. Each decile used ten draws.
+- Under both arms the two designs were close, and that also agrees with the grid. Each worst 10 percent contains only ten sampled assignments, so we treat these tail estimates as supporting evidence and not as definitive.
 
-<!-- Chapter 3 lines 499–552; downside_by_design.csv. -->
+-----
+
+- **Question: Which settings does this use?** Two refined settings, ρ = 0 and ρ = 0.5 with ψ = 0.8, simulated with more outcomes per assignment to reduce noise in each assignment's estimated error. The randomized designs got 400 outcomes per assignment and single-assignment designs got 1,000. The assignments were the same, which means the number of sampled assignments did not grow.
+- **Question: How reliable are the tail estimates?** With 100 sampled assignments each worst decile has ten draws. Worst-decile membership was flagged as uncertain in all 112 refinement settings for designs with more than one possible assignment. Under both arms the two halves of the outcomes selected largely different worst deciles (Jaccard index 0 to 0.25 for guided saturation), and 61 to 86 percent of the variance in estimated risk came from outcome noise.
+- **Question: How large is the reduction across settings?** Guided saturation's worst-decile mean was 20.7 to 43.4 percent below SRS across the refined settings, and its 90th percentile was 20.8 to 38.6 percent below.
+- **Question: Do Checkerboard and High Incidence Focus have a spread?** No. Each has only one possible assignment in this setting, so its 90th percentile and worst decile equal its conditional mean MSE, and that equality does not imply low error.
 :::
 
 ## Participation and spillover regime determine how many colleges are needed {data-menu-title="Power" data-footer-part="Part II - Case Study"}
