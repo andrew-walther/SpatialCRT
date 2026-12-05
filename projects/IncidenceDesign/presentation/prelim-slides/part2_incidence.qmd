@@ -636,16 +636,16 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 
 ## The number of colleges needed for 80% power depends on the spillover regime and effect size {data-menu-title="Power" data-footer-part="Part II - Case Study"}
 
-<img src="../figures/prelim2_main_colleges_needed.png" alt="Colleges needed for 80% power under two spillover regimes and selected effects" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:580px!important;object-fit:contain">
+<img src="../figures/prelim2_main_colleges_needed.png" alt="Colleges needed for 80% power under two spillover regimes and selected effects" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:625px!important;object-fit:contain">
 
-<p class="fig-note">Parentheses: years, of four, in which 58 colleges did not reach 80% power. Bars: mean of four years; whiskers: range. ρ = 0.5, ψ = 0.8β. Control only uses β = 1.5 because no design reached 80% power at β = 1.</p>
+<p class="fig-note">Control only uses β = 1.5 because no design reached 80% power at β = 1.</p>
 
 ::: {style="font-size:0.9em;"}
 - Under both arms at β = 1, most designs needed `r paste(range(ceiling(na.omit(n80_both$N80_Tdf_Mean))), collapse = ' to ')` colleges. Checkerboard and Isolation Buffer did not reach 80% power with all 58.
 
 - Under control only spillover, power at β = 1 with all `r n_colleges` colleges was `r power_srs` for SRS and `r power_guided` for guided saturation. At β = 1.5, guided saturation needed `r ceiling(n80_co$N80_Tdf_Mean[n80_co$Design_ID == 8L])` colleges for 80% power and SRS needed `r ceiling(n80_co$N80_Tdf_Mean[n80_co$Design_ID == 9L])`.
 
-<p class="fig-note">Parentheses: years, of four, in which 58 colleges did not reach 80% power. Bars: mean of four years; whiskers: range. ρ = 0.5, ψ = 0.8β. Control only uses β = 1.5 because no design reached 80% power at β = 1.</p>
+<p class="fig-note">Control only uses β = 1.5 because no design reached 80% power at β = 1.</p>
 :::
 
 ::: {.notes}
@@ -658,7 +658,8 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 -----
 
 - **Question: Why do the two panels use different effect sizes?** Under control only spillover no design reached 80 percent power at an effect of one with all 58 colleges, so that panel uses 1.5, where the saturation designs reach it with 28 colleges.
-- **Question: What do the bars, whiskers and light bars show?** Bars are means over the four planning years and whiskers are the range. Light bars drawn at 58 mark designs that did not reach 80 percent power with all 58 colleges in at least one year, and the label gives how many of the four years that happened.
+- **Question: What do the bars, whiskers, light bars and parenthetical numbers show?** Bars are means over the four planning years and whiskers are the range. Light bars drawn at 58 mark designs that did not reach 80 percent power with all 58 colleges in at least one year, and the number in parentheses gives how many of the four years that happened.
+- **Question: What settings does the figure assume?** Random volunteering, ρ = 0.5 and ψ = 0.8β.
 - **Question: Why does more participation help so little under control only spillover?** Power rose slowly beyond about 40 colleges. When nearly every college participates, nearly every control has a treated neighbor, which means spillover exposure varies little and is hard to separate from treatment. Non-participating neighbors restore some of that variation, as do the saturation designs. For Checkerboard at a treatment effect of 1.5, power averaged 64.7 percent with 29 colleges and 33.9 percent with 58.
 - **Question: Why is ψ tied to β?** Spillover scales with the effect (ψ = κβ with κ of 0.5 or 0.8), which means an intervention with no effect has no spillover, as the size calculation at β = 0 requires, and the ratio of spillover to direct effect stays the same along each power curve.
 - **Question: What does an effect of one mean in practice?** See the backup on college-level effects: one college-level standard deviation is about 0.3 standard deviations per professional with 25 professionals and an intraclass correlation of 0.05.
