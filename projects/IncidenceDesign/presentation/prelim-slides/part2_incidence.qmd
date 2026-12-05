@@ -743,30 +743,36 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 ::: {.column width="50%"}
 ### Limitations
 
-- Treatment estimates are biased if the model is mis-specified without a spillover parameter.
-- Historical incidence data is treated as fixed, and the case study outcome (an education score) is an intermediate endpoint without observed data.
-- Cluster borders require consideration for how the intervention propagates.
+- Treatment estimates are biased if the fitted model omits the spillover term.
+- Historical incidence is treated as fixed, and the education score is an intermediate endpoint without observed data.
+- Neighbor definitions only approximate how the intervention propagates.
 :::
 ::: {.column width="50%"}
-### Future work
+### Left to the investigators
 
-- Define the education endpoint, how it is assessed, and trial participants.
-- Specify how spillover of the intervention propagates among nearby clusters in practice.
-- Assess the trial expansion for treatment budgets and intervention effect size.
-- Follow up with lagging SUD rate response for long-term impact.
+- Define the education endpoint, its assessment, and participants.
+- Determine the spillover mechanism and how it propagates.
+- Size the trial for treatment budgets and intervention strength.
+- Use future SUD rates to follow long-term impact and estimate the incidence association.
 :::
 :::
 
-<p class="fig-note">The guidance largely held under conditional autoregressive (CAR) models, Bayesian spatial lag, and rook neighbors. A misspecified Bayesian CAR fit lost the saturation advantage.</p>
+<p class="fig-note">The guidance largely held under conditional autoregressive (CAR) models, Bayesian spatial lag, and rook neighbors.</p>
 
 ::: {.notes}
-[1 min | running 16.5]
+[0.75 min | running 16.25]
 
-- The main fit includes the true spillover term, so treatment estimates are biased if a model omits it. Historical incidence is treated as fixed, and no outcome data were available, so the education score is an intermediate endpoint. Cluster borders only approximate how the intervention propagates, and some candidate designs treat more or fewer colleges than others.
+- Our guidance has limits. The simulations fit the correct spillover term, and omitting it biased the treatment estimates. Historical incidence is treated as fixed, and the education score is an intermediate endpoint with no observed data. Neighbor definitions also only approximate how the intervention propagates, for example whether colleges across water count as neighbors.
 
-- Future work starts with the education endpoint, who participates, and how the score is assessed. We also need to specify how spillover propagates among nearby colleges, size the trial for treatment budgets and effect size, and follow the lagging SUD rate response for long-term impact.
+- Several next steps belong to the investigators: defining the education endpoint, how it is assessed, and who participates, and determining the spillover mechanism, as in Part I. We also need to size the trial for the treatment budget and how strong the intervention is. Finally, future SUD rates could be used to follow long-term impact and to estimate the incidence association parameter.
 
-- CAR generation and fitting, Bayesian spatial lag, and rook sensitivity analyses largely preserved the guidance. A Bayesian CAR fit to strongly dependent spatial-lag data lost the saturation advantage. The estimated tail uses relatively few allocations.
+-----
+
+- **Question: What happens if the spillover form is wrong?** The primary fit includes the true exposure form. When the spillover term is omitted on the grid, bias at a treatment effect of one ranged from −0.400 to −0.121 and coverage from 0.536 to 0.907. A different exposure form or neighbor definition from the generator remains open.
+- **Question: What about neighbors across water or other barriers?** Neighbors here share a border (queen) or an edge (rook). Whether colleges across water or a county line interact is for the investigators to decide, and the guidance was largely the same under rook neighbors.
+- **Question: Do other spatial models change the guidance?** It largely held with conditional autoregressive (CAR) models, a Bayesian spatial lag model, and rook neighbors. A Bayesian CAR fit to strongly dependent spatial lag data lost the saturation advantage.
+- **Question: How certain are the worst-decile estimates?** They use relatively few allocations, and worst-decile membership was uncertain in all 112 refinement settings (Jaccard overlap 0 to 0.25, with 61 to 86 percent of the variance from outcome noise).
+- **Question: What should the trial team decide first?** The education endpoint and who is assessed, how the program spreads, how many colleges would join, and whether to target rates or deaths.
 
 <!-- Chapter 3 lines 597–629. -->
 :::
