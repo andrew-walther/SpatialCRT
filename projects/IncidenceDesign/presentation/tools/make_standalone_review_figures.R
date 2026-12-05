@@ -29,18 +29,33 @@ stopifnot(nrow(annual) == 48L, all(annual$Year %in% years),
                     factor(annual$Regime, levels = names(regimes)),
                     factor(annual$Design_ID, levels = ids)) == 1L),
           all(annual$Ratio_of_Mean_MSE_SRS > 0), setequal(annual$Regime, names(regimes)))
+# Pooled column: each design's four-year mean MSE divided by SRS's four-year mean MSE
+annual_all <- read.csv("application/results/real_sud_rev_20261002/exhibits/yearly_primary_design_means.csv")
+pooled_mean <- aggregate(Mean_MSE ~ Design_ID + Regime, annual_all, mean)
+srs_pooled <- pooled_mean[pooled_mean$Design_ID == 9L, ]
+pooled_mean$srs <- srs_pooled$Mean_MSE[match(pooled_mean$Regime, srs_pooled$Regime)]
+stopifnot(!anyNA(pooled_mean$srs))
+pooled <- pooled_mean[pooled_mean$Design_ID %in% ids, ]
+pooled$Year <- "Pooled"
+pooled$Ratio_of_Mean_MSE_SRS <- pooled$Mean_MSE / pooled$srs
+stopifnot(nrow(pooled) == 12L)
+annual$Year <- as.character(annual$Year)
+annual <- rbind(annual[c("Design_ID", "Regime", "Year", "Ratio_of_Mean_MSE_SRS")],
+                pooled[c("Design_ID", "Regime", "Year", "Ratio_of_Mean_MSE_SRS")])
 annual$design <- factor(annual$Design_ID, levels = rev(ids), labels = rev(designs))
 annual$regime <- factor(annual$Regime, levels = names(regimes), labels = regimes)
 annual$ratio <- annual$Ratio_of_Mean_MSE_SRS
+annual$Year <- factor(annual$Year, levels = c(as.character(years), "Pooled"))
 span <- max(abs(log2(annual$ratio)))
-accuracy <- ggplot(annual, aes(factor(Year), design, fill = log2(ratio))) +
+accuracy <- ggplot(annual, aes(Year, design, fill = log2(ratio))) +
   geom_tile(colour = "white", linewidth = 0.7) +
   geom_text(aes(label = sprintf("%.2f", ratio)), size = 9.0) +
   # Highlight box: guided saturation, all four years, controls-only spillover
   geom_rect(data = data.frame(regime = factor("Controls only", levels = regimes),
-                              xmin = 0.5, xmax = length(years) + 0.5, ymin = 0.5, ymax = 1.5),
+                              xmin = 0.5, xmax = length(years) + 1.5, ymin = 0.5, ymax = 1.5),
             aes(xmin = xmin, xmax = xmax, ymin = ymin, ymax = ymax), inherit.aes = FALSE,
             fill = NA, colour = "#13294B", linewidth = 2.2) +
+  geom_vline(xintercept = length(years) + 0.5, colour = "#13294B", linewidth = 1.4) +
   facet_wrap(vars(regime), nrow = 1) +
   scale_fill_gradient2(low = "#56B4E9", mid = "#F7F7F7", high = "#D55E00",
                        midpoint = 0, limits = c(-span, span), breaks = log2(c(0.5, 1, 2)),
@@ -51,7 +66,7 @@ accuracy <- ggplot(annual, aes(factor(Year), design, fill = log2(ratio))) +
         axis.title.x = element_text(size = 27, face = "bold"), strip.text = element_text(size = 27, face = "bold"),
         legend.text = element_text(size = 26), legend.title = element_text(size = 27),
         legend.key.width = grid::unit(2.3, "in"))
-ggsave(file.path(out, "standalone_annual_accuracy.png"), accuracy, width = 17.5, height = 6.4, dpi = 155)
+ggsave(file.path(out, "standalone_annual_accuracy.png"), accuracy, width = 19.5, height = 6.4, dpi = 155)
 
 # Incidence coefficient rejection, independent uniform incidence ----
 inc <- read.csv("results/incidence_coef_2026-11/full/summary/performance.csv")

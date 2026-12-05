@@ -98,6 +98,8 @@ nc_control <- subset(nc, Regime == "control_only" & Design_ID %in% c(3L, 8L, 9L)
 nc_both <- subset(nc, Regime == "both" & Design_ID %in% c(1L, 2L, 4L, 5L, 6L, 8L, 9L))
 stopifnot(nrow(nc_control) == 12L, nrow(nc_both) == 28L,
           !anyDuplicated(nc_control[c("Design_ID", "Year")]), !anyDuplicated(nc_both[c("Design_ID", "Year")]))
+nc_pool <- aggregate(Mean_MSE ~ Design_ID, subset(nc, Regime == "control_only" & Design_ID %in% c(8L, 9L)), mean)
+nc_igs_pool <- sprintf("%.0f%%", 100 * (1 - nc_pool$Mean_MSE[nc_pool$Design_ID == 8L] / nc_pool$Mean_MSE[nc_pool$Design_ID == 9L]))
 nc_igs_drop <- sprintf("%.1f%%", range(100 * (1 - nc_control$Ratio_of_Mean_MSE_SRS[nc_control$Design_ID == 8L])))
 nc_sq_drop <- sprintf("%.1f%%", 100 * (1 - mean(nc_control$Mean_MSE[nc_control$Design_ID == 3L]) /
                                                mean(nc_control$Mean_MSE[nc_control$Design_ID == 9L])))
@@ -582,23 +584,30 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 - **Question: How were the designs adapted to the map?** Checkerboard becomes a greedy alternation on the college adjacency graph, and 2×2 Blocking becomes spatial blocking with 14 groups per year. The saturation designs use the four fixed regions. The same model is fit for every design. See the backup "How the designs were adapted to the North Carolina map".
 :::
 
-## Under full participation, guided saturation outperformed SRS under control only spillover {data-menu-title="Annual accuracy" data-footer-part="Part II - Case Study"}
+## With all 58 colleges participating, guided saturation had lower error than SRS under control only spillover {data-menu-title="Annual accuracy" data-footer-part="Part II - Case Study"}
 
 <img src="../figures/standalone_annual_accuracy.png" class="fig-full" style="max-height:610px;" alt="Yearly mean squared error relative to simple random sampling by spillover regime and design">
 
-<p class="fig-note">Yearly mean squared error at β = 1 relative to SRS, with all 58 clusters participating. Ratios below 1 indicate lower error.</p>
+<p class="fig-note">Yearly and pooled (four-year mean) mean squared error at β = 1 relative to SRS, with all 58 clusters participating. Ratios below 1 indicate lower error.</p>
 
-- **Control only.** Guided saturation had `r paste(nc_igs_drop, collapse = ' to ')` lower MSE than SRS across years.
-- **Both arms.** Guided saturation, Balanced Quartiles and SRS had similar error. Checkerboard and Isolation Buffer had roughly three to four times the SRS error.
+- **Control only.** Guided saturation had `r paste(nc_igs_drop, collapse = ' to ')` lower MSE than SRS across years (`r nc_igs_pool` pooled).
+- **Both arms.** Guided saturation, Balanced Quartiles and SRS had similar error. Checkerboard and Isolation Buffer had about 2.8 and 3.7 times the SRS error.
 
 ::: {.notes}
-[0.5 min | running 12.5]
+[0.75 min | running 12.75]
 
-- Across four years guided saturation lowered error by `r paste(nc_igs_drop, collapse = ' to ')` under control only spillover. Saturation Quadrants reduced error by `r nc_sq_drop` on average, which supports the role of varying saturation.
+- This is the first case-study result, with all 58 colleges participating. The heat map shows each design's yearly MSE relative to SRS at a treatment effect of one, where values below one mean lower error than SRS. Under control only spillover, guided saturation had `r paste(nc_igs_drop, collapse = ' to ')` lower MSE than SRS in every year, about `r nc_igs_pool` lower pooled across the four years, and Saturation Quadrants was similar at `r nc_sq_drop` lower on average.
 
-- Under both-arms spillover, guided saturation ranged from `r paste(sprintf('%.3f', igs_both), collapse = ' to ')`, near SRS at `r sprintf('%.3f', srs_both)`.
+- Under both-arms spillover, guided saturation and Balanced Quartiles were close to SRS. Checkerboard and Isolation Buffer had about 2.8 and 3.7 times the error of SRS.
 
-<!-- Chapter 3 lines 480–488 and yearly_primary_design_means.csv. The figure script checks the six designs in all four years and both regimes. -->
+-----
+
+- **Question: Why do Checkerboard and Isolation Buffer do poorly in North Carolina?** Both stay worse than SRS under both arms at every participation level. Isolation Buffer treats only about 16 of the 58 colleges and Checkerboard treats 27. Checkerboard's treatment effect is identifiable on this irregular graph, but the treatment and spillover effects separate weakly, which makes its estimates imprecise. The chapter does not isolate how much of Isolation Buffer's gap comes from treating fewer colleges.
+- **Question: Why are Checkerboard's and Isolation Buffer's values the same every year?** Their assignments don't use annual incidence, which means only the SRS comparison and the noise change, and the ratios do not move by year.
+- **Question: High Incidence Focus looks as good as or better than SRS in North Carolina but was about four times worse on the grid. Which do we believe?** On the grid, outcomes depend on incidence (τ = 1) and the fit adjusts for it, which leaves little treatment variation independent of incidence. In the North Carolina primary analysis τ = 0 and incidence is omitted from the fit. Its assignment is a single fixed one, which means its validity rests on the outcome model alone. In the matched sensitivity analysis with τ = 1, its MSE rose 3.68 to 4.44 times under both arms and 1.42 to 2.52 times under control only.
+- **Question: How much of the population does High Incidence Focus treat?** It treats 29 of 58 colleges but only about 22 to 24 percent of working-age adults and 35 percent of deaths. High-incidence clusters tend to be rural, low-population areas, so treating the highest-rate colleges reaches relatively few people.
+- **Question: How did the other designs do under control only spillover?** Pooled across years, Balanced Quartiles was 0.95 of SRS, Isolation Buffer 0.93, High Incidence Focus 1.02 and 2×2 Blocking 1.16. High Incidence Focus (0.70 to 1.40) and 2×2 Blocking (1.00 to 1.42) varied by year.
+- **Question: What was the both-arms MSE?** SRS was 0.076 and guided saturation ranged from 0.074 to 0.077 across the years.
 :::
 
 ## Under control only spillover, guided saturation reduced downside allocation risk {data-menu-title="Allocation risk" data-footer-part="Part II - Case Study"}
@@ -610,7 +619,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 - Worst-decile error relative to SRS’s own worst decile was `r sprintf('%.2f', tail$Worst10_Ratio_SRS[2])` in the refined settings ($\rho = 0$ and $0.5$, $\psi = 0.8$), which were simulated further to tighten the estimates.
 
 ::: {.notes}
-[0.5 min | running 13]
+[0.5 min | running 13.25]
 
 - The plot shows average error and the distribution across assignments. The ratios compare mean error in the worst tenth of the two designs' assignments.
 
@@ -630,7 +639,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 - At β = 1.5 under control only spillover, guided saturation needed `r ceiling(n80_co$N80_Tdf_Mean[n80_co$Design_ID == 8L])` colleges for 80% power and SRS needed `r ceiling(n80_co$N80_Tdf_Mean[n80_co$Design_ID == 9L])`.
 
 ::: {.notes}
-[0.5 min | running 13.5]
+[0.5 min | running 13.75]
 
 - At beta one under both-arms spillover, most designs need `r paste(range(ceiling(na.omit(n80_both$N80_Tdf_Mean))), collapse = ' to ')` colleges on average. Checkerboard and Isolation Buffer fall short with all 58.
 
@@ -658,7 +667,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 :::
 
 ::: {.notes}
-[0.5 min | running 14]
+[0.5 min | running 14.25]
 
 - With control only spillover, fewer participating colleges create exposure variation even under SRS. That reduces the gain from saturation.
 
@@ -695,7 +704,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 - High Incidence Focus uses a fixed assignment and relies on the outcome model.
 
 ::: {.notes}
-[1 min | running 15]
+[1 min | running 15.25]
 
 - The refined settings are the two NC settings with ρ = 0 and ρ = 0.5 at ψ = 0.8. We simulated them further to tighten the allocation-risk estimates.
 
@@ -731,7 +740,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 <p class="fig-note">The guidance largely held under conditional autoregressive (CAR) models, Bayesian spatial lag, and rook neighbors. A misspecified Bayesian CAR fit lost the saturation advantage.</p>
 
 ::: {.notes}
-[1 min | running 16]
+[1 min | running 16.25]
 
 - The main fit includes the true spillover term, so treatment estimates are biased if a model omits it. Historical incidence is treated as fixed, and no outcome data were available, so the education score is an intermediate endpoint. Cluster borders only approximate how the intervention propagates, and some candidate designs treat more or fewer colleges than others.
 
