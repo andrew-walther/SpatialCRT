@@ -1094,6 +1094,41 @@ knitr::kable(subset(summary_tab, grid == "2x4" & spill == CI,
 <!-- Source: saved grid tables. -->
 :::
 
+```{r}
+#| label: followup-setup
+#| include: false
+# Allocation-level numbers for the two follow-up backup slides (2×4, control only, ψ = 0.5, ρ = 0.01).
+# Source: ../figures/followup_allocations.csv, written by tools/make_part1_followup_figures.R from the saved results.
+fa <- read.csv("../figures/followup_allocations.csv", colClasses = c(trt = "character"))
+ft <- read.csv("../figures/followup_allocation_tiers.csv", check.names = FALSE, colClasses = c(end_clusters_treated = "character"))
+mn <- function(x) sub("^-", "−", f2(x))   # signed two-decimal value with a true minus sign
+ext <- fa[fa$MSE > 1, ]
+mod <- fa[fa$outlier & fa$MSE < 1, ]
+bss_min <- min(fa$MSE[fa$is_BSS])
+low <- fa[fa$MSE < bss_min, ]
+stopifnot(nrow(fa) == 70L, nrow(ext) == 2L, all(ext$n_exposed == 2L), nrow(mod) == 6L,
+          all(mod$all_exposed), all(mod$end_trt >= 3L), all(low$n_exposed[!low$all_exposed] == 3L),
+          all(low$end_trt[low$all_exposed] <= 1L), sum(ft$n) == 48L)
+```
+
+## Backup &middot; All 70 allocations on the 2×4 grid, ordered by error {.backup-slide data-menu-title="B: All 2×4 allocations" data-footer-part="Backup - Part I"}
+
+<img class="fig-full" src="../figures/fig_followup_all_allocations.png" alt="Every balanced 2×4 allocation drawn as a small map, ordered by MSE" style="max-height: 800px;">
+
+<p class="fig-note">2×4 grid, control only, ψ = `r co_dep$Psi`, ρ = `r co_dep$Rho`. Each map is one allocation, labeled with its MSE and read left to right, top to bottom. Navy is intervention, amber is a control exposed to spillover, and gray is an unexposed control.</p>
+
+::: {.notes}
+- **Question: What do the outlying allocations on the box plot look like, and do they expose more or fewer controls?** They are the last eight maps. The two largest errors, MSE `r f2(ext$MSE[1])` and `r f2(ext$MSE[2])`, treat one end half of the grid (clusters 1 to 4 or 5 to 8). Each exposes only 2 of the 4 controls, and the error is almost all bias. The mean estimate is `r mn(ext$bias[1])` too high in one and `r mn(ext$bias[2])` in the other, against variances of `r f2(ext$variance[1])` and `r f2(ext$variance[2])`. The other six outliers have MSE from `r f2(min(mod$MSE))` to `r f2(max(mod$MSE))`, expose all four controls and treat three or four of the four clusters in the two end columns, with bias from `r mn(min(mod$bias))` to `r mn(max(mod$bias))`. Exposing fewer controls therefore explains the two extreme points only. Why a half-grid allocation biases the estimate upward has not been established.
+
+- **Question: On the scatter, why do the allocations that expose every control sit in groups near 0.25, 0.50 and 0.75?** The groups follow the number of treated clusters in the two end columns, which hold the four corner clusters. With 0 or 1 treated, MSE runs from `r f2(ft$mse_min[1])` to `r f2(ft$mse_max[1])` (`r ft$n[1]` allocations). With 2 treated it runs from `r f2(ft$mse_min[2])` to `r f2(ft$mse_max[2])` (`r ft$n[2]` allocations, including both BSS allocations). With 3 or 4 treated it runs from `r f2(ft$mse_min[3])` to `r f2(ft$mse_max[3])` (`r ft$n[3]` allocations). The three ranges do not overlap. The error in each group is mostly bias, about `r mn(mean(c(ft$bias_min[2], ft$bias_max[2])))` in the middle group, close to −ψ, and `r mn(ft$bias_min[3])` to `r mn(ft$bias_max[3])` in the top group.
+
+- **Question: Why do the end columns matter?** That has not been established. A corner cluster has two rook neighbors and the other clusters have three, which changes how much each neighbor counts under the row-standardized weights. We did not test whether that explains the groups.
+
+- **Question: What about the allocations with lower error than both BSS allocations?** `r nrow(low)` allocations are below the lower BSS error of `r f2(bss_min)`. Of these, `r sum(!low$all_exposed)` leave one control unexposed and `r sum(low$all_exposed)` expose all four controls. Those `r sum(low$all_exposed)` treat 0 or 1 end-column clusters.
+
+<!-- Source: figures/followup_allocations.csv and followup_allocation_tiers.csv (tools/make_part1_followup_figures.R). Outliers use the boxplot.stats rule, as the box plot does. -->
+:::
+
 ## Backup &middot; Without spatial dependence, 3×3 BSS has lower mean error under control-only spillover {.backup-slide data-menu-title="B: 3×3 results" data-footer-part="Backup - Part I"}
 
 <img class="fig-full" src="../figures/standalone_mse_3x3.png" alt="Without dependence, 3×3 BSS has lower mean error under control-only spillover" style="max-height: 715px;">
