@@ -351,13 +351,13 @@ $$
 
 -----
 
-- **Question: Why are effects in residual standard deviations?** The noise ε has standard deviation 1, so β is measured in units of the noise standard deviation. Measured before spatial spread, τ = 1 raises the outcome by one noise standard deviation from the lowest to the highest incidence, which equals the primary effect β = 1.
+- **Question: Why are effects in residual standard deviations?** The noise ε has standard deviation 1, which means β is measured in units of the noise standard deviation. Measured before spatial spread, τ = 1 raises the outcome by one noise standard deviation from the lowest to the highest incidence, which equals the primary effect β = 1.
 
-- **Question: What are the control-only and both-arms forms of S(Z)?** With row-standardized weights, WZ is the share of a cluster's neighbors that are treated. Under both arms, S(Z) = WZ for every cluster. Under control only, S(Z) = (1 − Z) ∘ WZ, so only untreated clusters receive spillover.
+- **Question: What are the control-only and both-arms forms of S(Z)?** With row-standardized weights, WZ is the share of a cluster's neighbors that are treated. Under both arms, S(Z) = WZ for every cluster. Under control only, S(Z) = (1 − Z) ∘ WZ, which means only untreated clusters receive spillover.
 
 - **Question: Why is τ zero in the North Carolina analysis?** The investigator specifies τ according to whether incidence is expected to shift the outcome, and observed incidence guides the assignments here without shifting the education score. A matched hypothetical sensitivity analysis lets incidence shift the simulated outcome (τ = 1) and adds incidence to the fitted model.
 
-- **Question: Is Part I's ρ = 0.01 really weak dependence?** Part I's generating weights were not row-standardized, so 0.01 corresponds to about 0.4 to 0.6 on the row-standardized scale used for fitting. A matched-weight rerun is planned after the prelim.
+- **Question: Is Part I's ρ = 0.01 really weak dependence?** Part I's generating weights were not row-standardized, which means 0.01 corresponds to about 0.4 to 0.6 on the row-standardized scale used for fitting. A matched-weight rerun is planned after the prelim.
 
 - **Question: Where is the intercept?** The generating model has none, and the fitted model includes one.
 :::
@@ -401,7 +401,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 
 - Next is coverage, the share of 95 percent intervals containing the true parameter value. We used t-based intervals with a standard error correction to meet the nominal coverage level.
 
-- We also consider the allocation risk. In practice, a trial draws only one assignment so we consider how large the estimation error can be for a particular allocation. For each assignment, we calculate the expected squared error and average the worst 10 percent of those across all sampled assignments.
+- We also consider the allocation risk. In practice, a trial draws only one assignment. We therefore consider how large the estimation error can be for a particular allocation. For each assignment, we calculate the expected squared error and average the worst 10 percent of those across all sampled assignments.
 
 - In evaluation, we consider random sampling as a benchmark and report error ratios relative to SRS for the candidate designs.
 
@@ -427,7 +427,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 
 - The incidence-guided designs use the incidence rates. Incidence-guided saturation divides a grid into four regions, ranks them by mean incidence, and treats 80, 60, 40 and 20 percent of the clusters from the highest-incidence region to the lowest. High Incidence Focus treats the clusters above the median incidence rate.
 
-- The balance designs distribute treatment evenly. The Balanced Quartiles design divides the clusters into four incidence strata - treating half of each, and the 2×2 Blocking design randomly treats half of the clusters in each 2×2 block.
+- The balance designs distribute treatment evenly. The Balanced Quartiles design divides the clusters into four incidence strata and treats half of each, and the 2×2 Blocking design randomly treats half of the clusters in each 2×2 block.
 
 - The separation designs attempt to isolate treated clusters from each other. The Isolation Buffer design treats a random cluster and surrounds it with controls while the Checkerboard design alternates treated and control clusters.
 
@@ -435,7 +435,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 
 - **Question: What is Saturation Quadrants?** A variant of guided saturation with the same 80, 60, 40 and 20 percent shares assigned to the quadrants in random order instead of by incidence. The Design variants backup describes it.
 
-- **Question: Why does Checkerboard need special handling?** Under rook neighbors, WZ = 1 − Z on the grid, so treatment and spillover cannot be separated and the fitted treatment coefficient estimates β − ψ. Under queen neighbors, β is identifiable but control-only spillover is only weakly separated from treatment. We keep Checkerboard in the comparison and flag aliased estimates.
+- **Question: Why does Checkerboard need special handling?** Under rook neighbors, WZ = 1 − Z on the grid, which means treatment and spillover cannot be separated and the fitted treatment coefficient estimates β − ψ. Under queen neighbors, β is identifiable but control-only spillover is only weakly separated from treatment. We keep Checkerboard in the comparison and flag aliased estimates.
 
 - **Question: Why does Isolation Buffer treat fewer clusters?** It chooses clusters one at a time at random from those that are neither treated nor adjacent to a treated cluster, until none remain. That treats about 38 clusters under rook neighbors and 21 under queen.
 
@@ -581,7 +581,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 - **Question: Why do Checkerboard and Isolation Buffer do poorly in North Carolina?** Both stay worse than SRS under both arms at every participation level. Isolation Buffer treats only about 16 of the 58 colleges and Checkerboard treats 27. Checkerboard's treatment effect is identifiable on this irregular graph, but the treatment and spillover effects separate weakly, which makes its estimates imprecise. The chapter does not isolate how much of Isolation Buffer's gap comes from treating fewer colleges.
 - **Question: Why are Checkerboard's and Isolation Buffer's values the same every year?** Their assignments don't use annual incidence, which means only the SRS comparison and the noise change, and the ratios do not move by year.
 - **Question: High Incidence Focus looks as good as or better than SRS in North Carolina but was about four times worse on the grid. Which do we believe?** On the grid, outcomes depend on incidence (τ = 1) and the fit adjusts for it, which leaves little treatment variation independent of incidence. In the North Carolina primary analysis τ = 0 and incidence is omitted from the fit. Its assignment is a single fixed one, which means its validity rests on the outcome model alone. In the matched sensitivity analysis with τ = 1, its MSE rose 3.68 to 4.44 times under both arms and 1.42 to 2.52 times under control only.
-- **Question: How much of the population does High Incidence Focus treat?** It treats 29 of 58 colleges but only about 22 to 24 percent of working-age adults and 35 percent of deaths. High-incidence clusters tend to be rural, low-population areas, so treating the highest-rate colleges reaches relatively few people.
+- **Question: How much of the population does High Incidence Focus treat?** It treats 29 of 58 colleges but only about 22 to 24 percent of working-age adults and 35 percent of deaths. High-incidence clusters tend to be rural, low-population areas, which means treating the highest-rate colleges reaches relatively few people.
 - **Question: How did the other designs do under control only spillover?** Pooled across years, Balanced Quartiles was 0.95 of SRS, Isolation Buffer 0.93, High Incidence Focus 1.02 and 2×2 Blocking 1.16. High Incidence Focus (0.70 to 1.40) and 2×2 Blocking (1.00 to 1.42) varied by year.
 - **Question: What was the both-arms MSE?** SRS was 0.076 and guided saturation ranged from 0.074 to 0.077 across the years.
 :::
@@ -600,14 +600,14 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 
 - This is the same allocation-risk comparison as on the grid, now on the North Carolina map. Under control only spillover, the worst 10 percent of guided saturation assignments had about two-thirds the error of the worst 10 percent of SRS assignments, which is consistent with the grid result.
 
-- Under both arms the two designs were close, and that also agrees with the grid. Each worst 10 percent contains only ten sampled assignments, so we treat these tail estimates as supporting evidence and not as definitive.
+- Under both arms the two designs were close, and that also agrees with the grid. Each worst 10 percent contains only ten sampled assignments, which means we treat these tail estimates as supporting evidence and not as definitive.
 
 -----
 
 - **Question: Which settings does this use?** Two refined settings, ρ = 0 and ρ = 0.5 with ψ = 0.8, simulated with more outcomes per assignment to reduce noise in each assignment's estimated error. The randomized designs got 400 outcomes per assignment and single-assignment designs got 1,000. The assignments were the same, which means the number of sampled assignments did not grow.
 - **Question: How reliable are the tail estimates?** With 100 sampled assignments each worst decile has ten draws. Worst-decile membership was flagged as uncertain in all 112 refinement settings for designs with more than one possible assignment. Under both arms the two halves of the outcomes selected largely different worst deciles (Jaccard index 0 to 0.25 for guided saturation), and 61 to 86 percent of the variance in estimated risk came from outcome noise.
 - **Question: How large is the reduction across settings?** Guided saturation's worst-decile mean was 20.7 to 43.4 percent below SRS across the refined settings, and its 90th percentile was 20.8 to 38.6 percent below.
-- **Question: Do Checkerboard and High Incidence Focus have a spread?** No. Each has only one possible assignment in this setting, so its 90th percentile and worst decile equal its conditional mean MSE, and that equality does not imply low error.
+- **Question: Do Checkerboard and High Incidence Focus have a spread?** No. Each has only one possible assignment in this setting, which means its 90th percentile and worst decile equal its conditional mean MSE, and that equality does not imply low error.
 :::
 
 ## The number of colleges needed for 80% power depends on the spillover regime and effect size {data-menu-title="Power" data-footer-part="Part II - Case Study"}
@@ -621,7 +621,6 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 
 - Under control only spillover, power at β = 1 with all `r n_colleges` colleges was `r power_srs` for SRS and `r power_guided` for guided saturation. At β = 1.5, guided saturation needed `r ceiling(n80_co$N80_Tdf_Mean[n80_co$Design_ID == 8L])` colleges for 80% power and SRS needed `r ceiling(n80_co$N80_Tdf_Mean[n80_co$Design_ID == 9L])`.
 
-<p class="fig-note">Control only uses β = 1.5 because no design reached 80% power at β = 1.</p>
 :::
 
 ::: {.notes}
@@ -633,7 +632,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 
 -----
 
-- **Question: Why do the two panels use different effect sizes?** Under control only spillover no design reached 80 percent power at an effect of one with all 58 colleges, so that panel uses 1.5, where the saturation designs reach it with 28 colleges.
+- **Question: Why do the two panels use different effect sizes?** Under control only spillover no design reached 80 percent power at an effect of one with all 58 colleges, which means that panel uses 1.5, where the saturation designs reach it with 28 colleges.
 - **Question: What do the bars, whiskers, light bars and parenthetical numbers show?** Bars are means over the four planning years and whiskers are the range. Light bars drawn at 58 mark designs that did not reach 80 percent power with all 58 colleges in at least one year, and the number in parentheses gives how many of the four years that happened.
 - **Question: What settings does the figure assume?** Random volunteering, ρ = 0.5 and ψ = 0.8β.
 - **Question: Why does more participation help so little under control only spillover?** Power rose slowly beyond about 40 colleges. When nearly every college participates, nearly every control has a treated neighbor, which means spillover exposure varies little and is hard to separate from treatment. Non-participating neighbors restore some of that variation, as do the saturation designs. For Checkerboard at a treatment effect of 1.5, with ρ = 0.5, ψ = 0.8β and random volunteering, power averaged 64.7 percent with 29 colleges and 33.9 percent with 58.
@@ -708,7 +707,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 - **Question: What were the numbers behind the take-home?** Under control only, guided saturation lowered grid MSE by `r grid_reduction` and North Carolina MSE by `r paste(nc_igs_drop, collapse = ' to ')`, and its worst-decile error was `r sprintf('%.2f', tail$Worst10_Ratio_SRS[2])` times that of SRS in the refined settings ($\rho = 0$ and $0.5$, $\psi = 0.8$). Under both arms it had `r grid_increase` higher grid MSE and was within about 3 percent of SRS in North Carolina.
 - **Question: What should a trial team do if they do not know which spillover regime holds?** Ask which regime is plausible and how many colleges are likely to join. When spillover mainly reaches controls and most colleges join, consider the two saturation designs first. When it reaches both arms, SRS and the saturation designs are reasonable choices.
 - **Question: Why does guided saturation use incidence if Saturation Quadrants performs the same?** Their pooled MSE was similar (0.090 and 0.091), which suggests the saturation structure accounts for most of the gain. Incidence guidance places more treatment in higher-incidence regions when regions differ. In North Carolina the regions differ little, and guided saturation treated 51.1 percent of summed rates against 50.4 percent.
-- **Question: What about the other designs?** Checkerboard and 2×2 Blocking did not improve on SRS on the grid. High Incidence Focus uses a fixed assignment and relies on the outcome model. Isolation Buffer had 25.7 percent lower control-only grid error but treats fewer colleges (about 16) and was about 3.8 times SRS under both arms. All of these results assume queen neighbors and the true exposure form.
+- **Question: What about the other designs?** Checkerboard and 2×2 Blocking did not improve on SRS on the grid. High Incidence Focus uses a fixed assignment and relies on the outcome model. Isolation Buffer had 25.7 percent lower control-only grid error but treats fewer clusters (about 21 of 100 on the grid and 16 of 58 in North Carolina) and was about 3.8 times SRS under both arms. All of these results assume queen neighbors and the true exposure form.
 - **Question: Is the comparison fair to Isolation Buffer?** It compares the designs as specified, not at equal cost, and the number treated is part of each design.
 
 <!-- Chapter 3 lines 488 and 597–605. -->
@@ -746,7 +745,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 -----
 
 - **Question: What happens if the spillover form is wrong?** The primary fit includes the true exposure form. When the spillover term is omitted on the grid, bias at a treatment effect of one ranged from −0.400 to −0.121 and coverage from 0.536 to 0.907. A different exposure form or neighbor definition from the generator remains open.
-- **Question: What about neighbors across water or other barriers?** Neighbors here share a border (queen) or an edge (rook). Whether colleges across water or a county line interact is for the investigators to decide, and the guidance was largely the same under rook neighbors.
+- **Question: What about neighbors across water or other barriers?** Queen neighbors share an edge or a corner, and rook neighbors share only an edge. Whether colleges across water or a county line interact is for the investigators to decide, and the guidance was largely the same under rook neighbors.
 - **Question: Do other spatial models change the guidance?** It largely held with conditional autoregressive (CAR) models, a Bayesian spatial lag model, and rook neighbors. A Bayesian CAR fit to strongly dependent spatial lag data lost the saturation advantage.
 - **Question: How certain are the worst-decile estimates?** They use relatively few allocations, and worst-decile membership was uncertain in all 112 refinement settings (Jaccard overlap 0 to 0.25, with 61 to 86 percent of the variance from outcome noise).
 - **Question: What should the trial team decide first?** The education endpoint and who is assessed, how the program spreads, how many colleges would join, and whether to target rates or deaths.

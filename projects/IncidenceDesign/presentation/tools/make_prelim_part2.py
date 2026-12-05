@@ -17,7 +17,9 @@ What it does (author decisions, 2026-12-01):
     neighbors), and frames the outcome-model script as Part I's model plus the incidence term;
   - adds a Part II divider, prefixes footer labels with "Part II", recomputes the speaker-note
     running times within the part, and marks where the backup slides start.
-The standalone deck is the source of truth: fix slides there and rerun this script.
+HISTORICAL (2026-12-05): this script produced the first prelim Part II. Since then
+prelim-slides/part2_incidence.qmd has been revised by hand and is the source of truth; the
+standalone deck was rebuilt from it. Do not rerun this script: it would overwrite those revisions.
 """
 import re
 from pathlib import Path
