@@ -155,6 +155,25 @@ stopifnot(nrow(rectangular_exposure) == 4L, nrow(bss_by_regime) == 16L,
           sum(bss_exposure$collinear_CO[bss_exposure$grid == "3x3"]) == 1L,
           co_ind$BSS_max == co_ind$SRS_max,
           is.finite(rhohat_med))
+
+# Allocation-level numbers for the two follow-up backup slides (2×4, control only, ψ = 0.5, ρ = 0.01).
+# Source: ../figures/followup_allocations.csv, written by tools/make_part1_followup_figures.R from the saved results.
+fa <- read.csv("../figures/followup_allocations.csv", colClasses = c(trt = "character"))
+ft <- read.csv("../figures/followup_allocation_tiers.csv", check.names = FALSE, colClasses = c(end_clusters_treated = "character"))
+mn <- function(x) sub("^-", "−", f2(x))   # signed two-decimal value with a true minus sign
+ext <- fa[fa$MSE > 1, ]
+mod <- fa[fa$outlier & fa$MSE < 1, ]
+bss_min <- min(fa$MSE[fa$is_BSS])
+low <- fa[fa$MSE < bss_min, ]
+small <- fa[order(fa$MSE), ][1:4, ]
+ci_raw <- read.csv(csv_path("TrtSpill", "2x4", co_dep$Psi, co_dep$Rho))
+ci_ext <- ci_raw$MSE[ext$combo]
+stopifnot(nrow(fa) == 70L, nrow(ext) == 2L, all(ext$n_exposed == 2L), nrow(mod) == 6L,
+          all(mod$all_exposed), all(mod$end_trt >= 3L), all(low$n_exposed[!low$all_exposed] == 3L),
+          all(low$end_trt[low$all_exposed] <= 1L), sum(ft$n) == 48L, sum(small$all_exposed) == 1L, small$all_exposed[1], nrow(ci_raw) == 70L)
+fb <- read.csv("../figures/followup_allocations_both_arms.csv", colClasses = c(trt = "character"))
+fb_out <- fb[fb$outlier, ]; fb_out <- fb_out[order(-fb_out$MSE), ]
+stopifnot(nrow(fb_out) == 4L, fb_out$is_BSS[4], all(fb_out$trt[1:2] %in% ext$trt))
 ```
 
 ## {.title-slide-custom data-menu-title="Title" data-footer-part=""}
@@ -358,7 +377,7 @@ $\beta$ is the treatment effect, the effect we want to estimate. $x_i = 1$ if cl
 ::: {.card .navy}
 <h3>Spillover effect</h3>
 
-$\psi$ is an added effect for clusters neighboring other treated clusters (depending on the spillover mechanism), where $z_i = 1$ if cluster $i$ is exposed to spillover.
+$\psi$ is an added effect for clusters neighboring other treated clusters, where $z_i = 1$ if cluster $i$ is exposed to spillover.
 :::
 ::: {.card}
 <h3>Spatial dependence</h3>
@@ -491,28 +510,34 @@ $w_{ij}$ weights neighbor $j$'s outcome for cluster $i$. In the fitted model, $w
 
 ## Under spatial dependence, BSS avoids the largest-error allocations in the 2×4 grid {#with-dependence-bss-avoided-the-largest-errors-on-the-2x4-grid data-menu-title="Largest errors" data-footer-part="Simulation Results"}
 
-<img class="fig-full" src="../figures/standalone_risk_dependence.png" alt="Assignment errors under control-only spillover with spatial dependence" style="max-height: 640px;">
+<img class="fig-full" src="../figures/prelim_risk_dependence.png" alt="Assignment errors under control-only spillover with spatial dependence, with two large outlier allocations drawn as an inset" style="max-height: 640px;">
 
-<p class="fig-note">2×4 grid, control-only spillover, ψ = `r co_dep$Psi`, ρ = `r co_dep$Rho`. Each point is one assignment. The horizontal axis uses a square-root scale.</p>
+<p class="fig-note">2×4 grid, control-only spillover, ψ = `r co_dep$Psi`, ρ = `r co_dep$Rho`. Each point is one assignment. The dashed line is the SRS mean, `r f2(co_dep$SRS_mean)`. The inset shows two large outlier allocations. The horizontal axis uses a square-root scale.</p>
 
 ::: {.card .navy style="text-align: center; font-size: 1.15em; width: fit-content; margin: 0.6em auto 0; padding-left: 1.6em; padding-right: 1.6em;"}
 Worst assignment MSE: <strong>`r f2(co_dep$BSS_max)`</strong> (BSS), <strong>`r f2(co_dep$SRS_max)`</strong> (SRS)
 :::
 
 ::: {.notes}
-[0.75 min | running 11.25]
+[1 min | running 11.5]
 
 - This slide shows every allocation eligible under SRS on the 2×4 grid, with control-only spillover, spatial dependence and ψ = `r co_dep$Psi`. Each point is one allocation, placed by its mean squared error, and the dashed line is the SRS mean. The two diamonds are the BSS allocations, and both fall to the left of that mean.
 
-- With SRS, a trial could draw any of these points. `r n_srs_above` of the `r n24` have a higher error than the worse BSS allocation, and the worst is `r f2(co_dep$SRS_max)`, about `r round(co_dep$SRS_max / co_dep$BSS_max)` times larger.
+- With SRS, a trial could draw any of these points. `r n_srs_above` of the `r n24` have a higher error than the worse BSS allocation, and the worst is `r f2(co_dep$SRS_max)`, about `r round(co_dep$SRS_max / co_dep$BSS_max)` times larger. The two points at the far right are mirror images. Each treats one end half of the grid, as the inset shows.
 
 - This pattern depends on spatial dependence. Without it, a checkerboard was among the largest-error SRS allocations.
 
 -----
 
+- **Question: What does the dashed line show?** It is the SRS mean, the average MSE over all `r n24` allocations, `r f2(co_dep$SRS_mean)`. The SRS median is `r f2(co_dep$SRS_median)` and the BSS mean is `r f2(co_dep$BSS_mean)`.
+
+- **Question: Which allocations have lower error than BSS?** `r nrow(low)` of the `r n24` are below the lower BSS error of `r f2(bss_min)`. Of these, `r sum(!low$all_exposed)` leave one control unexposed and `r sum(low$all_exposed)` expose all four controls. Those `r sum(low$all_exposed)` treat at most one of the four corner clusters (backup slide on the scatter allocations).
+
+- **Question: Why do the allocations that expose every control sit in groups near 0.25, 0.50 and 0.75?** Among the 48 that expose every control, the groups follow the number of treated corner clusters, which are the four clusters in the outer two columns. With 0 or 1 treated, MSE is `r f2(ft$mse_min[1])` to `r f2(ft$mse_max[1])`. With 2 treated, which includes both BSS allocations, it is `r f2(ft$mse_min[2])` to `r f2(ft$mse_max[2])`. With 3 or 4 treated, it is `r f2(ft$mse_min[3])` to `r f2(ft$mse_max[3])`. The ranges do not overlap, and the error in each is mostly bias. Why corner clusters matter has not been established.
+
 - **Question: Isn't comparing the two maximums unfair, since SRS has more allocations?** Yes, a maximum over 70 allocations tends to be larger than one over 2. That is why the notes also count how many SRS allocations exceed the worse BSS allocation (`r n_srs_above` of `r n24`).
 
-- **Question: What do the two largest-error allocations look like?** The two largest errors (MSE `r f2(top_alloc$MSE[1])` and `r f2(top_alloc$MSE[2])`) belong to the allocations that treat one contiguous half of the grid, clusters 1 to 4 or clusters 5 to 8, with all controls on the other half. Only 2 of the 4 controls are exposed in each. The next four largest errors are `r f2(min(top_alloc$MSE[3:6]))` to `r f2(max(top_alloc$MSE[3:6]))`, and each of those allocations exposes all four controls.
+- **Question: What do the two largest-error allocations look like?** They are mirror images (inset and backup slide on the scatter allocations). The two largest errors (MSE `r f2(top_alloc$MSE[1])` and `r f2(top_alloc$MSE[2])`) belong to the allocations that treat one contiguous half of the grid, clusters 1 to 4 or clusters 5 to 8, with all controls on the other half. Only 2 of the 4 controls are exposed in each. The next four largest errors are `r f2(min(top_alloc$MSE[3:6]))` to `r f2(max(top_alloc$MSE[3:6]))`, and each of those allocations exposes all four controls.
 
 - **Note: ρ.** The result is for ρ = `r co_dep$Rho` on the generating scale (about 0.5 fitted). The no-dependence case is on the control-only results slide, where BSS has the higher mean.
 
@@ -549,7 +574,7 @@ Potential block stratified sampling allocation across the NC map of judicial dis
 :::
 
 ::: {.notes}
-[1.25 min | running 12.5]
+[1.25 min | running 12.75]
 
 - Here we apply block stratified sampling to the proposed trauma-informed supervision trial. The intervention is a training program for probation officers who supervise specialty caseloads. Officers within an office work together, and we therefore assign whole districts rather than individual officers.
 
@@ -605,7 +630,7 @@ Potential block stratified sampling allocation across the NC map of judicial dis
 :::
 
 ::: {.notes}
-[1 min | running 13.5]
+[1 min | running 13.75]
 
 - The main consideration for choosing an assignment rule is how spillover is expected to propagate. When it reaches control clusters only and outcomes are spatially dependent, BSS had lower average error on all three grids, and on the 2×4 grid it avoided the largest single-allocation errors: the worst MSE was `r f2(co_dep$SRS_max)` for SRS and `r f2(co_dep$BSS_max)` for BSS. At the largest spillover effect, the means were nearly equal on the 2×4 and 3×4 grids.
 
@@ -648,7 +673,7 @@ Potential block stratified sampling allocation across the NC map of judicial dis
 :::
 
 ::: {.notes}
-[0.75 min | running 14.25]
+[0.75 min | running 14.5]
 
 - A few limitations apply to these simulations. They cover small regular grids, with one neighbor structure for both spillover and spatial dependence and a binary exposure indicator. With binary exposure, once one neighbor is treated, a second treated neighbor adds nothing, but a real intervention might spread more strongly when several nearby districts are treated, or more weakly over longer distances. Spillover and spatial dependence were varied over a limited set of values, and checkerboards expose every control cluster.
 
@@ -691,7 +716,7 @@ Bureau of Justice Assistance, 15PBJA-24-GG-01896-PRJH (NC Department of Adult Co
 <p class="questions-welcome">Questions welcome</p>
 
 ::: {.notes}
-[0.25 min | running 14.5]
+[0.25 min | running 14.75]
 
 - Thank you to Andrew Walther and Tonya Van Deinse, and to the North Carolina Department of Adult Correction. I welcome your questions.
 :::
