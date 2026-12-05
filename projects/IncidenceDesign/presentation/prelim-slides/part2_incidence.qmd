@@ -701,17 +701,17 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 
 ## Investigators should consider saturation designs when spillover primarily reaches control clusters {.long-title data-menu-title="Take-home" data-footer-part="Part II - Discussion"}
 
-<div class="take-blue">With most colleges participating and spillover reaching mainly controls, both saturation designs beat SRS.</div>
+<div class="take-blue" style="font-size: 0.98em; padding: 0.85em 1em; margin: 0.6em 0 1.1em;">With most colleges participating and spillover reaching mainly controls, both saturation designs beat SRS.</div>
 
-::: {.cards .two .take-cards}
-::: {.card}
+::: {.cards .two .take-cards style="font-size: 1.12em; align-items: stretch; min-height: 400px;"}
+::: {.card style="padding: 0.8em 1.1em;"}
 <h3>Control only</h3>
 
 - Guided saturation lowered MSE relative to SRS by `r grid_reduction` on the grid and by `r paste(sprintf('%.0f%%', as.numeric(sub('%', '', nc_igs_drop))), collapse = ' to ')` in North Carolina.
 - Its worst-decile error in North Carolina was `r sprintf('%.2f', tail$Worst10_Ratio_SRS[2])` times that of SRS.
 - At β = 1.5, power needed `r ceiling(n80_co$N80_Tdf_Mean[n80_co$Design_ID == 8L])` colleges for guided saturation and `r ceiling(n80_co$N80_Tdf_Mean[n80_co$Design_ID == 9L])` for SRS.
 :::
-::: {.card .navy}
+::: {.card .navy style="padding: 0.8em 1.1em;"}
 <h3>Both arms</h3>
 
 - No design was detectably better than SRS.
