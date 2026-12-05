@@ -32,3 +32,12 @@ The standalone simulation slide uses a nested flowchart to show replication
 within each allocation and how allocation-level MSE is compared across designs.
 Edit the flowchart and equation in the standalone Quarto source. Its layout is
 in `standalone/theme/deck.css`.
+
+**Dr. Lin follow-ups (2026-12-05).** The error-scatter slide uses
+`figures/prelim_risk_dependence.png` (labeled SRS mean and a thumbnail inset of
+the two largest-error allocations) in the prelim, standalone and conference
+decks. `tools/make_part1_followup_figures.R` builds it, the outlier backup
+slides' figures and `figures/followup_*.csv`; run it from the project root. The
+prelim deck moved the "where BSS ranks" slide to backup and trimmed the
+neighbor-definition script to save time. The standalone and conference decks
+keep both slides in the main talk.
