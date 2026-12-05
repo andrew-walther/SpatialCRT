@@ -533,16 +533,16 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 - **Question: How reliable is the tail?** Under control only spillover, guided saturation's 90th-percentile and worst-decile values were below SRS in all 200 units. The worst-decile membership is less certain than the mean, because each assignment has finitely many simulated outcomes.
 :::
 
-## SUD deaths were identified from death certificates with a validated algorithm {data-menu-title="SUD case identification" data-footer-part="Part II - Case Study"}
+## SUD deaths were identified from death certificates with a screening algorithm {data-menu-title="SUD case identification" data-footer-part="Part II - Case Study"}
 
 ::: {.columns}
-::: {.column width="64%"}
+::: {.column width="54%"}
 <img src="../figures/fig_case_identification_deck.png" class="fig-full" style="max-height:755px;" alt="Death certificate exclusions and presumed sudden unexpected death counts">
 :::
-::: {.column width="36%"}
+::: {.column width="46%"}
 ::: {.side-cards}
-<div class="card"><strong>Validated algorithm.</strong> The Gan algorithm was validated against SUDDEN physician adjudication. <span class="cite">Gan et al., J Gen Intern Med 2019</span></div>
-<div class="card navy"><strong>Final count.</strong> `r counts[1]` deaths over `r counts[2]` person-years, including heart-failure deaths.</div>
+<div class="card"><strong>Validated algorithm.</strong> A published algorithm (Gan et al., 2019), validated against SUDDEN physician adjudication (Habib 2026), identified presumed SUD deaths from death certificates.</div>
+<div class="card navy"><strong>Final SUD count.</strong> `r counts[1]` deaths over `r counts[2]` person-years (`r sprintf("%.1f", 100000 * deaths / person_years)` per 100,000). The corrected numerator includes heart-failure deaths judged to be sudden.</div>
 :::
 :::
 :::
@@ -550,9 +550,15 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 ::: {.notes}
 [0.25 min | running 11.25]
 
-- Ashkan Habib applied the algorithm to North Carolina death certificates. It excludes institutional, external-cause, and cancer deaths. The count includes heart-failure deaths, which the algorithm treats as presumed SUD.
+- Sudden unexpected death cases were identified from North Carolina death certificates for 2018 to 2021 with a validated screening algorithm. The final presumed sudden death count is about 23,500 over about 25.6 million person-years, which is approximately 92 cases per 100,000.
 
-<!-- Chapter 3 lines 376–405; case-identification source table and observed aggregates. -->
+-----
+
+- **Question: How does the algorithm work?** It starts from all 412,514 NC deaths in 2018–2021 and keeps 111,665 among adults aged 18–64. It excludes deaths in hospitals, hospice, nursing homes and other institutions, then suicides, homicides, accidents and expected cancer deaths. Habib's version also excludes COVID-19 and chronic end-stage causes such as cirrhosis, and heart and renal failure.
+- **Question: Why include heart-failure deaths?** Habib's earlier numerator excluded them as presumed non-sudden. The corrected numerator includes the heart-failure deaths judged to be sudden, which makes the total larger. The case study uses the corrected numerator.
+- **Question: Has the algorithm been validated?** Habib reports validation against the SUDDEN study, where physician panels adjudicated cases from health records, EMS and death-certificate reports. Habib also notes the algorithm does not have perfect sensitivity and specificity. The validation applies to the algorithm as Habib ran it, before the heart-failure correction.
+- **Question: Why is the North Carolina rate (92 per 100,000) higher than national estimates?** The sources differ in case definition, age range and period, and the chapter does not quantify how much each difference contributes.
+- **Question: Can the data be shared?** The county death-certificate data are restricted under IRB protocol 14-2036, and we report only 58-cluster summaries.
 :::
 
 ## SUD incidence in North Carolina is heterogeneous in space and time {data-menu-title="Incidence maps" data-footer-part="Part II - Case Study"}
