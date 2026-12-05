@@ -101,3 +101,83 @@ p3 <- draw(make_cells(ex, lab3), 4, lab3) +
         panel.spacing = grid::unit(10, "pt"))
 ggsave("presentation/figures/fig_followup_examples.png", p3, width = 13, height = 4.6, dpi = 150,
        bg = "white", device = ragg::agg_png)
+
+## Figure 4: prelim copy of the largest-error scatter, with the dashed line labeled and an inset ----
+# Same data, scale and styling as standalone_risk_dependence.png (make_standalone_review_figures.R),
+# saved under a prelim name so the standalone deck is unchanged.
+suppressPackageStartupMessages(library(cowplot))
+theme_set(theme_minimal(base_size = 19) +
+            theme(legend.position = "bottom", panel.grid.minor = element_blank(),
+                  strip.text = element_text(face = "bold")))
+rd <- d
+rd$exposed <- ifelse(rd$all_exposed, "Every control exposed", "At least one unexposed control")
+srs_mean <- mean(rd$MSE)
+stopifnot(!rd$all_exposed[which.max(rd$MSE)], all(rd$all_exposed[rd$is_BSS]))
+scatter <- ggplot(rd, aes(MSE, 0)) +
+  geom_vline(aes(xintercept = srs_mean, linetype = "SRS mean"), colour = "#5B6675", linewidth = 1) +
+  geom_point(data = subset(rd, !is_BSS), aes(colour = exposed),
+             position = position_jitter(width = 0, height = 0.18, seed = 10), size = 4.2, alpha = 0.82) +
+  geom_point(data = subset(rd, is_BSS), aes(shape = "BSS assignments"), size = 5.7, fill = navy, colour = navy) +
+  annotate("text", x = srs_mean, y = 0.265, label = sprintf("SRS mean %.2f", srs_mean),
+           hjust = -0.08, vjust = 1, size = 8.5, colour = "#5B6675") +
+  scale_x_sqrt(limits = c(0, NA), breaks = c(0, 0.1, 0.25, 0.5, 1, 1.5, 2, 2.5)) +
+  scale_y_continuous(limits = c(-0.27, 0.27), breaks = NULL) +
+  scale_shape_manual(NULL, values = c("BSS assignments" = 23)) +
+  scale_linetype_manual(NULL, values = c("SRS mean" = "dashed")) +
+  scale_colour_manual(NULL, values = c("Every control exposed" = "#8A9099",
+                                       "At least one unexposed control" = "#0072B2")) +
+  labs(x = "MSE - Intervention Effect (square-root scale)", y = NULL) +
+  theme(axis.text = element_text(size = 26), axis.title = element_text(size = 27),
+        legend.text = element_text(size = 26), panel.grid.major.y = element_blank(),
+        legend.box = "horizontal")
+# Inset: the two largest-error allocations (mirror images of each other)
+big2 <- d[order(-d$MSE), ][1:2, ]
+inset <- draw(make_cells(big2, sprintf("MSE %.2f", big2$MSE)), 2, sprintf("MSE %.2f", big2$MSE)) +
+  theme_void(base_size = 20) +
+  theme(legend.position = "none", strip.text = element_text(size = 13, margin = margin(b = 2)),
+        panel.spacing = grid::unit(6, "pt"))
+fig4 <- ggdraw(scatter) + draw_plot(inset, x = 0.83, y = 0.70, width = 0.16, height = 0.17)
+ggsave("presentation/figures/prelim_risk_dependence.png", fig4, width = 18, height = 6.6, dpi = 150,
+       bg = "white", device = ragg::agg_png)
+
+## Figure 5: control-only box-plot outliers at psi = 0.5 (one panel per allocation) ----
+ol <- d[d$outlier, ]; ol <- ol[order(-ol$MSE), ]
+stopifnot(nrow(ol) == 8L)
+lab5 <- sprintf("MSE %.2f", ol$MSE)
+p5 <- draw(make_cells(ol, lab5), 4, lab5) + theme_void(base_size = 18) +
+  theme(legend.position = "bottom", strip.text = element_text(size = 18, margin = margin(b = 4, t = 4)),
+        panel.spacing = grid::unit(10, "pt"))
+ggsave("presentation/figures/fig_followup_outliers_control_only.png", p5, width = 13, height = 5.0, dpi = 150,
+       bg = "white", device = ragg::agg_png)
+
+## Figure 6: both-arms box-plot outliers at psi = 0.5, rho = 0.01 ----
+# Both arms: every cluster with a treated neighbor is exposed, treated or control (amber circle).
+rawb <- read.csv(csv_path("TrtSpill", "2x4", 0.5, 0.01)); stopifnot(nrow(rawb) == 70L)
+db <- data.frame(combo = 1:70, MSE = rawb$MSE, bias = rawb$bias, variance = rawb$variance,
+                 is_BSS = 1:70 %in% bss_idx[["2x4"]])
+db$trt <- sapply(combos, paste, collapse = "")
+db$n_exposed <- sapply(combos, function(t) sum(sapply(1:8, function(k) any(nb[[as.character(k)]] %in% t))))
+db$outlier <- db$MSE %in% boxplot.stats(db$MSE)$out
+write.csv(db[order(-db$MSE), ], "presentation/figures/followup_allocations_both_arms.csv", row.names = FALSE)
+olb <- db[db$outlier, ]; olb <- olb[order(-olb$MSE), ]
+cells6 <- do.call(rbind, lapply(seq_len(nrow(olb)), function(i) {
+  t <- combos[[olb$combo[i]]]
+  data.frame(panel = i, pos, arm = ifelse(1:8 %in% t, "Intervention", "Control"),
+             exposed = sapply(1:8, function(k) any(nb[[as.character(k)]] %in% t)))
+}))
+lab6 <- sprintf("%sMSE %.2f", ifelse(olb$is_BSS, "BSS: ", ""), olb$MSE)
+names(lab6) <- seq_along(lab6)
+cells6$panel <- factor(cells6$panel, levels = seq_along(lab6))
+p6 <- ggplot(cells6, aes(x, y)) +
+  geom_tile(aes(fill = arm), colour = "white", linewidth = 1.6) +
+  geom_point(data = subset(cells6, exposed), aes(colour = "Exposed to spillover"), shape = 21,
+             fill = amber, size = 11, stroke = 1.4, colour = "white") +
+  facet_wrap(vars(panel), ncol = 4, labeller = as_labeller(lab6)) + coord_equal() +
+  scale_fill_manual(NULL, values = c(Intervention = navy, Control = light)) +
+  guides(colour = "none") +
+  theme_void(base_size = 18) +
+  theme(legend.position = "bottom", strip.text = element_text(size = 18, margin = margin(b = 4, t = 4)),
+        panel.spacing = grid::unit(10, "pt"))
+ggsave("presentation/figures/fig_followup_outliers_both_arms.png", p6, width = 13, height = 2.9, dpi = 150,
+       bg = "white", device = ragg::agg_png)
+print(olb[, c("trt", "MSE", "bias", "variance", "n_exposed", "is_BSS")])
