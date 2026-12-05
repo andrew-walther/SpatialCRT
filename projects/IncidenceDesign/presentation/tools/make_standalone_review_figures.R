@@ -14,7 +14,7 @@ theme_set(theme_minimal(base_size = 19) +
                   legend.position = "bottom",
                   plot.margin = margin(12, 16, 12, 16)))
 out <- "presentation/figures"
-regimes <- c("Controls only", "Both arms")
+regimes <- c("Control only", "Both arms")
 names(regimes) <- c("control_only", "both")
 
 # Yearly mean squared error relative to SRS ----
@@ -51,7 +51,7 @@ accuracy <- ggplot(annual, aes(Year, design, fill = log2(ratio))) +
   geom_tile(colour = "white", linewidth = 0.7) +
   geom_text(aes(label = sprintf("%.2f", ratio)), size = 9.0) +
   # Highlight box: guided saturation, all four years, controls-only spillover
-  geom_rect(data = data.frame(regime = factor("Controls only", levels = regimes),
+  geom_rect(data = data.frame(regime = factor("Control only", levels = regimes),
                               xmin = 0.5, xmax = length(years) + 1.5, ymin = 0.5, ymax = 1.5),
             aes(xmin = xmin, xmax = xmax, ymin = ymin, ymax = ymax), inherit.aes = FALSE,
             fill = NA, colour = "#13294B", linewidth = 2.2) +
@@ -121,7 +121,7 @@ curve <- cbind(power_mean[1:4], as.data.frame(power_mean$Power_Tdf))
 curve$design <- factor(power_designs[as.character(curve$Design_ID)], levels = power_designs)
 panel_labels <- c("Control only (β = 1)", "Both arms (β = 1)",
                   "Control only (β = 1.5)", "Both arms (β = 1.5)")
-curve$panel <- factor(sprintf("%s (β = %s)", sub("Controls only", "Control only", regimes[curve$Regime]),
+curve$panel <- factor(sprintf("%s (β = %s)", sub("Control only", "Control only", regimes[curve$Regime]),
                               curve$Tau), levels = panel_labels)
 stopifnot(!anyNA(curve[c("design", "panel")]),
           all(with(curve, lo <= mean & mean <= hi)))
