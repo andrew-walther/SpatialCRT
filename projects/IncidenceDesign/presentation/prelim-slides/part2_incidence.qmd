@@ -636,13 +636,17 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 
 ## The number of colleges needed for 80% power depends on the spillover regime and effect size {data-menu-title="Power" data-footer-part="Part II - Case Study"}
 
-<img src="../figures/prelim2_main_colleges_needed.png" alt="Colleges needed for 80% power under two spillover regimes and selected effects" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:470px!important;object-fit:contain">
+<img src="../figures/prelim2_main_colleges_needed.png" alt="Colleges needed for 80% power under two spillover regimes and selected effects" style="display:block;margin:0 auto;width:auto!important;height:auto!important;max-width:100%;max-height:580px!important;object-fit:contain">
 
-<p class="fig-note">Numbers in parentheses give the years, out of four, in which all 58 colleges did not reach 80% power. Bars show the mean over the four planning years and whiskers the range. Assumes random volunteering, ρ = 0.5 and ψ = 0.8β. The control only panel uses β = 1.5 because no design reached 80% power at β = 1 with all 58 colleges.</p>
+<p class="fig-note">Parentheses: years, of four, in which 58 colleges did not reach 80% power. Bars: mean of four years; whiskers: range. ρ = 0.5, ψ = 0.8β. Control only uses β = 1.5 because no design reached 80% power at β = 1.</p>
 
+::: {style="font-size:0.9em;"}
 - Under both arms at β = 1, most designs needed `r paste(range(ceiling(na.omit(n80_both$N80_Tdf_Mean))), collapse = ' to ')` colleges. Checkerboard and Isolation Buffer did not reach 80% power with all 58.
 
 - Under control only spillover, power at β = 1 with all `r n_colleges` colleges was `r power_srs` for SRS and `r power_guided` for guided saturation. At β = 1.5, guided saturation needed `r ceiling(n80_co$N80_Tdf_Mean[n80_co$Design_ID == 8L])` colleges for 80% power and SRS needed `r ceiling(n80_co$N80_Tdf_Mean[n80_co$Design_ID == 9L])`.
+
+<p class="fig-note">Parentheses: years, of four, in which 58 colleges did not reach 80% power. Bars: mean of four years; whiskers: range. ρ = 0.5, ψ = 0.8β. Control only uses β = 1.5 because no design reached 80% power at β = 1.</p>
+:::
 
 ::: {.notes}
 [0.75 min | running 14]
