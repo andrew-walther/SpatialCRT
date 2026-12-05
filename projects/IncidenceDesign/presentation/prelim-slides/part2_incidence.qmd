@@ -685,13 +685,18 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 :::
 
 ::: {.notes}
-[0.5 min | running 14.5]
+[0.75 min | running 14.75]
 
-- With control only spillover, fewer participating colleges create exposure variation even under SRS. That reduces the gain from saturation.
+- The plots show power by the number of participating colleges, and the table shows guided saturation's error advantage over SRS under control only spillover. With all 58 colleges the advantage was 22 percent and it progressively shrank down to a 1 percent advantage with 20 participating colleges.
 
-- When higher-incidence colleges were more likely to volunteer, the saturation advantage was 2% or less with 20 or 29 colleges. The plot fixes rho at 0.5 and psi at 0.8 beta. The error ratios in the table average both dependence values, both spillover strengths, and the four planning years.
+- This advantage shrinks with fewer participants because the non-participating neighbors create exposure variation among controls that saturation would otherwise supply. If higher-incidence clusters have a greater likelihood to volunteer, the advantage over SRS was only 2 percent or lower with 20 to 29 colleges.
 
-<!-- Chapter 3 lines 583 and 601, tab:nc-guidance; a3_guidance_ratio_to_srs.csv. -->
+-----
+
+- **Question: What does this mean for a trial with 20 to 30 colleges?** The saturation advantage was 4 to 5 percent with 29 colleges and about 1 percent with 20, which leaves room to weigh logistics and incidence targeting.
+- **Question: How were participating colleges chosen?** At random in the main analysis, with the same random subsets shared by every design and year. In a sensitivity analysis higher-incidence colleges were more likely to volunteer.
+- **Question: How do the other designs do with fewer colleges?** Under both arms Checkerboard and Isolation Buffer stayed worse than SRS at every number of colleges, and the rank-based designs were within 2 percent of SRS, except High Incidence Focus with 40 and 58 colleges (4 and 8 percent below).
+- **Question: What do the table and plot average over?** The table averages ρ of 0 and 0.5, both spillover strengths and the four planning years. The plot fixes ρ at 0.5 and ψ at 0.8β, with bands showing the range across years and the dashed line marking 80 percent power.
 :::
 
 ## Investigators should consider saturation designs when spillover primarily reaches control clusters {.long-title data-menu-title="Take-home" data-footer-part="Part II - Discussion"}
@@ -722,7 +727,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 - High Incidence Focus uses a fixed assignment and relies on the outcome model.
 
 ::: {.notes}
-[1 min | running 15.5]
+[1 min | running 15.75]
 
 - The refined settings are the two NC settings with ρ = 0 and ρ = 0.5 at ψ = 0.8. We simulated them further to tighten the allocation-risk estimates.
 
@@ -758,7 +763,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 <p class="fig-note">The guidance largely held under conditional autoregressive (CAR) models, Bayesian spatial lag, and rook neighbors. A misspecified Bayesian CAR fit lost the saturation advantage.</p>
 
 ::: {.notes}
-[1 min | running 16.5]
+[1 min | running 16.75]
 
 - The main fit includes the true spillover term, so treatment estimates are biased if a model omits it. Historical incidence is treated as fixed, and no outcome data were available, so the education score is an intermediate endpoint. Cluster borders only approximate how the intervention propagates, and some candidate designs treat more or fewer colleges than others.
 
