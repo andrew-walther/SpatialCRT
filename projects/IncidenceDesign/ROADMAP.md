@@ -141,9 +141,11 @@ Move completed items to the [Completed](#-completed) section at the bottom.
   into `code/14_manuscript_supplement_figures.R` for the CTJ SI) rather than fixed at the source.
 
 - [ ] **Presentation slides** `[Priority: Low]` `[Effort: Medium]`
-  `presentation/` holds the SUDDEN meeting deck given 2026-10-29. Prelim Part II
-  (prelim 2026-12-07) is still to be adapted from it; prelim slides are built in
-  `bios-dissertation/slides/`.
+  `presentation/` holds the SUDDEN meeting deck (2026-10-29), the standalone Part II deck
+  (`presentation/standalone/`, the version for Dr. Lin) and the prelim Part II deck
+  (`presentation/prelim-slides/part2_incidence.qmd`, 18 main slides and 26 backups, finalized
+  2026-12-05; edited by hand, so do not rerun `tools/make_prelim_part2.py`). The combined prelim deck
+  is assembled in `bios-dissertation/slides/prelim/`. Oral prelim 2026-12-07.
 
 ## 2026-09 Simulation Revision (step 0.5)
 
@@ -216,7 +218,7 @@ are complete (see the status at the top: `paper/ctj_manuscript/`,
 | **High** | Coauthor approval and IRB/ethics wording | `docs/TODO.md`; `paper/ctj_manuscript/submission_checklist.md` |
 | **High** | CTJ submission | Full chapter, CTJ and supplement |
 | Medium | Final UNC dissertation-template integration when chapters are combined | Canonical Chapter 3 source and approved sync |
-| Low | Prelim Part II slides, adapted from the SUDDEN deck | `presentation/`, then `bios-dissertation/slides/` |
+| Low | Post-prelim: fixed-budget layout experiment follow-ups (year-specific incidence, other maps, partial participation) | `docs/fixed-budget-layout-note.md` on branch `exp/fixed-budget-layout` |
 
 ---
 
@@ -266,6 +268,21 @@ are complete (see the status at the top: `paper/ctj_manuscript/`,
   `results/incidence_coef_2026-11/`. See the [findings](docs/findings/2026-11-25-incidence-coefficient-findings.md)
   and [independent review](docs/reviews/2026-11-25-incidence-coefficient-review.md).
 - The author will decide placement in the Supplementary Information and Chapter 3.
+
+### 2026-12-05 — Fixed-budget layout experiment and prelim Part II finalized
+
+- Dr. Lin asked whether treated colleges should be spread apart or grouped when the budget is small.
+  Codex ran a fixed-budget experiment on branch `exp/fixed-budget-layout` (`code/33_fixed_budget_layout.R`,
+  `code/33_fixed_budget_layout_summary.R`, `results/fixed_budget_layout/`, `docs/fixed-budget-layout-note.md`):
+  58 NC colleges, 15 or 25 treated, seven layouts, β = 1, ψ = 0.8, ρ = 0 and 0.5, 500 assignments × 40
+  outcomes. At 25 treated, spreading apart raised direct-effect MSE to 2.65 and 2.58 times SRS (control only)
+  and about 2.4 times (both arms); a single block ranged from 0.64 times SRS under control only to about 2.0
+  times under both arms; the two saturation designs were 0.78 to 0.89 times (control only) and within about 5% of SRS (both arms).
+  Caveats: one map, pooled incidence ranks, no incidence term in the model, one outcome model. The note now reports
+  split-half allocation risk (the unsplit worst-decile column is inflated). The experiment is not in Chapter 3 or the CTJ manuscript;
+  the prelim Part II backup "Spreading 25 treated colleges apart increased direct-effect error" reports it.
+- Prelim Part II reviewed and finalized (independent review, 40 items, all resolved). The standalone Part II deck
+  was rebuilt from it. No Chapter 3, CTJ or SI changes.
 
 ### 2026-11-24 — Post-prelim CTJ, SI and sensitivity preparation (overnight, proposals only)
 
