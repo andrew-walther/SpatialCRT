@@ -1138,6 +1138,34 @@ $$
 <!-- Chapter 2 lines 527–562; saved rho_mse results; review/notes/2026-10-28-rho-scale-note.md. -->
 :::
 
+## Backup &middot; Allocations behind the outliers on the control-only box plot {.backup-slide data-menu-title="B: Control-only outliers" data-footer-part="Backup"}
+
+<img class="fig-full" src="../figures/fig_followup_outliers_control_only.png" alt="The eight SRS allocations beyond the whiskers of the control-only box plot at spillover 0.5" style="max-height: 640px;">
+
+<p class="fig-note">2×4 grid, control only, ψ = `r co_dep$Psi`, ρ = `r co_dep$Rho`. Supports the slide "Block stratified sampling lowers average error under control-only spillover and spatial dependence". The eight allocations beyond the whiskers of the SRS box plot, ordered by MSE. Navy is intervention, amber is a control exposed to spillover, and gray is an unexposed control.</p>
+
+::: {.notes}
+- **Question: What are the outliers on the control-only box plot?** At ψ = `r co_dep$Psi` there are eight. The two largest, MSE `r f2(ext$MSE[1])` and `r f2(ext$MSE[2])`, are mirror images that each treat one end half of the grid and expose only 2 of the 4 controls. Their error is almost all bias, with a mean estimate `r mn(ext$bias[1])` and `r mn(ext$bias[2])` too high. These two are the largest outliers at every ψ.
+
+- The other six have MSE `r f2(min(mod$MSE))` to `r f2(max(mod$MSE))`. Each exposes all four controls and treats three or four of the four corner clusters, and their bias runs from `r mn(min(mod$bias))` to `r mn(max(mod$bias))`. Exposing fewer controls explains the two largest outliers only. Why a half-grid allocation biases the estimate upward has not been established.
+
+<!-- Source: figures/followup_allocations.csv (tools/make_part1_followup_figures.R). Outliers use the boxplot.stats rule, as the box plot does. -->
+:::
+
+## Backup &middot; Allocations behind the outliers on the both-arms box plot {.backup-slide data-menu-title="B: Both-arms outliers" data-footer-part="Backup"}
+
+<img class="fig-full" src="../figures/fig_followup_outliers_both_arms.png" alt="The four SRS allocations beyond the whiskers of the both-arms box plot at spillover 0.5" style="max-height: 420px;">
+
+<p class="fig-note">2×4 grid, spillover into both arms, ψ = `r co_dep$Psi`, ρ = `r co_dep$Rho`. Supports the slide "Random sampling has smaller average error when spillover affects both arms". The four allocations beyond the whiskers of the SRS box plot, ordered by MSE. Navy is intervention and gray is control. An amber circle marks a cluster exposed to spillover, treated or control.</p>
+
+::: {.notes}
+- **Question: What are the outliers on the both-arms box plot?** At ψ = `r co_dep$Psi` with spatial dependence there are four. The two largest, MSE `r f2(fb_out$MSE[1])` and `r f2(fb_out$MSE[2])`, are the same half-grid allocations as on the control-only plot. Each exposes 6 of the 8 clusters, and the error is mostly bias, about `r mn(fb_out$bias[1])` too high in both.
+
+- The third, MSE `r f2(fb_out$MSE[3])`, treats the middle two columns and exposes all eight clusters, with bias `r mn(fb_out$bias[3])`. The fourth is a BSS allocation, MSE `r f2(fb_out$MSE[4])` and bias `r mn(fb_out$bias[4])`. Most SRS allocations have small error in this setting, with a median of `r f2(median(fb$MSE))`, which is why the BSS allocation falls beyond the whiskers.
+
+<!-- Source: figures/followup_allocations_both_arms.csv (tools/make_part1_followup_figures.R), from the saved TrtSpill results. -->
+:::
+
 ## Backup &middot; Assignment-level error and bias on the 2×4 grid {.backup-slide data-menu-title="B: 2×4 results" data-footer-part="Backup"}
 
 ::: {.columns}
@@ -1177,32 +1205,33 @@ knitr::kable(subset(summary_tab, grid == "2x4" & spill == CI,
 <!-- Source: saved grid tables. -->
 :::
 
-## Backup &middot; Allocations behind the outliers on the control-only box plot {.backup-slide data-menu-title="B: Control-only outliers" data-footer-part="Backup"}
+## Backup &middot; Without spatial dependence, the 2×4 BSS assignments are among the worst {.backup-slide data-menu-title="B: No-dependence errors" data-footer-part="Backup"}
 
-<img class="fig-full" src="../figures/fig_followup_outliers_control_only.png" alt="The eight SRS allocations beyond the whiskers of the control-only box plot at spillover 0.5" style="max-height: 640px;">
+<img class="fig-full" src="../figures/standalone_risk_independent.png" alt="Assignment errors separated by control exposure without spatial dependence" style="max-height: 715px;">
 
-<p class="fig-note">2×4 grid, control only, ψ = `r co_dep$Psi`, ρ = `r co_dep$Rho`. Supports the slide "Block stratified sampling lowers average error under control-only spillover and spatial dependence". The eight allocations beyond the whiskers of the SRS box plot, ordered by MSE. Navy is intervention, amber is a control exposed to spillover, and gray is an unexposed control.</p>
+<p class="fig-note">2×4, control only, ψ = `r co_ind$Psi` and ρ = `r co_ind$Rho`. The dashed line is the SRS mean. Both rules include a worst assignment of MSE `r f3(co_ind$SRS_max)`.</p>
 
 ::: {.notes}
-- **Question: What are the outliers on the control-only box plot?** At ψ = `r co_dep$Psi` there are eight. The two largest, MSE `r f2(ext$MSE[1])` and `r f2(ext$MSE[2])`, are mirror images that each treat one end half of the grid and expose only 2 of the 4 controls. Their error is almost all bias, with a mean estimate `r mn(ext$bias[1])` and `r mn(ext$bias[2])` too high. These two are the largest outliers at every ψ.
+- **Question: How do the largest errors change without spatial dependence?** Both BSS assignments expose all controls and lie in the higher-error group, and at least one of them has the largest observed SRS error.
 
-- The other six have MSE `r f2(min(mod$MSE))` to `r f2(max(mod$MSE))`. Each exposes all four controls and treats three or four of the four corner clusters, and their bias runs from `r mn(min(mod$bias))` to `r mn(max(mod$bias))`. Exposing fewer controls explains the two largest outliers only. Why a half-grid allocation biases the estimate upward has not been established.
-
-<!-- Source: figures/followup_allocations.csv (tools/make_part1_followup_figures.R). Outliers use the boxplot.stats rule, as the box plot does. -->
+<!-- Source: saved 2×4 assignment results. -->
 :::
 
-## Backup &middot; Allocations behind the outliers on the both-arms box plot {.backup-slide data-menu-title="B: Both-arms outliers" data-footer-part="Backup"}
+## Backup &middot; Collinear assignments carry bias of about −ψ {.backup-slide data-menu-title="B: Aliasing and bias" data-footer-part="Backup"}
 
-<img class="fig-full" src="../figures/fig_followup_outliers_both_arms.png" alt="The four SRS allocations beyond the whiskers of the both-arms box plot at spillover 0.5" style="max-height: 420px;">
+In a checkerboard under either spillover mechanism, $z_i=1-x_i$ and the linear predictor identifies only $\alpha+\psi$ and $\beta-\psi$.
 
-<p class="fig-note">2×4 grid, spillover into both arms, ψ = `r co_dep$Psi`, ρ = `r co_dep$Rho`. Supports the slide "Random sampling has smaller average error when spillover affects both arms". The four allocations beyond the whiskers of the SRS box plot, ordered by MSE. Navy is intervention and gray is control. An amber circle marks a cluster exposed to spillover, treated or control.</p>
+| Assignment pattern | Treatment bias in the simulation |
+|---|---|
+| Checkerboard under either mechanism, no spatial dependence | About $-\psi$, or 50–80% of $\beta$ in magnitude |
+| Identifiable 2×4 both-arms comparison | About 1–3% of $\beta$ in magnitude |
 
 ::: {.notes}
-- **Question: What are the outliers on the both-arms box plot?** At ψ = `r co_dep$Psi` with spatial dependence there are four. The two largest, MSE `r f2(fb_out$MSE[1])` and `r f2(fb_out$MSE[2])`, are the same half-grid allocations as on the control-only plot. Each exposes 6 of the 8 clusters, and the error is mostly bias, about `r mn(fb_out$bias[1])` too high in both.
+- **Question: Why can't treatment and spillover be estimated separately in a checkerboard?** Under either mechanism, z equals one minus x, so the model identifies only α + ψ and β − ψ.
 
-- The third, MSE `r f2(fb_out$MSE[3])`, treats the middle two columns and exposes all eight clusters, with bias `r mn(fb_out$bias[3])`. The fourth is a BSS allocation, MSE `r f2(fb_out$MSE[4])` and bias `r mn(fb_out$bias[4])`. Most SRS allocations have small error in this setting, with a median of `r f2(median(fb$MSE))`, which is why the BSS allocation falls beyond the whiskers.
+- In the simulated range, the treatment bias on a checkerboard without spatial dependence is about −ψ, which is 50% to 80% of β. For the identifiable 2×4 both-arms comparison, the bias is 1% to 3% of β.
 
-<!-- Source: figures/followup_allocations_both_arms.csv (tools/make_part1_followup_figures.R), from the saved TrtSpill results. -->
+<!-- Chapter 2 lines 1175–1206; Part I rehearsal questions Q08 and Q10. -->
 :::
 
 ## Backup &middot; Allocations behind the points on the error scatter {.backup-slide data-menu-title="B: Scatter allocations" data-footer-part="Backup"}
@@ -1241,35 +1270,6 @@ knitr::kable(subset(summary_tab, grid == "2x4" & spill == CI,
 - At the same ψ with ρ = `r co34_dep$Rho`, the BSS mean is `r f3(co34_dep$BSS_mean)` and the SRS mean is `r f3(co34_dep$SRS_mean)`. The two means approach one another at ψ = `r co34_high$Psi`.
 
 <!-- Source: saved assignment ranks. -->
-:::
-
-## Backup &middot; Without spatial dependence, the 2×4 BSS assignments are among the worst {.backup-slide data-menu-title="B: No-dependence errors" data-footer-part="Backup"}
-
-<img class="fig-full" src="../figures/standalone_risk_independent.png" alt="Assignment errors separated by control exposure without spatial dependence" style="max-height: 715px;">
-
-<p class="fig-note">2×4, control only, ψ = `r co_ind$Psi` and ρ = `r co_ind$Rho`. The dashed line is the SRS mean. Both rules include a worst assignment of MSE `r f3(co_ind$SRS_max)`.</p>
-
-::: {.notes}
-- **Question: How do the largest errors change without spatial dependence?** Both BSS assignments expose all controls and lie in the higher-error group, and at least one of them has the largest observed SRS error.
-
-<!-- Source: saved 2×4 assignment results. -->
-:::
-
-## Backup &middot; Collinear assignments carry bias of about −ψ {.backup-slide data-menu-title="B: Aliasing and bias" data-footer-part="Backup"}
-
-In a checkerboard under either spillover mechanism, $z_i=1-x_i$ and the linear predictor identifies only $\alpha+\psi$ and $\beta-\psi$.
-
-| Assignment pattern | Treatment bias in the simulation |
-|---|---|
-| Checkerboard under either mechanism, no spatial dependence | About $-\psi$, or 50–80% of $\beta$ in magnitude |
-| Identifiable 2×4 both-arms comparison | About 1–3% of $\beta$ in magnitude |
-
-::: {.notes}
-- **Question: Why can't treatment and spillover be estimated separately in a checkerboard?** Under either mechanism, z equals one minus x, so the model identifies only α + ψ and β − ψ.
-
-- In the simulated range, the treatment bias on a checkerboard without spatial dependence is about −ψ, which is 50% to 80% of β. For the identifiable 2×4 both-arms comparison, the bias is 1% to 3% of β.
-
-<!-- Chapter 2 lines 1175–1206; Part I rehearsal questions Q08 and Q10. -->
 :::
 
 ## Backup &middot; Two to six BSS assignments limit randomization tests {.backup-slide data-menu-title="B: Randomization tests" data-footer-part="Backup"}
