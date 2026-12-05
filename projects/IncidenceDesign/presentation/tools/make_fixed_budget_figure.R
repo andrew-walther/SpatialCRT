@@ -43,14 +43,54 @@ p <- ggplot(d, aes(x = Ratio, y = Layout, colour = Rho)) +
   scale_colour_manual(values = c("0" = "#17365D", "0.5" = "#C8651B"), name = expression(rho)) +
   labs(x = "Direct-effect MSE relative to SRS with 25 treated colleges (log scale; below 1 is better)",
        y = NULL) +
-  theme_bw(base_size = 15) +
+  theme_bw(base_size = 14) +
   theme(panel.grid.minor = element_blank(), legend.position = "bottom",
         strip.background = element_rect(fill = "#E9F0F7"),
         strip.text = element_text(face = "bold", colour = "#17365D"))
 
 pdf_path <- file.path(out, "fixed_budget_layout.pdf")
-ggsave(pdf_path, p, width = 12.2, height = 6.2, device = "pdf")
+ggsave(pdf_path, p, width = 12.2, height = 4.9, device = "pdf")
 result <- system2("pdftocairo", c("-png", "-singlefile", "-r", "190",
                                 shQuote(pdf_path), shQuote(file.path(out, "fixed_budget_layout"))))
 stopifnot("PDF rasterization failed" = result == 0L)
 cat("Wrote", file.path(out, "fixed_budget_layout.png"), "\n")
+
+# Example allocations on the NC map ----
+# One illustrative 25-college allocation per layout: the first sampled draw saved in
+# allocations.csv. Assignment strings follow the row order of W and setup$clusters.
+suppressPackageStartupMessages(library(sf))
+setup <- readRDS(file.path(project, "application/results/real_sud_rev_20261002/setup.rds"))
+g <- sf::st_simplify(setup$clusters, dTolerance = 250)       # display only
+W <- setup$weights$queen$W
+stopifnot(nrow(g) == 58L, identical(dim(W), c(58L, 58L)))
+alloc <- read.csv(file.path(project, "results/fixed_budget_layout/allocations.csv"),
+                  colClasses = c(Assignment = "character"))
+shown <- c("Random", "Spread", "Single block", "Several blocks", "Incidence-Guided Saturation")
+shown_label <- c("SRS (random)", "Spread apart", "Single block", "Three separated blocks",
+                 "Guided saturation")
+maps <- do.call(rbind, lapply(seq_along(shown), function(i) {
+  a <- subset(alloc, M == 25 & Layout == shown[i] & Draw == 1)
+  stopifnot(nrow(a) == 1L)
+  z <- as.integer(strsplit(a$Assignment, "")[[1]])
+  stopifnot(length(z) == 58L, sum(z) == 25L,
+            # row order check: treated-neighbor pairs recomputed from W must equal the saved count
+            sum((W > 0)[z == 1L, z == 1L]) / 2 == a$Treated_Edges)
+  m <- g
+  m$Layout <- shown_label[i]
+  m$Treatment <- factor(z, levels = 0:1, labels = c("Control", "Treated"))
+  m
+}))
+maps$Layout <- factor(maps$Layout, levels = shown_label)
+pm <- ggplot(maps) +
+  geom_sf(aes(fill = Treatment), colour = "white", linewidth = 0.12) +
+  scale_fill_manual(values = c(Control = "#E0E7EF", Treated = "#1F5FA6"), name = NULL) +
+  facet_wrap(~ Layout, nrow = 1) +
+  theme_void(base_size = 14) +
+  theme(legend.position = "none", plot.margin = margin(0, 0, 0, 0),
+        strip.text = element_text(size = 13, margin = margin(b = 2)))
+map_pdf <- file.path(out, "fixed_budget_maps.pdf")
+ggsave(map_pdf, pm, width = 12.2, height = 1.75, device = "pdf")
+result <- system2("pdftocairo", c("-png", "-singlefile", "-r", "190",
+                                shQuote(map_pdf), shQuote(file.path(out, "fixed_budget_maps"))))
+stopifnot("PDF rasterization failed" = result == 0L)
+cat("Wrote", file.path(out, "fixed_budget_maps.png"), "\n")
