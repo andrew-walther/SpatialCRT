@@ -9,6 +9,12 @@
 \usepackage{longtable}
 \usepackage{array}
 \usepackage{needspace}
+\usepackage{newunicodechar}
+\newunicodechar{∘}{\ensuremath{\circ}}
+\newunicodechar{⁻}{\ensuremath{^{-}}}
+\newunicodechar{¹}{\ensuremath{^{1}}}
+\sloppy
+\setlength{\emergencystretch}{3em}
 \hypersetup{colorlinks=true, linkcolor=blue!50!black, urlcolor=blue!50!black}
 \definecolor{keyblue}{RGB}{19,41,75}
 \setlist[itemize]{leftmargin=1.4em, itemsep=0.25em, topsep=0.35em}
@@ -122,6 +128,11 @@ A statewide trial would extend a sudden unexpected death (SUD) prevention progra
   Neighbors now include shared corners (queen contiguity) as well as shared edges, and rook neighbors become a sensitivity analysis. We also compare six candidate designs that use incidence, geography or both.
 \item
   The evaluation is broader. We move from small grids to a 100-cluster grid and to the 58 North Carolina community college service areas, and we add interval coverage and the worst-decile error to the criteria.
+\end{itemize}
+
+\lbl{Likely questions.}
+\begin{itemize}
+\item \key{Why six candidate designs on this slide when the backups compare eight?.} Saturation Quadrants gave nearly the same results as Incidence-Guided Saturation, and Balanced Halves gave nearly the same results as Balanced Quartiles, so the main deck shows one of each pair. The backup slides report all eight (design variants backup).
 \end{itemize}
 
 \needspace{9\baselineskip}
@@ -272,7 +283,7 @@ A statewide trial would extend a sudden unexpected death (SUD) prevention progra
 
 \lbl{Likely questions.}
 \begin{itemize}
-\item \key{Why is guided saturation's mean error here 0.14 and not the 0.135 on the previous slide?.} The allocation-risk study uses only the extreme combinations of ρ and ψ (200 units), and the previous slide pools the full grid (50 paired units), which means the two averages differ.
+\item \key{Why do the means on this slide differ from the previous slide?.} The allocation-risk study uses only the extreme combinations of ρ and ψ (200 units), and the previous slide pools the full grid (50 paired units), which means the two averages differ.
 \item \key{How variable are SRS assignments themselves?.} The worst 10 percent of SRS assignments had a mean conditional MSE 60 percent above that of the average SRS assignment (0.346 against 0.217).
 \item \key{How reliable is the tail?.} Under control only spillover, guided saturation's 90th-percentile and worst-decile values were below SRS in all 200 units. The worst-decile membership is less certain than the mean, because each assignment has finitely many simulated outcomes.
 \end{itemize}
