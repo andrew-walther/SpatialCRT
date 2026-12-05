@@ -701,41 +701,38 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 
 ## Investigators should consider saturation designs when spillover primarily reaches control clusters {.long-title data-menu-title="Take-home" data-footer-part="Part II - Discussion"}
 
-<div class="take-blue">When most colleges participate and spillover primarily reaches controls, both saturation designs reduce average error and allocation risk relative to simple random sampling.</div>
+<div class="take-blue">With most colleges participating and spillover reaching mainly controls, both saturation designs beat SRS.</div>
 
 ::: {.cards .two .take-cards}
 ::: {.card}
 <h3>Control only</h3>
 
-- Guided saturation reduced paired grid MSE by `r grid_reduction`.
-- NC annual reductions were `r paste(nc_igs_drop, collapse = ' to ')`.
-- The worst-decile ratio to SRS was `r sprintf('%.2f', tail$Worst10_Ratio_SRS[2])` in the refined NC settings ($\rho = 0$ and $0.5$, $\psi = 0.8$).
-- Reaching 80% power still requires enough participating colleges (at β = 1.5, guided saturation needed `r ceiling(n80_co$N80_Tdf_Mean[n80_co$Design_ID == 8L])` and SRS needed `r ceiling(n80_co$N80_Tdf_Mean[n80_co$Design_ID == 9L])`).
+- Guided saturation lowered MSE relative to SRS by `r grid_reduction` on the grid and by `r paste(sprintf('%.0f%%', as.numeric(sub('%', '', nc_igs_drop))), collapse = ' to ')` in North Carolina.
+- Its worst-decile error in North Carolina was `r sprintf('%.2f', tail$Worst10_Ratio_SRS[2])` times that of SRS.
+- At β = 1.5, power needed `r ceiling(n80_co$N80_Tdf_Mean[n80_co$Design_ID == 8L])` colleges for guided saturation and `r ceiling(n80_co$N80_Tdf_Mean[n80_co$Design_ID == 9L])` for SRS.
 :::
 ::: {.card .navy}
 <h3>Both arms</h3>
 
-- No design was detectably better than SRS on the grid.
-- Guided saturation had `r grid_increase` higher grid MSE and was within about 3% of SRS in NC.
-- SRS and the saturation designs are both reasonable choices.
+- No design was detectably better than SRS.
+- SRS and the saturation designs are both reasonable.
 :::
 :::
-
-<p class="sub-head">Other designs</p>
-
-- Checkerboard and 2×2 Blocking did not improve on SRS on the grid.
-- High Incidence Focus uses a fixed assignment and relies on the outcome model.
 
 ::: {.notes}
-[1 min | running 15.75]
+[0.75 min | running 15.5]
 
-- The refined settings are the two NC settings with ρ = 0 and ρ = 0.5 at ψ = 0.8. We simulated them further to tighten the allocation-risk estimates.
+- Our overall guidance depends on how many colleges participate and where spillover goes. When most colleges participate and spillover reaches mainly the untreated colleges, both saturation designs had lower error and lower allocation risk than SRS, on the grid and in North Carolina. When spillover reaches both arms, no design was detectably better than SRS.
 
-- The grid and main NC results here assume queen neighbors and the true exposure form. Choice still depends on expected spillover and participation.
+- Power also depends on participation. At an effect of 1.5 under control only spillover, guided saturation needed `r ceiling(n80_co$N80_Tdf_Mean[n80_co$Design_ID == 8L])` colleges and SRS needed `r ceiling(n80_co$N80_Tdf_Mean[n80_co$Design_ID == 9L])`, and with 30 or fewer colleges the saturation advantage was 5 percent or less.
 
-- Under control only spillover at β = 1, power with all `r n_colleges` colleges was `r power_srs` for SRS and `r power_guided` for guided saturation, below 80%. At β = 1.5, guided saturation needed `r ceiling(n80_co$N80_Tdf_Mean[n80_co$Design_ID == 8L])` colleges and SRS needed `r ceiling(n80_co$N80_Tdf_Mean[n80_co$Design_ID == 9L])`. With 30 or fewer colleges the saturation advantage was 5 percent or less. At β = 1, most both-arms designs needed `r paste(n80_range, collapse = ' to ')` colleges.
+-----
 
-- Incidence guidance sends more treatment to high-incidence regions when they differ. The summed rate shares in North Carolina were 51.1 percent guided and 50.4 percent with Saturation Quadrants.
+- **Question: What were the numbers behind the take-home?** Under control only, guided saturation lowered grid MSE by `r grid_reduction` and North Carolina MSE by `r paste(nc_igs_drop, collapse = ' to ')`, and its worst-decile error was `r sprintf('%.2f', tail$Worst10_Ratio_SRS[2])` times that of SRS in the refined settings ($\rho = 0$ and $0.5$, $\psi = 0.8$). Under both arms it had `r grid_increase` higher grid MSE and was within about 3 percent of SRS in North Carolina.
+- **Question: What should a trial team do if they do not know which spillover regime holds?** Ask which regime is plausible and how many colleges are likely to join. When spillover mainly reaches controls and most colleges join, consider the two saturation designs first. When it reaches both arms, SRS and the saturation designs are reasonable choices.
+- **Question: Why does guided saturation use incidence if Saturation Quadrants performs the same?** Their pooled MSE was similar (0.090 and 0.091), which suggests the saturation structure accounts for most of the gain. Incidence guidance places more treatment in higher-incidence regions when regions differ. In North Carolina the regions differ little, and guided saturation treated 51.1 percent of summed rates against 50.4 percent.
+- **Question: What about the other designs?** Checkerboard and 2×2 Blocking did not improve on SRS on the grid. High Incidence Focus uses a fixed assignment and relies on the outcome model. Isolation Buffer had 25.7 percent lower control-only grid error but treats fewer colleges (about 16) and was about 3.8 times SRS under both arms. All of these results assume queen neighbors and the true exposure form.
+- **Question: Is the comparison fair to Isolation Buffer?** It compares the designs as specified, not at equal cost, and the number treated is part of each design.
 
 <!-- Chapter 3 lines 488 and 597–605. -->
 :::
@@ -763,7 +760,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 <p class="fig-note">The guidance largely held under conditional autoregressive (CAR) models, Bayesian spatial lag, and rook neighbors. A misspecified Bayesian CAR fit lost the saturation advantage.</p>
 
 ::: {.notes}
-[1 min | running 16.75]
+[1 min | running 16.5]
 
 - The main fit includes the true spillover term, so treatment estimates are biased if a model omits it. Historical incidence is treated as fixed, and no outcome data were available, so the education score is an intermediate endpoint. Cluster borders only approximate how the intervention propagates, and some candidate designs treat more or fewer colleges than others.
 
