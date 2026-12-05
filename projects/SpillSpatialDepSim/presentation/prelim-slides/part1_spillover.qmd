@@ -772,7 +772,7 @@ stopifnot(nrow(fb_out) == 4L, fb_out$is_BSS[4], all(fb_out$trt[1:2] %in% ext$trt
 
 <img class="fig-full" src="../figures/prelim_risk_dependence.png" alt="Assignment errors under control-only spillover with spatial dependence, with the two largest-error allocations drawn as an inset" style="max-height: 640px;">
 
-<p class="fig-note">2×4 grid, control-only spillover, ψ = `r co_dep$Psi`, ρ = `r co_dep$Rho`. Each point is one assignment. The dashed line is the SRS mean, `r f2(co_dep$SRS_mean)`. The inset shows the two assignments at the far right. The horizontal axis uses a square-root scale.</p>
+<p class="fig-note">2×4 grid, control-only spillover, ψ = `r co_dep$Psi`, ρ = `r co_dep$Rho`. Each point is one assignment. The dashed line is the SRS mean, `r f2(co_dep$SRS_mean)`. The inset shows two large outlier allocations. The horizontal axis uses a square-root scale.</p>
 
 ::: {.card .navy style="text-align: center; font-size: 1.15em; width: fit-content; margin: 0.6em auto 0; padding-left: 1.6em; padding-right: 1.6em;"}
 Worst assignment MSE: <strong>`r f2(co_dep$BSS_max)`</strong> (BSS), <strong>`r f2(co_dep$SRS_max)`</strong> (SRS)
@@ -1127,7 +1127,7 @@ knitr::kable(subset(summary_tab, grid == "2x4" & spill == CI,
 
 <img class="fig-full" src="../figures/fig_followup_outliers_control_only.png" alt="The eight SRS allocations beyond the whiskers of the control-only box plot at spillover 0.5" style="max-height: 640px;">
 
-<p class="fig-note">2×4 grid, control only, ψ = `r co_dep$Psi`, ρ = `r co_dep$Rho`. The eight allocations beyond the whiskers of the SRS box plot, ordered by MSE. Navy is intervention, amber is a control exposed to spillover, and gray is an unexposed control.</p>
+<p class="fig-note">2×4 grid, control only, ψ = `r co_dep$Psi`, ρ = `r co_dep$Rho`. Supports the slide "Block stratified sampling lowers average error under control-only spillover and spatial dependence". The eight allocations beyond the whiskers of the SRS box plot, ordered by MSE. Navy is intervention, amber is a control exposed to spillover, and gray is an unexposed control.</p>
 
 ::: {.notes}
 - **Question: What are the outliers on the control-only box plot?** At ψ = `r co_dep$Psi` there are eight. The two largest, MSE `r f2(ext$MSE[1])` and `r f2(ext$MSE[2])`, are mirror images that each treat one end half of the grid and expose only 2 of the 4 controls. Their error is almost all bias, with a mean estimate `r mn(ext$bias[1])` and `r mn(ext$bias[2])` too high. These two are the largest outliers at every ψ.
@@ -1141,7 +1141,7 @@ knitr::kable(subset(summary_tab, grid == "2x4" & spill == CI,
 
 <img class="fig-full" src="../figures/fig_followup_outliers_both_arms.png" alt="The four SRS allocations beyond the whiskers of the both-arms box plot at spillover 0.5" style="max-height: 420px;">
 
-<p class="fig-note">2×4 grid, spillover into both arms, ψ = `r co_dep$Psi`, ρ = `r co_dep$Rho`. The four allocations beyond the whiskers of the SRS box plot, ordered by MSE. Navy is intervention and gray is control. An amber circle marks a cluster exposed to spillover, treated or control.</p>
+<p class="fig-note">2×4 grid, spillover into both arms, ψ = `r co_dep$Psi`, ρ = `r co_dep$Rho`. Supports the slide "Random sampling has smaller average error when spillover affects both arms". The four allocations beyond the whiskers of the SRS box plot, ordered by MSE. Navy is intervention and gray is control. An amber circle marks a cluster exposed to spillover, treated or control.</p>
 
 ::: {.notes}
 - **Question: What are the outliers on the both-arms box plot?** At ψ = `r co_dep$Psi` with spatial dependence there are four. The two largest, MSE `r f2(fb_out$MSE[1])` and `r f2(fb_out$MSE[2])`, are the same half-grid allocations as on the control-only plot. Each exposes 6 of the 8 clusters, and the error is mostly bias, about `r mn(fb_out$bias[1])` too high in both.
@@ -1155,7 +1155,7 @@ knitr::kable(subset(summary_tab, grid == "2x4" & spill == CI,
 
 <img class="fig-full" src="../figures/fig_followup_examples.png" alt="The two largest-error allocations, the two BSS allocations and the four smallest-error allocations" style="max-height: 640px;">
 
-<p class="fig-note">2×4 grid, control only, ψ = `r co_dep$Psi`, ρ = `r co_dep$Rho`. Navy is intervention, amber is a control exposed to spillover, and gray is an unexposed control.</p>
+<p class="fig-note">2×4 grid, control only, ψ = `r co_dep$Psi`, ρ = `r co_dep$Rho`. Supports the slide "Under spatial dependence, BSS avoids the largest-error allocations in the 2×4 grid". Navy is intervention, amber is a control exposed to spillover, and gray is an unexposed control.</p>
 
 ::: {.notes}
 - **Question: What are the two points at the far right of the scatter?** They are the two allocations in the top row, mirror images that each treat one end half of the grid (clusters 1 to 4 or 5 to 8). The two controls at the far end are unexposed, and the two exposed controls sit between them and the treated clusters. MSE is `r f2(ext$MSE[1])` and `r f2(ext$MSE[2])`, and the error is almost all bias (the mean estimate is `r mn(ext$bias[1])` and `r mn(ext$bias[2])` too high).
