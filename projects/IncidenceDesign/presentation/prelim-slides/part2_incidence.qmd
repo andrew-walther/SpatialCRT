@@ -664,17 +664,17 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 ## When fewer colleges participate in the trial, the advantage of saturation designs shrinks {data-menu-title="Participation" data-footer-part="Part II - Case Study"}
 
 ::: {.columns}
-::: {.column width="67%"}
-<img src="../figures/standalone_participation_power.png" class="fig-full" style="max-height:825px;" alt="Power by number of colleges under the two spillover regimes">
+::: {.column width="70%"}
+<img src="../figures/standalone_participation_power.png" class="fig-full" style="max-height:900px;" alt="Power by number of colleges under the two spillover regimes">
 :::
-::: {.column width="33%"}
+::: {.column width="30%"}
 <table class="deck"><thead><tr><th>Colleges</th><th>Guided saturation error vs SRS</th></tr></thead><tbody>
 <tr><td>`r guide$N[1]`</td><td>`r guide_drop[1]` lower</td></tr>
 <tr><td>`r guide$N[2]`</td><td>`r guide_drop[2]` lower</td></tr>
 <tr><td>`r guide$N[3]`</td><td>`r guide_drop[3]` lower</td></tr>
 <tr><td>`r guide$N[4]`</td><td>`r guide_drop[4]` lower</td></tr>
 </tbody></table>
-<p class="fig-note">Control only, β = 1. The table averages ρ ∈ {0, 0.5}, two spillover strengths and four planning years. The plot fixes ρ = 0.5 and ψ = 0.8β. Bands show the range across years. The dashed line marks 80% power.</p>
+<p class="fig-note">Table: control only, β = 1, averaged over ρ, ψ and years. Plot: ρ = 0.5, ψ = 0.8β; bands show the range across years.</p>
 <div class="card navy take-corner"><strong>Takeaway.</strong> Under control only spillover, the error advantage of guided saturation over SRS fell from `r guide_drop[1]` with all `r guide$N[1]` colleges to `r guide_drop[4]` with `r guide$N[4]`.</div>
 :::
 :::
