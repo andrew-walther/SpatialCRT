@@ -1,0 +1,694 @@
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{needspace}
+\hypersetup{colorlinks=true, linkcolor=blue!50!black, urlcolor=blue!50!black}
+\definecolor{keyblue}{RGB}{19,41,75}
+\setlist[itemize]{leftmargin=1.4em, itemsep=0.25em, topsep=0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\key}[1]{\textcolor{keyblue}{\textbf{#1}}}
+\newcommand{\lbl}[1]{\needspace{5\baselineskip}\textbf{#1}}
+\title{Assigning Treatment in Spatial Cluster Randomized Trials\\with Spillover and Spatial Dependence\\\large Part I of the Preliminary Examination\\[0.8em]\large Presentation Notes}
+\author{Andrew Walther}
+\date{December 7, 2026}
+\begin{document}
+\maketitle
+
+\noindent This companion supports Part I of the preliminary talk, about 20 minutes of main slides. Each slide below has a short guide to what is on it, the spoken script, and the questions that may come up (the same answers sit below the line in the speaker notes). The backup slides follow, each starting with the question it answers. Numbers are sourced in the table at the end. Part I is the accepted \textit{BMC Medical Research Methodology} paper plus the corrected 3$\times$3 and 3$\times$4 results.
+
+\section*{Executive Summary}
+Cluster randomized trials assign whole areas, such as judicial districts, to an intervention. When the intervention can reach neighboring areas (spillover) and neighboring outcomes are related for other reasons (spatial dependence), the rule for choosing which areas are treated can change estimation error. Part I compares two balanced rules with one outcome model: simple random sampling (SRS) and block stratified sampling (BSS), which keeps treated areas from sharing an edge.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Setting.} The spatial lag (SAR) model has intervention effect β, spillover effect ψ and spatial dependence ρ. Grids of 8, 9 and 12 clusters allow every balanced allocation to be enumerated (70, 126 and 924). BSS keeps 2, 6 and 2 of them, and each is a checkerboard or a near-checkerboard.
+\item
+  \textbf{Control-only spillover with spatial dependence.} BSS has the lower mean error on all three grids, and on the 2×4 grid it avoids the largest single-allocation errors (worst MSE 0.19 against 2.39 for SRS at ψ = 0.5). At the largest spillover effect the means are nearly equal on the 2×4 and 3×4 grids.
+\item
+  \textbf{Without spatial dependence.} BSS has the higher mean error on the 2×4 grid (0.262 against 0.173 at ψ = 0.5). Both BSS allocations expose every control, so the exposure indicator is z = 1 − x and the model identifies only β − ψ, a bias of about −ψ.
+\item
+  \textbf{Spillover in both arms.} SRS has the lower mean error in every setting examined, although it contains allocations with errors well above either checkerboard.
+\item
+  \textbf{Take-away.} The expected spillover mechanism should guide the rule. If spillover mainly reaches controls and outcomes are dependent, consider BSS within strata. If a study also needs the spillover effect, check that exposure varies among controls.
+\item
+  \textbf{Limits.} Small regular grids, binary exposure, one neighbor structure, a limited set of ψ and ρ. Part II relaxes several of these. The 2×4 numbers are unchanged from the published paper. The 3×3 and 3×4 numbers carry the post-publication correction.
+\item
+  \textbf{Scale of ρ.} The generator uses a binary weight matrix and the fit uses the row-standardized one, so ρ = 0.01 in the generator is about 0.5 on the fitted scale. The published results are kept.
+\end{itemize}
+
+\section*{Slides}
+
+\needspace{9\baselineskip}
+\subsection*{Slide 1: Part I}
+\textit{Planned time: 0.25 min (running 0.25).}
+
+\lbl{Script.}
+\begin{itemize}
+\tightlist
+\item
+  Part I starts with why trials assign whole areas, then compares two ways to choose which areas get the intervention.
+\end{itemize}
+
+\needspace{9\baselineskip}
+\subsection*{Slide 2: Trials of community programs assign whole areas to a treatment}
+\textit{Planned time: 1.25 min (running 1.5).}
+
+\lbl{On the slide.} A map of areas shaded by arm. Dark areas receive the program, light areas are controls, and arrows show how the program could reach across arms.
+
+\lbl{Script.}
+\begin{itemize}
+\item
+  Consider a program that trains probation officers in new procedures. One district can adopt the program while a neighboring district maintains its current practices. In this example, the district, not the person, is the unit we assign to treatment, although we still measure outcomes for the people each district serves. A trial that assigns whole groups this way is a cluster randomized trial, or CRT. Assigning individuals would mix the intervention and usual practice among officers in the same district.
+\item
+  On the map, the dark areas receive the intervention and the light areas are controls. The arrows show how the program could reach across arms: an officer might share a new practice with a colleague in the next district, or one treatment provider might serve people from both. Randomizing districts lets us compare the two arms, but a control district that borders a treated district is exposed to the program, and its outcomes can then depend on which of its neighbors were treated. The design and the analysis both need to separate the program's own effect from the effect of being next to a treated district.
+\end{itemize}
+
+\lbl{Likely questions.}
+\begin{itemize}
+\item \key{Why not randomize individuals?.} The intervention is delivered to a district, and individual assignment would mix treated and untreated officers in one place, which pulls the estimated effect toward the null.
+\item \key{What about correlation among people within a district?.} It is quantified by the intracluster correlation coefficient, and ignoring it gives standard errors that are too small. This project models spatial dependence among clusters instead. Cluster-level random effects are listed as future work on the Limitations slide.
+\end{itemize}
+
+\needspace{9\baselineskip}
+\subsection*{Slide 3: Neighboring outcomes can be similar for two reasons}
+\textit{Planned time: 1.5 min (running 3).}
+
+\lbl{On the slide.} Two panels. The spillover panel has a dark treated cluster with amber neighbors whose outcomes can change. The spatial dependence panel has no treatment and shows shading that is similar among neighbors.
+
+\lbl{Script.}
+\begin{itemize}
+\item
+  Nearby outcomes can look alike for two reasons, one in each panel. In the spillover panel, the dark center cluster is treated and the amber neighbors are the clusters whose outcomes can change as a result. In our model, ψ is the added effect on a cluster with a treated neighbor.
+\item
+  Spillover has been observed. In northern Ghana, children in compounds without treated bed nets had lower mortality when they lived closer to compounds with treated nets. In western Kenya, untreated children who lived near schools in a deworming program had better health and attendance. Spillover into controls shrinks the gap between the arms, which makes the intervention look less effective than it is.
+\item
+  The spatial dependence panel has no treatment. The shading shows outcomes that are similar among neighbors for other reasons, such as shared courts, treatment providers and labor markets. This follows Tobler's first law: nearby observations tend to be more related than distant ones.
+\item
+  Spillover is the effect of a neighbor's treatment on a cluster's outcome. Spatial dependence links neighboring outcomes with or without treatment. In our model, ρ measures how strongly a cluster's outcome follows its neighbors' outcomes. Ignoring it treats the clusters as independent and biases the standard errors.
+\end{itemize}
+
+\lbl{Likely questions.}
+\begin{itemize}
+\item \key{Can ψ and ρ be told apart?.} ψ attaches to a cluster's own exposure to treated neighbors, and ρ attaches to the outcomes of its neighbors. The model estimates both, and the assignment rule determines how much exposure variation the data contain to estimate ψ.
+\end{itemize}
+
+\needspace{9\baselineskip}
+\subsection*{Slide 4: Spatial CRT analysis methods exist, but guidance is lacking for treatment allocation}
+\textit{Planned time: 1.25 min (running 4.25).}
+
+\lbl{On the slide.} Cards summarizing the literature on spatial methods in cluster randomized trials (spatial variables and spatial models) and a card on the lack of design-stage guidance.
+
+\lbl{Script.}
+\begin{itemize}
+\item
+  A 2017 systematic review by Jarvis and colleagues found 13 cluster randomized trials, in 10 papers, that used spatial methods, and in most of them the spatial analysis was supplementary.
+\item
+  Spatial variables add a measure of nearby treatment to a regression, such as distance to treated households. In a typhoid vaccine trial, Chao and colleagues summed the risk of people living within 100 meters. Spatial models put geographic structure into the random effects, as Silcocks and colleagues did with multiple-membership random effects. In both examples, accounting for location changed the estimated intervention effect.
+\item
+  We found little published guidance on design-stage assignment. The review excluded trials that used only design strategies such as buffer zones and therefore does not tell us how widely they are used or how well they work. The realized assignment also limits which comparisons between exposed and unexposed clusters an analysis can use.
+\item
+  Our contribution is on the design side. We compare two assignment rules with the same outcome model and simulation settings.
+\end{itemize}
+
+\lbl{Likely questions.}
+\begin{itemize}
+\item \key{How do buffer zones fit in?.} A buffer zone drops exposed controls from the analysis, which removes the exposure variation needed to estimate spillover. They are listed as future work, and a backup slide shows the exposure problem.
+\item \key{Did the review find that design-stage methods fail?.} No.~It excluded design-only trials and says nothing about how well they work.
+\item \key{How does Watson and Smith (2025) relate to this work?.} They treat treatment as a continuous dose based on distance to the nearest intervention site and estimate a dose-response function, instead of a discrete cluster-level intervention effect and spillover effect. Our model keeps the two discrete effects, β and ψ, and compares assignment rules.
+\end{itemize}
+
+\needspace{9\baselineskip}
+\subsection*{Slide 5: Proposed probation studies in North Carolina assign counties and larger districts to an intervention}
+\textit{Planned time: 1.5 min (running 5.75).}
+
+\lbl{On the slide.} Left map: North Carolina counties, judicial districts and the four judicial divisions (colors). Right map: the four managed care areas that would serve as strata in the second study.
+
+\lbl{Script.}
+\begin{itemize}
+\item
+  Two probation studies have been proposed in North Carolina, and each assigns whole areas to an intervention. Counties make up numbered judicial districts, and the districts are grouped into four judicial divisions, shown by color on the left map.
+\item
+  The first study would test a trauma-informed supervision program. Officers who manage specialty caseloads would receive intensive training and follow-up sessions. Randomizing individual officers is not feasible, because officers in one county office are likely to affect each other, and the study would therefore assign districts, within divisions.
+\item
+  The second study would test a strategy to improve specialty mental health probation, with cross-training and joint team meetings for probation officers and behavioral health providers. On the right map, the colors are the four managed care areas, and counties would be assigned within each area. Providers and managers can span several counties, so an intervention can be carried into a neighboring control county, and neighbors share providers and local conditions that make their outcomes similar.
+\item
+  Both studies pose the same design question at different geographic scales: which areas should receive the intervention? We study it on small grids first, where every balanced allocation can be examined, and return to the district map after the simulation results.
+\end{itemize}
+
+\lbl{Likely questions.}
+\begin{itemize}
+\item \key{Why districts rather than counties in the first study?.} Randomizing officers is not feasible, and agency logistics favor larger units. Earlier plans for a similar study also used districts to limit spillover.
+\item \key{Why assign within divisions or managed care areas?.} Assigning within these regions keeps treated units from concentrating in one part of the state and controls for region-level policies and provider networks.
+\end{itemize}
+
+\needspace{9\baselineskip}
+\subsection*{Slide 6: Two cluster treatment allocation methods are the focus of this study}
+\textit{Planned time: 1 min (running 6.75).}
+
+\lbl{On the slide.} The two assignment rules, the three conditions that can change which rule does better, and the error measure.
+
+\lbl{Script.}
+\begin{itemize}
+\item
+  Our research question for Part I is ``how does the treatment assignment rule affect estimation error when spillover and spatial dependence are present?'' We compare two rules for choosing which clusters receive the intervention.
+\item
+  Simple random sampling, or SRS, randomly picks a balanced allocation, with half of the clusters treated and half control. Every balanced allocation is equally likely. Block stratified sampling, or BSS, picks at random from only those balanced allocations in which no treated cluster borders another treated cluster, which keeps treated areas apart.
+\item
+  Three conditions can change which rule does better: the size of the spillover effect, the strength of spatial dependence, and the spillover mechanism, meaning which clusters the spillover can reach.
+\item
+  We measure error by the mean squared error of the intervention estimate. We also look at individual allocations, because a rule with low average error can still allow a few allocations with large error, and a trial uses only one allocation.
+\end{itemize}
+
+\lbl{Likely questions.}
+\begin{itemize}
+\item \key{Why compare only SRS and BSS?.} SRS is the standard baseline, and BSS is the simplest restriction that keeps treated clusters apart. Other allocation rules are not compared here.
+\item \key{Why mean squared error?.} The average of the per-allocation MSE equals the average squared bias plus the average variance, and the simulations report bias and variance as well. The backup slide on 2×4 results shows both.
+\end{itemize}
+
+\needspace{9\baselineskip}
+\subsection*{Slide 7: Neighboring clusters are classified by levels of proximity}
+\textit{Planned time: 0.75 min (running 7.5).}
+
+\lbl{On the slide.} Three small grids with one navy reference cluster each. Amber clusters are its neighbors under rook, queen and distance-based rules.
+
+\lbl{Script.}
+\begin{itemize}
+\item
+  Before we can define exposure, we have to decide which clusters count as neighbors. In each panel the navy cluster is the reference, and the amber clusters are its neighbors under that panel's rule.
+\item
+  Rook neighbors share an edge with the reference cluster. Queen neighbors also include clusters that touch only at a corner. Distance-based neighbors are all clusters whose centers fall within a set radius, which means they can include clusters that share neither an edge nor a corner.
+\item
+  All of the grid simulations in Part I use rook neighbors.
+\end{itemize}
+
+\lbl{Likely questions.}
+\begin{itemize}
+\item \textbf{Note: why rook.} A treated cluster directly exposes a control through a shared edge, which makes exposures easy to count on a grid, and the same rook neighbors determine which outcomes enter the model's neighbor-outcome term. In a real trial, the neighbor definition would have to reflect how officers, courts and providers actually interact. Part II uses queen neighbors.
+\item \key{Would queen or distance-based neighbors change the results?.} Part I did not simulate them, and other neighbor structures are listed as future work. Part II uses queen neighbors as its primary definition and rook as a sensitivity analysis.
+\end{itemize}
+
+\needspace{9\baselineskip}
+\subsection*{Slide 8: The spillover mechanism determines which clusters are affected}
+\textit{Planned time: 1.25 min (running 8.75).}
+
+\lbl{On the slide.} Two panels with the same assignment (navy treated, gray control). An amber circle marks a cluster exposed to spillover under control-only (left) and both-arms (right) mechanisms.
+
+\lbl{Script.}
+\begin{itemize}
+\item
+  Spillover can reach clusters in two ways. Both panels use the same assignment of treatment, with navy for treated clusters and gray for controls, and an amber circle marks a cluster that is exposed to spillover.
+\item
+  Under the control-only mechanism, only controls can be exposed. Three of the control clusters share an edge with a treated cluster, and each has a circle. The control in the bottom row, third from the left, has no treated neighbor and is unexposed. No treated cluster can be exposed.
+\item
+  Under the both-arms mechanism, the same three controls are exposed, and so are the three treated clusters that touch another treated cluster. The treated cluster at the top right has no treated neighbor and stays unexposed. Only the exposure rule changed between the panels, not the assignment.
+\item
+  Exposure in Part I is binary: one treated neighbor is enough, and a second treated neighbor adds nothing. With the number of treated clusters fixed, the assignment determines which clusters are exposed, and so how much exposure varies. Part II lets exposure grow with the share of treated neighbors.
+\end{itemize}
+
+\lbl{Likely questions.}
+\begin{itemize}
+\item \key{Why binary exposure?.} It is the simplest definition and makes exposures easy to count. It is listed as a limitation, and additive and distance-decay exposure are future work.
+\item \key{Which mechanism is realistic for a probation trial?.} It depends on the intervention, and the take-home slide recommends deciding how spillover is expected to propagate before choosing an assignment rule.
+\end{itemize}
+
+\needspace{9\baselineskip}
+\subsection*{Slide 9: Block stratified sampling isolates treated clusters from each other}
+\textit{Planned time: 1.25 min (running 10).}
+
+\lbl{On the slide.} One example allocation of each rule on each grid. BSS gives a checkerboard. The random draw happens to put treated clusters next to each other.
+
+\lbl{Script.}
+\begin{itemize}
+\item
+  The figure shows one example of each rule on each grid. Block stratified sampling, on the left, gives a checkerboard: treatment and control alternate across every shared edge. The name refers to blocking treated and control clusters together in this pattern. The random draw on the right happens to put several treated clusters next to each other. Simple random sampling can also produce a checkerboard, but only as one of many allocations.
+\item
+  Each grid treats half of the clusters (rounded down) such that the number of balanced allocations is N choose floor of N over 2: 70 on the 2×4 grid, 126 on the 3×3 grid and 924 on the 3×4 grid. Block stratified sampling keeps only the allocations in which no treated cluster is adjacent to another, which leaves 2, 6 and 2.
+\item
+  Under simple random sampling every balanced allocation is equally likely, and block stratified sampling draws uniformly from the smaller set. We draw one allocation for the whole grid, not each cluster separately.
+\end{itemize}
+
+\lbl{Likely questions.}
+\begin{itemize}
+\item \key{Why only two BSS allocations on the 2×4 and 3×4 grids?.} With rook neighbors and an even number of clusters, the only ways to treat half of them with no two treated clusters adjacent are the two checkerboard colorings.
+\item \key{What inference is used when BSS has so few allocations?.} With only 2 to 6 BSS allocations, the reference distribution for a randomization test is coarse (backup slide on randomization tests). The analysis conditions on the realized allocation and uses the spatial lag likelihood, and the simulations assess point estimation only. Interval coverage would need a separate study.
+\item \key{Does BSS ever give the same allocation twice?.} With only 2 to 6 allocations, a given allocation is repeated often. A backup slide shows that this limits randomization tests.
+\end{itemize}
+
+\needspace{9\baselineskip}
+\subsection*{Slide 10: The Spatial Autoregressive (SAR) lag model estimates the intervention effect}
+\textit{Planned time: 1.25 min (running 11.25).}
+
+\lbl{On the slide.} The SAR equation with each term defined (α, x, β, z, ψ, ρ, W, ε) and a note that β and ψ cannot be separated if z is a function of x.
+
+\lbl{Script.}
+\begin{itemize}
+\item
+  This is the spatial autoregressive, or SAR, model we use to generate outcomes and, with row-standardized weights, to analyze them. α is the intercept. The indicator x marks whether a cluster is treated, and β is the intervention effect, the quantity we want to estimate. The indicator z marks exposure to spillover, meaning the cluster has at least one treated neighbor under the mechanism in use, and ψ is the added effect for an exposed cluster.
+\item
+  The ρ term links a cluster's outcome to its neighbors' outcomes. In the fitted model the weight is one over the number of rook neighbors for each neighbor of the cluster and zero otherwise, which means ρ multiplies the average outcome among a cluster's rook neighbors. A change in one cluster's outcome spreads to its neighbors, and from them onward. The errors are independent and normal with mean zero and variance σ².
+\item
+  If z can be written in terms of x and the intercept, the model cannot separate β from ψ. The assignment rule determines whether that happens.
+\end{itemize}
+
+\lbl{Likely questions.}
+\begin{itemize}
+\item \textbf{Note: weight scales.} The simulations generate outcomes with binary weights, 1 for each neighbor with no averaging, and the fit row-standardizes them. On the fitted scale, a generating ρ of 0.01 is about 0.5, which is moderate spatial dependence.
+\item \key{Is β the total effect of treating a cluster?.} No.~β and ψ are structural coefficients. With ρ not equal to 0, a change in one cluster's treatment spreads through the weights, so the marginal effect depends on β, ψ, ρ and the weights together. The simulations evaluate how well each design recovers β.
+\item \key{Did the different weight scales produce the BSS advantage?.} A small exploratory rerun with matching weights, at one spillover size, showed no BSS advantage in that setting. It did not reproduce the stored BSS error even with the original binary weights, which means it does not establish how much the weights explain. A fuller check is planned after the prelim.
+\end{itemize}
+
+\needspace{9\baselineskip}
+\subsection*{Slide 11: Simulation shows how each assignment rule estimates the treatment effect}
+\textit{Planned time: 1 min (running 12.25).}
+
+\lbl{On the slide.} A flowchart of the simulation: choose a scenario, enumerate allocations, run replications, compute bias, variance and MSE, then average across allocations. Cards list the values varied or fixed.
+
+\lbl{Script.}
+\begin{itemize}
+\item
+  This flowchart follows the simulation setup. We start by choosing a scenario, which includes the grid dimension, spillover mechanism, spillover effect, and spatial dependence value. We also enumerate the possible treatment allocations for both sampling designs.
+\item
+  For each allocation, we run replications that generate outcomes from the spatial lag model, fit the model to the obtained outcomes and record the estimated treatment effect. We then compute the bias, variance, and mean squared error for each allocation over the specified replications.
+\item
+  The values in the cards are the ones we vary or fix: ψ from 0.5 to 0.8, ρ of 0 or 0.01, and 50 replications per allocation on the 2×4 and 3×3 grids. The 3×4 grid has 924 allocations, and we used 10 there to limit compute time. Last, we average the allocation-level errors over all balanced allocations for SRS and over the allowed subset for BSS.
+\end{itemize}
+
+\lbl{Likely questions.}
+\begin{itemize}
+\item \textbf{Note: weight scale.} The generating ρ = 0.01 uses binary weights with no averaging, and the fit row-standardizes them. On the fitted scale, 0.01 is about 0.5, which is moderate dependence, so the ``ρ = 0.01'' label should not be read as near independence.
+\item \key{Why exhaustive enumeration instead of sampling allocations?.} The grids are small (70, 126 and 924 balanced allocations), so we can evaluate every allocation. SRS error is then the exact average over everything a trial could draw, with no Monte Carlo error from drawing allocations. Within an allocation, the error is Monte Carlo over 50 (or 10) replications.
+\item \key{Why only 10 replications on the 3×4 grid?.} There are 924 allocations, each needing its own replications and model fits, so 10 per allocation keeps compute manageable. Each allocation's MSE is noisier, but the SRS and BSS averages are taken over many allocations.
+\item \key{Why MSE as the criterion?.} The average of the per-allocation MSE equals the average squared bias plus the average variance, and it counts both the collinearity bias under control-only spillover and the variance. The backup slide on 2×4 results shows both.
+\end{itemize}
+
+\needspace{9\baselineskip}
+\subsection*{Slide 12: Block stratified sampling lowers average error under control-only spillover and spatial dependence}
+\textit{Planned time: 1.25 min (running 13.5).}
+
+\lbl{On the slide.} Box plots of allocation-level MSE across ψ for the 2×4 grid under control-only spillover. The navy diamond is the BSS mean and the cross is the SRS mean. Left panel has spatial dependence, right panel does not. The vertical scales differ.
+
+\lbl{Script.}
+\begin{itemize}
+\item
+  Here we present results for the 2×4 grid when spillover reaches control clusters only. The horizontal axis is the spillover effect ψ, and the vertical axis is the mean squared error of the estimated treatment effect. Each box shows the spread across SRS allocations, the navy diamond is the BSS mean and the cross is the SRS mean. The two panels use different vertical scales.
+\item
+  In the left panel, with spatial dependence, the BSS mean is below the SRS mean at each ψ except the largest, where they nearly meet. At ψ = 0.5, the MSEs are 0.165 for BSS and 0.304 for SRS. The right panel has no spatial dependence, and there the SRS mean is lower, 0.173 against 0.262.
+\item
+  We can explain the right panel by splitting the 70 allocations. 22 leave at least one control unexposed, and their errors are close to zero. The other 48 expose every control and have MSE between 0.24 and 0.27. Both BSS allocations are in that second group, and the checkerboard exposure slide shows why that pattern raises their error without spatial dependence.
+\end{itemize}
+
+\lbl{Likely questions.}
+\begin{itemize}
+\item \key{Why is BSS worse without spatial dependence?.} Both BSS allocations are checkerboards that expose every control, which makes the exposure indicator z equal one minus x. The model then cannot separate β from ψ, and β̂ is biased by about −ψ. At ψ = 0.5 the squared bias is about 0.25, which matches the 0.24--0.27 range.
+\item \key{Is the left-panel gap just Monte Carlo noise?.} Each allocation uses 50 replications, and the BSS mean averages only two allocations. The SRS mean averages 70, so the BSS number is the noisier of the two. The next slides show the individual allocations.
+\item \key{What does ρ = 0.01 mean?.} It is on the generating scale with binary weights. On the fitted row-standardized scale it is about 0.5, so ``with spatial dependence'' is moderate dependence.
+\end{itemize}
+
+\needspace{9\baselineskip}
+\subsection*{Slide 13: Random sampling has smaller average error when spillover affects both arms}
+\textit{Planned time: 1.25 min (running 14.75).}
+
+\lbl{On the slide.} The same layout under both-arms spillover. The BSS means match the previous slide because a checkerboard has the same exposure under either mechanism.
+
+\lbl{Script.}
+\begin{itemize}
+\item
+  This is the same 2×4 grid, and spillover now reaches both arms. The BSS means are the same as on the previous slide, because a checkerboard has the same exposure pattern under either mechanism. The SRS mean is lower than the BSS mean in both panels, and the same pattern holds across the spillover settings on this grid and on the two larger grids (backup slides on larger grids and on where BSS ranks).
+\item
+  At ψ = 0.5, with spatial dependence, the MSEs are 0.095 for SRS and 0.165 for BSS. Without spatial dependence they are 0.008 for SRS and 0.262 for BSS. Some SRS allocations place two treated clusters next to each other, which adds exposure variation within the treated arm that a checkerboard does not have.
+\item
+  The averages and the extremes give different impressions. In the dependence example the largest SRS error is 1.03, compared with 0.19 for BSS. SRS has the lower average even though it includes allocations with errors well above either checkerboard, so an individual trial could still draw a poor allocation.
+\end{itemize}
+
+\lbl{Likely questions.}
+\begin{itemize}
+\item \key{Why does SRS do so well without spatial dependence?.} Most SRS allocations leave variation in who is exposed, so z and x are not collinear, and β̂ is close to unbiased. The checkerboard removes that variation, and its error is about ψ².
+\item \key{Does that mean BSS is a bad design?.} Not by this measure alone. It has lower error under control-only spillover with dependence, and the 2×4 worst case there favors BSS. The two mechanisms favor different rules, which the guidance slide takes up.
+\item \textbf{Note: the two mechanisms.} Which mechanism applies in a given trial is not known in advance, so the choice of rule depends on the expected spillover mechanism.
+\end{itemize}
+
+\needspace{9\baselineskip}
+\subsection*{Slide 14: BSS allocations (``checkerboards'') expose every control cluster}
+\textit{Planned time: 1 min (running 15.75).}
+
+\lbl{On the slide.} Left: a checkerboard in which every control is exposed (z = 1 − x). Right: an allocation where some controls are unexposed, so z varies and ψ is estimable.
+
+\lbl{Script.}
+\begin{itemize}
+\item
+  Consider the figure on the left. Every control borders a treated cluster and no two treated clusters share an edge. Under either spillover mechanism every control is therefore exposed, and z equals one minus x. The model can then estimate only the combined coefficient β − ψ, not β and ψ separately.
+\item
+  On the right, some controls border treated clusters and some do not. That variation in z lets the model estimate the spillover effect. Simple random sampling can produce either kind of pattern.
+\item
+  In the simulations without spatial dependence, the checkerboard bias is −0.463 at ψ = 0.5 on the 3×4 grid, close to −ψ, and the squared bias accounts for most of the BSS error in the 2×4 example on the control-only results slide. A trial that also needs the spillover effect should keep some controls unexposed.
+\end{itemize}
+
+\lbl{Likely questions.}
+\begin{itemize}
+\item \key{Is β − ψ exact or a simulation result?.} The identification statement is exact under the structural model: with z = 1 − x, only the combination β − ψ is identified. The bias near −ψ in the fits is empirical, from the 3×4 simulations, and it is −0.463 rather than −ψ.
+\item \key{Do all BSS allocations behave this way?.} On the 2×4 and 3×4 grids both BSS allocations are checkerboards and expose every control. On 3×3 there are six BSS allocations, and in none of them do two treated clusters share an edge. One exposes every control. Of the other five, four treat the center and three corners and one treats all four corners, and each of these leaves one control unexposed. That variation in z is why the 3×3 grid behaves differently without spatial dependence (backup slide on 3×3 results).
+\item \key{Why not add an unexposed control to the BSS design?.} On 3×3 that already happens in five of the six allocations. On the 2×4 and 3×4 grids the only allocations with no adjacent treated pair are the two checkerboards, and leaving a control unexposed there would require some treated clusters to share an edge. Whether such a design performs better is the open design question in the guidance slide.
+\item \key{With spatial dependence the checkerboard is still collinear, so why does BSS have the lower mean error?.} The checkerboard still gives z = 1 − x. On the 2×4 grid at ψ = 0.5 with control-only spillover, the BSS mean bias is −0.349 and the SRS mean bias is −0.270, which means BSS is not the less biased design. The difference is in the spread of errors across allocations: the standard deviation of MSE across allocations is 0.029 for the two BSS allocations and 0.405 for the 70 SRS allocations, and the SRS mean is raised by its large-error allocations. Without dependence the BSS bias is −0.496. Why dependence reduces the checkerboard bias has not been established.
+\end{itemize}
+
+\needspace{9\baselineskip}
+\subsection*{Slide 15: Under spatial dependence, BSS avoids the largest-error allocations in the 2×4 grid}
+\textit{Planned time: 1 min (running 16.75).}
+
+\lbl{On the slide.} One point per balanced allocation on the 2×4 grid, placed by MSE on a square-root axis. Dashed line is the SRS mean. Diamonds are the two BSS allocations. The inset shows the two largest-error allocations.
+
+\lbl{Script.}
+\begin{itemize}
+\item
+  This slide shows every allocation eligible under SRS on the 2×4 grid, with control-only spillover, spatial dependence and ψ = 0.5. Each point is one allocation, placed by its mean squared error, and the dashed line is the SRS mean. The two diamonds are the BSS allocations, and both fall to the left of that mean.
+\item
+  With SRS, a trial could draw any of these points. 39 of the 70 have a higher error than the worse BSS allocation, and the worst is 2.39, about 13 times larger. The two points at the far right are mirror images. Each treats one end half of the grid, as the inset shows.
+\item
+  This pattern depends on spatial dependence. Without it, a checkerboard was among the largest-error SRS allocations.
+\end{itemize}
+
+\lbl{Likely questions.}
+\begin{itemize}
+\item \key{What does the dashed line show?.} It is the SRS mean, the average MSE over all 70 allocations, 0.30. The SRS median is 0.24 and the BSS mean is 0.17.
+\item \key{Which allocations have lower error than BSS?.} 28 of the 70 are below the lower BSS error of 0.14. Of these, 19 leave one control unexposed and 9 expose all four controls. Those 9 treat at most one of the four corner clusters (backup slide on the scatter allocations).
+\item \key{Why do the allocations that expose every control sit in groups near 0.25, 0.50 and 0.75?.} Among the 48 that expose every control, the groups follow the number of treated corner clusters, which are the four clusters in the outer two columns. With 0 or 1 treated, MSE is 0.01 to 0.11. With 2 treated, which includes both BSS allocations, it is 0.14 to 0.28. With 3 or 4 treated, it is 0.47 to 0.78. The ranges do not overlap, and the error in each is mostly bias. Why corner clusters matter has not been established.
+\item \key{Isn't comparing the two maximums unfair, since SRS has more allocations?.} Yes, a maximum over 70 allocations tends to be larger than one over 2. That is why the notes also count how many SRS allocations exceed the worse BSS allocation (39 of 70).
+\item \key{What do the two largest-error allocations look like?.} They are mirror images (inset and backup slide on the scatter allocations). The two largest errors (MSE 2.39 and 2.36) belong to the allocations that treat one contiguous half of the grid, clusters 1 to 4 or clusters 5 to 8, with all controls on the other half. Only 2 of the 4 controls are exposed in each. The next four largest errors are 0.70 to 0.78, and each of those allocations exposes all four controls.
+\item \textbf{Note: ρ.} The result is for ρ = 0.01 on the generating scale (about 0.5 fitted). The no-dependence case is on the control-only results slide, where BSS has the higher mean.
+\end{itemize}
+
+\needspace{9\baselineskip}
+\subsection*{Slide 16: Block stratified sampling on the judicial district map attempts to isolate same-arm districts}
+\textit{Planned time: 1 min (running 17.75).}
+
+\lbl{On the slide.} The 31 judicial districts with the four divisions outlined in gold. Navy districts are intervention and light blue are control, in one possible BSS allocation within divisions.
+
+\lbl{Script.}
+\begin{itemize}
+\item
+  Here we apply block stratified sampling to the proposed trauma-informed supervision trial. The intervention is a training program for probation officers who supervise specialty caseloads. Officers within an office work together, and we therefore assign whole districts rather than individual officers.
+\item
+  The 31 judicial districts are grouped into 4 divisions, outlined in gold, and the divisions serve as the strata, meaning the assignment is made within each division and each division has both intervention and control districts. Navy districts are intervention and light blue districts are control. The map shows one possible block stratified allocation within the divisions.
+\item
+  Unlike the grids, this map is irregular, so some districts in the same arm still share a border. The allocation limits those shared borders where possible, and it is a candidate pattern for discussing feasibility rather than a result.
+\end{itemize}
+
+\lbl{Likely questions.}
+\begin{itemize}
+\item \key{Why stratify by division?.} It keeps treated districts spread across the state, so the intervention effect is not confounded with a region.
+\item \key{How many same-arm districts border each other on this map?.} Of the 72 pairs of districts that share a border, 10 pairs are both intervention districts and 14 pairs are both control districts in this illustrated allocation. The count treats district 19A and 19B as separate units and uses the 2023 Census county boundaries (presentation/tools/nc\_district\_adjacency.R).
+\item \key{Do the borders on this map capture the contacts that matter?.} Possibly not. If a provider serves districts on both sides of a boundary, or officers share a court across divisions, the contact structure differs from the map. We would check the assignment against those relationships before choosing districts.
+\item \key{What does the intervention involve?.} Intensive training and follow-up for probation officers who supervise specialty caseloads.
+\item \key{Could the agency implement this allocation?.} Judicial divisions are administrative units, and the randomization has to respect how supervision is organized. We would first discuss with the agency which assignment patterns it can implement.
+\item \textbf{Note: district count.} There are 31 units: districts 1 to 30, with district 19 split into 19A and 19B on the map.
+\end{itemize}
+
+\needspace{9\baselineskip}
+\subsection*{Slide 17: The expected spillover mechanism should guide the assignment rule}
+\textit{Planned time: 1 min (running 18.75).}
+
+\lbl{On the slide.} Three cards giving the guidance by spillover mechanism and what it means for the two proposed probation studies.
+
+\lbl{Script.}
+\begin{itemize}
+\item
+  The main consideration for choosing an assignment rule is how spillover is expected to propagate. When it reaches control clusters only and outcomes are spatially dependent, BSS had lower average error on all three grids (backup slides on larger grids and on where BSS ranks), and on the 2×4 grid it avoided the largest single-allocation errors: the worst MSE was 2.39 for SRS and 0.19 for BSS. At the largest spillover effect, the means were nearly equal on the 2×4 and 3×4 grids.
+\item
+  When spillover reaches both arms, SRS had lower average error in all settings we considered, which makes SRS well suited to that case.
+\item
+  For the probation studies, if spillover mainly reaches controls, we would consider BSS within the divisions, particularly where shared courts and providers also make outcomes dependent. If a study also needs a spillover estimate, we would check that exposure varies among controls, since a checkerboard exposes every control.
+\end{itemize}
+
+\lbl{Likely questions.}
+\begin{itemize}
+\item \key{What if we don't know which mechanism applies?.} On the 2×4 grid with dependence, BSS avoided the largest single-allocation errors under control-only spillover, and SRS had the lower mean when both arms were exposed. A trial team should state its expected mechanism, and the neighbor structure it assumes, before choosing the rule.
+\item \key{What about no spatial dependence?.} Without dependence under control-only spillover, the comparison varied by grid: BSS had the lower mean on 3×3 and SRS on 2×4 and 3×4.
+\item \key{Do these results apply to the probation studies as they are?.} They apply to the extent that the district map behaves like the grids. The map is irregular, so we would examine borders and shared courts and providers directly, as described on the previous slide.
+\end{itemize}
+
+\needspace{9\baselineskip}
+\subsection*{Slide 18: Design guidance is limited by binary exposure setup and small study regions}
+\textit{Planned time: 1 min (running 19.75).}
+
+\lbl{On the slide.} Two columns, limitations and future work, with a pointer to Part II.
+
+\lbl{Script.}
+\begin{itemize}
+\item
+  A few limitations apply to these simulations. They cover small regular grids, with one neighbor structure for both spillover and spatial dependence and a binary exposure indicator. With binary exposure, once one neighbor is treated, a second treated neighbor adds nothing, but a real intervention might spread more strongly when several nearby districts are treated, or more weakly over longer distances. Spillover and spatial dependence were varied over a limited set of values, and checkerboards expose every control cluster.
+\item
+  Future work includes exposure definitions that count treated neighbors or down-weight distant ones, other neighbor structures, buffer-zone designs and other spatial models. A cluster-level random effect for intracluster correlation is a natural later extension.
+\item
+  Part II takes up several of these directions, including unequal incidence, proportional exposure, an irregular map and sensitivity analyses with other spatial models.
+\end{itemize}
+
+\lbl{Likely questions.}
+\begin{itemize}
+\item \key{What is a buffer-zone design?.} Exposed controls are left out of the main analysis, which removes the spillover from the treatment comparison at the cost of sample size.
+\item \key{What does a cluster-level random effect add?.} It would let individual-level outcomes carry intracluster correlation alongside the spatial terms.
+\item \key{Why only a few values of ψ and ρ?.} The grids were run at four ψ values and two ρ values to keep the number of allocations and replications manageable. On the fitted row-standardized scale, ρ = 0.01 is about 0.5.
+\item \textbf{Note: checkerboards expose every control.} This is a property of the design, covered on the checkerboard slide, and it limits what BSS can say about spillover.
+\end{itemize}
+
+\section*{Backup Slides}
+
+\noindent The backup slides are not part of the planned time. Each note starts with the question the slide answers.
+
+\needspace{9\baselineskip}
+\subsection*{Backup 20: Why use a spatial lag model?}
+\lbl{Notes.}
+\begin{itemize}
+\item
+  \textbf{Question: Why use a spatial lag model?} It puts the dependence mechanism in the outcome equation: a cluster's outcome responds to its neighbors' outcomes through ρ.
+\item
+  A conditional autoregressive model instead represents spatially correlated residuals. Bayesian spatial specifications add prior assumptions and carry uncertainty through the fit.
+\end{itemize}
+
+\needspace{9\baselineskip}
+\subsection*{Backup 21: The spatial lag equation has an equilibrium form}
+\lbl{Notes.}
+\begin{itemize}
+\item
+  \textbf{Question: How is the model written in equilibrium form?} Outcomes equal the inverse of I − ρW times the linear predictor and the errors, so each cluster's effect spreads across the neighbor graph through that spatial multiplier.
+\item
+  For independent Gaussian errors, the log likelihood contains the log absolute determinant of I − ρW and the squared residual after transforming the outcomes by I − ρW. Given ρ, the remaining terms fit as a Gaussian regression.
+\end{itemize}
+
+\needspace{9\baselineskip}
+\subsection*{Backup 22: Marginal contrasts depend on the change in the full assignment}
+\lbl{Notes.}
+\begin{itemize}
+\item
+  \textbf{Question: How is a marginal spillover contrast defined?} The focal cluster stays at control, and we compare the case where every other cluster is treated with the case where every other cluster is a control.
+\item
+  Changing the other clusters' assignments changes the focal cluster's exposure. The contrast depends on β, ψ, ρ and W through the spatial multiplier.
+\end{itemize}
+
+\needspace{9\baselineskip}
+\subsection*{Backup 23: Generation and fitting use different weight scales}
+\lbl{Notes.}
+\begin{itemize}
+\item
+  \textbf{Question: Could the different weight scales explain the BSS advantage?} The generating model uses ρ = 0.01 on binary subject-level weights, and the fit row-standardizes them. In the 2×4 control-only example, the median of the assignment-level mean fitted coefficients is 0.50.
+\item
+  The exploratory rerun with matching weights is summarized in the reserve answers on the Outcome model slide. A fuller check is planned after the prelim.
+\end{itemize}
+
+\needspace{9\baselineskip}
+\subsection*{Backup 24: Allocations behind the outliers on the control-only box plot}
+\lbl{Notes.}
+\begin{itemize}
+\item
+  \textbf{Question: What are the outliers on the control-only box plot?} At ψ = 0.5 there are eight. The two largest, MSE 2.39 and 2.36, are mirror images that each treat one end half of the grid and expose only 2 of the 4 controls. Their error is almost all bias, with a mean estimate 1.53 and 1.51 too high. These two are the largest outliers at every ψ.
+\item
+  The other six have MSE 0.56 to 0.78. Each exposes all four controls and treats three or four of the four corner clusters, and their bias runs from −0.88 to −0.74. Exposing fewer controls explains the two largest outliers only. Why a half-grid allocation biases the estimate upward has not been established.
+\end{itemize}
+
+\needspace{9\baselineskip}
+\subsection*{Backup 25: Allocations behind the outliers on the both-arms box plot}
+\lbl{Notes.}
+\begin{itemize}
+\item
+  \textbf{Question: What are the outliers on the both-arms box plot?} At ψ = 0.5 with spatial dependence there are four. The two largest, MSE 1.03 and 1.01, are the same half-grid allocations as on the control-only plot. Each exposes 6 of the 8 clusters, and the error is mostly bias, about 1.00 too high in both.
+\item
+  The third, MSE 0.50, treats the middle two columns and exposes all eight clusters, with bias 0.69. The fourth is a BSS allocation, MSE 0.19 and bias −0.38. Most SRS allocations have small error in this setting, with a median of 0.06, which is why the BSS allocation falls beyond the whiskers.
+\end{itemize}
+
+\needspace{9\baselineskip}
+\subsection*{Backup 26: Assignment-level error and bias on the 2×4 grid}
+\lbl{Notes.}
+\begin{itemize}
+\item
+  \textbf{Question: How do I read the full error comparison?} Each row gives the mean assignment MSE, the standard deviation of MSE across assignments, and the mean fitted β bias, for one grid, spillover mechanism and parameter setting.
+\item
+  Compare the two designs within the same mechanism, grid and parameter setting. The standard deviation describes how MSE varies across assignments.
+\end{itemize}
+
+\needspace{9\baselineskip}
+\subsection*{Backup 27: Without spatial dependence, the 2×4 BSS assignments are among the worst}
+\lbl{Notes.}
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Question: How do the largest errors change without spatial dependence?} Both BSS assignments expose all controls and lie in the higher-error group, and at least one of them has the largest observed SRS error.
+\end{itemize}
+
+\needspace{9\baselineskip}
+\subsection*{Backup 28: Collinear assignments carry bias of about −ψ}
+\lbl{Notes.}
+\begin{itemize}
+\item
+  \textbf{Question: Why can't treatment and spillover be estimated separately in a checkerboard?} Under either mechanism, z equals one minus x, so the model identifies only α + ψ and β − ψ.
+\item
+  In the simulated range, the treatment bias on a checkerboard without spatial dependence is about −ψ, which is 50\% to 80\% of β. For the identifiable 2×4 both-arms comparison, the bias is 1\% to 3\% of β.
+\end{itemize}
+
+\needspace{9\baselineskip}
+\subsection*{Backup 29: Allocations behind the points on the error scatter}
+\lbl{Notes.}
+\begin{itemize}
+\item
+  \textbf{Question: What are the two points at the far right of the scatter?} They are the two allocations in the top row, mirror images that each treat one end half of the grid (clusters 1 to 4 or 5 to 8). The two controls at the far end are unexposed, and the two exposed controls sit between them and the treated clusters. MSE is 2.39 and 2.36, and the error is almost all bias (the mean estimate is 1.53 and 1.51 too high).
+\item
+  \textbf{Question: What do the smallest-error allocations look like?} The four on the bottom row have MSE 0.01 to 0.04. The first exposes all four controls and the other three leave one control unexposed. The two BSS allocations have MSE 0.14 and 0.19, and 28 of the 70 allocations are below the lower one.
+\end{itemize}
+
+\needspace{9\baselineskip}
+\subsection*{Backup 30: BSS can outperform SRS under the control-only spillover mechanism with spatial dependence}
+\lbl{Notes.}
+\begin{itemize}
+\item
+  \textbf{Question: How does BSS compare with individual SRS allocations on every grid?} The earlier slides compared averages. This plot compares the BSS mean with the individual SRS allocations. The horizontal axis is the percentage of SRS allocations with an error higher than the BSS mean, and there is one point for each spillover effect value on each grid, with the two dependence settings in separate rows. The dashed line at 50 percent marks where the BSS mean equals the median SRS error.
+\item
+  Under control-only spillover with spatial dependence, the percentages run from 40 to 60, which puts the BSS mean in the middle of the SRS errors. BSS reaches that level while avoiding the largest-error allocations, and it has a lower mean error than SRS in these settings. In the row without spatial dependence the percentages run from 1 to 53. At ψ = 0.5 the SRS mean is lower than the BSS mean on the 2×4 grid (0.173 against 0.262) and on the 3×4 grid (0.133 against 0.226), and the BSS mean is lower on the 3×3 grid (0.042 against 0.114).
+\item
+  Under both-arms spillover, SRS has the lower mean error, and the percentages stay below 30. When spillover is expected to reach both arms, simple random sampling is the better choice, and BSS is better suited to control-only spillover when outcomes are spatially dependent.
+\item
+  \textbf{Question: Why compare to the median?} A mean can be pulled up by a few large-error allocations. On 2×4 at ψ = 0.5 with dependence, the SRS median is 0.24 and the SRS mean is 0.30, and the BSS mean is 0.17.
+\item
+  \textbf{Question: Does the share change with ψ?} On the 3×4 grid it falls from 56\% to 40\% as ψ rises, so the BSS mean moves above the SRS median at the largest spillover effect. On 2×4 and 3×3 it stays at 57--60\%.
+\item
+  \textbf{Note: mean and median.} On the 3×4 grid without spatial dependence, 53\% of SRS allocations have higher error than the BSS mean of 0.226, which puts the BSS mean below the SRS median, while the SRS mean of 0.133 is lower than the BSS mean. The SRS mean lies below the SRS median in that setting, and the two comparisons can point in different directions.
+\item
+  \textbf{Note: other grids.} With spatial dependence and control-only spillover at ψ = 0.5, BSS also avoided the largest errors on the other two grids: worst MSE 0.50 for BSS against 1.20 for SRS on 3×3, and 0.18 against 2.57 on 3×4.
+\item
+  \textbf{Note: what the plot shows.} It compares a design average with individual SRS draws. A BSS trial draws one of the BSS allocations, and the errors within each set are on the earlier slides.
+\end{itemize}
+
+\needspace{9\baselineskip}
+\subsection*{Backup 31: Findings are consistent across the larger grid settings}
+\lbl{Notes.}
+\begin{itemize}
+\item
+  \textbf{Question: Do the results hold on the larger grids?} With spatial dependence, BSS has the lower mean error under control-only spillover on both larger grids, and SRS has the lower mean error when both arms are exposed.
+\item
+  Without spatial dependence and with control-only spillover, the grids differ. On the 3×3 grid at ψ = 0.5, the BSS mean is 0.042 and the SRS mean is 0.114, because the odd grid allows near-checkerboards that leave an unexposed control. On the 3×4 grid every checkerboard exposes all controls, and the SRS mean is lower.
+\item
+  To read the figure, the top row is control-only spillover and the bottom row is both arms. Columns separate the two grids and the dependence settings, with blue boxes for dependence and amber boxes for none. Boxes show the SRS distribution at each ψ and navy diamonds are BSS assignments. The vertical axis uses a square-root scale and differs by row, so compare diamonds with their own boxes.
+\end{itemize}
+
+\needspace{9\baselineskip}
+\subsection*{Backup 32: Without spatial dependence, 3×3 BSS has lower mean error under control-only spillover}
+\lbl{Notes.}
+\begin{itemize}
+\item
+  \textbf{Question: How does the odd grid affect BSS?} At ψ = 0.5, the BSS mean is 0.042 and the SRS mean is 0.114.
+\item
+  One of the six 3×3 BSS assignments exposes every control and the other five leave at least one control unexposed. Every assignment follows the checkerboard rule for the odd grid.
+\end{itemize}
+
+\needspace{9\baselineskip}
+\subsection*{Backup 33: On the 3×4 grid, spatial dependence changes the comparison}
+\lbl{Notes.}
+\begin{itemize}
+\item
+  \textbf{Question: How does the largest grid change the comparison?} Under control-only spillover at ψ = 0.5 with ρ = 0, SRS MSE is 0.133 and BSS is 0.226.
+\item
+  At the same ψ with ρ = 0.01, the BSS mean is 0.133 and the SRS mean is 0.244. The two means approach one another at ψ = 0.8.
+\end{itemize}
+
+\needspace{9\baselineskip}
+\subsection*{Backup 34: Two to six BSS assignments limit randomization tests}
+\lbl{Notes.}
+\begin{itemize}
+\item
+  \textbf{Question: What does a restricted assignment set mean for randomization inference?} Randomization-based tests compare the observed statistic with its values over the assignment set. With only two to six BSS assignments, the reference distribution is coarse.
+\item
+  The simulation conditions on one realized assignment and uses the spatial lag likelihood, so it assesses point estimation. Interval coverage would need a separate study. More subjects per cluster add observations under the realized assignment and leave the assignment set and column rank unchanged.
+\end{itemize}
+
+\needspace{9\baselineskip}
+\subsection*{Backup 35: Dropping exposed controls removes exposure variation}
+\lbl{Notes.}
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Question: What about buffer zones?} Removing exposed controls changes the comparison group. If every retained unit is unexposed, ψ has no variation from which to estimate it, and any structural interpretation of treatment still depends on the retained design and model.
+\end{itemize}
+
+\needspace{9\baselineskip}
+\subsection*{Backup 36: What to measure before assigning a real trial}
+\lbl{Notes.}
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Question: What should we learn from trial collaborators before assigning a real trial?} Borders are one starting point. Courts, officers and providers may connect areas that do not touch, so we would map those relationships and check plausible spillover and dependence before restricting the assignment set.
+\end{itemize}
+
+\section*{Questions Beyond the Slides}
+\begin{itemize}
+\item \key{Why does BSS help with spatial dependence but not without it?} A checkerboard has z = 1 − x in both settings, so the bias is about −ψ either way. Without dependence that bias is nearly all of the BSS error. With dependence the BSS mean is lower mainly because its two allocations avoid the large-error allocations that SRS can draw, not because it is less biased.
+\item \key{Does BSS ever beat SRS when spillover reaches both arms?} Not in any setting examined. SRS had the lower mean error everywhere with both-arms spillover.
+\item \key{Is the 3×3 and 3×4 result the published one?} No.~A post-publication check found two errors in the published 3×3 and 3×4 comparisons. The corrected reruns are in the review folder and the corrected Chapter 2 uses them. The 2×4 results were unaffected.
+\item \key{What does ρ = 0.01 mean?} It is the value in the data generator, which uses a binary weight matrix with 40 to 60 neighbors per subject. The model is fit with the row-standardized weights, where the same dependence corresponds to about 0.5. The published results are kept as they are, and the weight-scale backup explains the difference.
+\item \key{Why not add an unexposed control to a BSS design?} That is a reasonable design change. On a regular grid it breaks the pattern that defines BSS, and the comparison here is between two fixed rules. A trial that needs the spillover effect should keep some controls unexposed.
+\item \key{Can you run a randomization test with BSS?} Only coarsely. BSS has 2, 6 and 2 allocations on the three grids, so the reference distribution for a randomization test is coarse (see the backup slide). The analysis conditions on the realized allocation and uses the spatial lag likelihood.
+\item \key{How do these results apply to the North Carolina probation studies?} The map is irregular and larger than the grids, so the grids give direction rather than a prediction. If spillover mainly reaches controls and outcomes are dependent, BSS within divisions is worth considering. Part II studies irregular maps and unequal incidence.
+\item \key{Why only SRS and BSS?} They are the two rules that apply on any grid with one balanced draw. Buffer zones and other designs are listed as future work, and Part II compares several more systematic designs.
+\end{itemize}
+
+\section*{Glossary}
+\begin{itemize}
+\item \key{CRT.} Cluster randomized trial. Whole groups (here, areas) are assigned to an arm.
+\item \key{Spillover.} The effect of a neighboring cluster's treatment on a cluster's outcome.
+\item \key{Spatial dependence.} Similarity of neighboring outcomes with or without treatment. In the model it is ρ.
+\item \key{SAR (spatial lag) model.} A regression in which a cluster's outcome depends on the average outcome of its neighbors through ρ.
+\item \key{β.} The intervention effect, the quantity to estimate (true value 1.0 in the simulations).
+\item \key{ψ.} The added effect on a cluster exposed to spillover (0.5 to 0.8 in the simulations).
+\item \key{ρ.} Spatial dependence parameter (0 or 0.01 in the generator; about 0.5 on the fitted scale for 0.01).
+\item \key{x and z.} x = 1 if a cluster is treated. z = 1 if it is exposed to spillover, meaning it has a treated neighbor under the mechanism in use.
+\item \key{Control-only spillover.} Only control clusters can be exposed.
+\item \key{Both-arms spillover.} Any cluster with a treated neighbor can be exposed, treated or not.
+\item \key{Rook, queen, distance neighbors.} Rook neighbors share an edge. Queen neighbors also share a corner. Distance neighbors fall within a set radius. Part I uses rook.
+\item \key{Balanced allocation.} An assignment with half the clusters (rounded down) treated: 70, 126 and 924 on the 2×4, 3×3 and 3×4 grids.
+\item \key{SRS.} Simple random sampling. Every balanced allocation is equally likely.
+\item \key{BSS.} Block stratified sampling. A uniform draw from balanced allocations in which no treated cluster borders another: 2, 6 and 2 allocations.
+\item \key{Checkerboard.} Treatment alternates across every shared edge. On a checkerboard every control is exposed, so z = 1 − x.
+\item \key{MSE, bias, variance.} Allocation-level error of the estimated β over replications: MSE = bias² + variance.
+\item \key{Allocation risk.} The error a trial inherits from the single allocation it draws, which the average can hide.
+\item \key{Row-standardized weights.} Each neighbor weight is one over the number of neighbors, so ρ multiplies the neighbors' average outcome.
+\end{itemize}
+
+\section*{Number Sources}
+\begin{itemize}
+\item 70, 126 and 924 balanced allocations; 2, 6 and 2 BSS allocations (Slides 9, 11 and backups). \textit{Source:} code/SpatialSim\_NC\_DOC.Rmd, SpatialSim\_3x3.Rmd, SpatialSim\_3x4.Rmd (BSS indices \{28,43\}, \{28,30,35,51,77,106\}, \{313,612\}); results/beta\_mse (one CSV per scenario)
+\item 2×4, control-only, ψ = 0.5, ρ = 0.01: BSS mean 0.165, SRS mean 0.304; no dependence SRS 0.173, BSS 0.262; 22 and 48 allocations in the two exposure groups, MSE 0.24 to 0.27 (Slide 12). \textit{Source:} results/beta\_mse/beta\_mse\_results\_TrtNoSpill\_2x4\_A02\_B1\_P05\_R001.csv (dependence) and \ldots\_R00.csv (none); TrtNoSpill is the control-only mechanism. Read through presentation/tools/load\_results.R
+\item 2×4, both arms, ψ = 0.5: SRS 0.095, BSS 0.165 (dependence); SRS 0.008, BSS 0.262 (none); largest SRS error 1.03, BSS 0.19 (Slide 13). \textit{Source:} results/beta\_mse/beta\_mse\_results\_TrtSpill\_2x4\_A02\_B1\_P05\_R001.csv and \ldots\_R00.csv; TrtSpill is the both-arms mechanism. Read through presentation/tools/load\_results.R
+\item 3×4 checkerboard bias −0.463 at ψ = 0.5 without dependence; mean bias −0.349 (BSS) and −0.270 (SRS) on the 2×4 grid at ψ = 0.5 with dependence; bias −ψ is 50\% to 80\% of β (Slide 14 and backups). \textit{Source:} results/beta\_mse (bias column); presentation/tools/load\_results.R
+\item 39 of 70 above the worse BSS allocation; worst 2.39, about 13 times BSS; 28 below the lower BSS error 0.14 (19 leave one control unexposed, 9 expose all four) (Slide 15 and backups). \textit{Source:} presentation/figures/followup\_allocations.csv and followup\_allocation\_tiers.csv, made by presentation/tools/make\_part1\_followup\_figures.R from results/beta\_mse
+\item Worst MSE on the other grids at ψ = 0.5 with dependence: 0.50 (BSS) against 1.20 (SRS) on 3×3; 0.18 against 2.57 on 3×4 (Slide 17 backups). \textit{Source:} review/results/beta\_mse\_TrtNoSpill\_fixed/beta\_mse\_results\_TrtNoSpill\_3x3\_A02\_B1\_P05\_R001.csv and \ldots{}\emph{3x4}\ldots{} (corrected control-only files, recomputed 2026-12-05 as the maximum over the BSS and over all allocations)
+\item 31 judicial districts, 4 divisions (Slide 16). \textit{Source:} data/NC\_Judicial\_District\_Assignments.csv; BSS map hard-coded in code/NCTrtMaps.Rmd
+\item 13 trials in 10 papers used spatial methods, usually as a supplementary analysis (Slide 4). \textit{Source:} Jarvis et al.~(2017), doi:10.1186/s12982-017-0066-2 (abstract)
+\item ρ = 0.01 in the generator is about 0.5 on the fitted scale (median ρ̂ about 0.50) (Slide 10 questions, weight-scale backup). \textit{Source:} review/notes/2026-10-28-rho-scale-note.md
+\end{itemize}
+\end{document}
