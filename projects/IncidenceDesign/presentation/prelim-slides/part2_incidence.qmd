@@ -242,13 +242,14 @@ Spatial CRT - Incidence
 
 ## Part II extends the Part I design comparison to heterogeneous incidence {data-menu-title="Prior work and extensions" data-footer-part="Part II - Background"}
 
-::: {.bridge}
+::: {.bridge style="font-size: 0.95em;"}
 ::: {.card}
 <h3>Prior work</h3>
 
 - Compared simple random sampling with block stratified sampling
 - Small regular grids: 2×4, 3×3 and 3×4
 - Spatial lag model with spillover ($\psi$) and spatial dependence ($\rho$)
+- Binary spillover exposure and rook neighbors
 - Judged by average error and the worst allocations
 :::
 <div class="arrow">&rarr;</div>
@@ -259,15 +260,16 @@ Spatial CRT - Incidence
 - Six candidate designs that use incidence, geography, or both
 - A 100-cluster grid, then a case study of 58 North Carolina community college service areas
 - Interval coverage and worst-decile error as added criteria
+- Proportional spillover exposure and queen neighbors
 :::
 :::
 
 ::: {.notes}
-[1 min | running 3.5]
+[1.25 min | running 3.75]
 
 - In Part I we compared simple random sampling with block stratified sampling on small regular grids: 2×4, 3×3 and 3×4. The model was a spatial lag model with spillover and spatial dependence, and we judged the rules by average error and by the worst allocations.
 
-- This part keeps that framework and extends it in a couple of ways. First, the model and the designs change. Now, outcome incidence varies across places, which means the model gains an incidence term. We also compare six candidate designs that use incidence, geography or both. Second, we expanded the evaluation framework so that we now move from small grids to a 100-cluster grid as well as the 58 North Carolina community college service areas. We also add interval coverage and the worst-decile error to the design evaluation criteria.
+- This part keeps that framework and extends it in a couple of ways. First, the model and the designs change. Now, outcome incidence varies across places, which means the model gains an incidence term, and spillover exposure is proportional to the share of a cluster's neighbors that are treated, where in Part I spillover exposure was binary. Neighbors now include shared corners (queen contiguity) as well as shared edges, and rook neighbors become a sensitivity analysis. We also compare six candidate designs that use incidence, geography or both. Second, we expanded the evaluation framework so that we now move from small grids to a 100-cluster grid as well as the 58 North Carolina community college service areas. We also add interval coverage and the worst-decile error to the design evaluation criteria.
 :::
 
 ## The 58 North Carolina community college service areas compose the case study clusters {data-menu-title="College service areas" data-footer-part="Part II - Background"}
@@ -293,45 +295,19 @@ Spatial CRT - Incidence
 :::
 
 ::: {.notes}
-[1.25 min | running 4.75]
+[1.25 min | running 5]
 
 - North Carolina has 100 counties, and the community college system serves them through 58 schools. We assigned each county to its primary serving college, and the resulting 58 service areas are the clusters for the case study. Thirty-one schools serve one county, 18 serve two, and 9 serve between three and seven counties.
 
 - Bertie and Northampton counties, which have a hatched pattern on the map, also lie in Roanoke-Chowan's network, and each is assigned to its primary college. These assignments are for the analysis only and do not limit which counties a college serves in practice.
 
-- Two service areas are neighbors if they share a border or a corner, using the legal boundaries, including across water. These are queen neighbors, which differ from the rook neighbors used in Part I. We'll clarify this distinction on the next slide.
+- Two service areas are neighbors if they share a border or a corner, using the legal boundaries, including across water. These are queen neighbors, which differ from the rook neighbors used in Part I.
 
 - The outcome for each college or cluster is the mean education score of its professionals who received the sudden death prevention training intervention, and historical SUD incidence plays a role in guiding which colleges are treated in the case study.
 
 -----
 
 - **Question: Do these service areas match the real catchments of each college?** No. We made the county-to-college assignments for the analysis only, and they do not limit which counties a college serves in practice. Every county is assigned to a single primary college so that the clusters partition the state.
-:::
-
-## Spillover reaches controls or both arms and grows with the share of treated neighbors {data-menu-title="Spillover regimes" data-footer-part="Part II - Methods"}
-
-<img src="../figures/fig_spillover_regimes.png" class="fig-full" style="max-height:500px;" alt="Spillover across the same assignment under the two regimes">
-
-- **Control only:** untreated clusters gain from treated neighbors
-- **Both arms:** treated clusters can also gain from spillover
-- **Proportional exposure:** a cluster's gain grows with the share of its neighbors that are treated
-
-<div class="callout-center">This study uses queen (edge and corner) neighbors; Part I used rook (edge only)</div>
-
-::: {.notes}
-[1 min | running 5.75]
-
-- Part I defined two spillover mechanisms, and both carry into this part. Under control only, untreated clusters gain from treated neighbors. Under both arms, treated clusters can also gain. The figure shows the same assignment under each, and each amber circle marks a cluster that gains from treated neighbors.
-
-- The change here is that in Part I, spillover exposure was binary such that adjacency to one treated neighbor was sufficient. Now we model proportional exposure so that a cluster's gain from spillover grows with the share of its neighbors that are treated.
-
-- We also adjusted the definition of a neighbor from rook contiguity in Part I to now considering queen contiguity where neighbors share either an edge or corner. In Part II, we also considered rook neighbors for a sensitivity analysis.
-
------
-
-- **Question: Does the binary versus proportional choice change the conclusions?** It can. With "any treated neighbor" exposure, every Isolation Buffer control is exposed, which leaves its effect unidentified, and under control only spillover every design had some unidentified fits. The saturation designs were identified in 90–92% of fits, with MSE 0.70–0.71 of SRS when identified. The Exposure forms backup slide has the full table.
-
-- **Question: Do the results depend on rook versus queen neighbors?** Queen is the primary definition and rook is a sensitivity analysis. Under rook neighbors, Checkerboard ties treatment to exposure and identifies β minus ψ instead of the two separately (see the Rook Checkerboard backup).
 :::
 
 ## The spatial autoregressive model generates outcomes and estimates the treatment effect {data-menu-title="Outcome model" data-footer-part="Part II - Methods"}
@@ -363,9 +339,9 @@ $$
 <div class="callout-center" style="margin-top:0.6em;">$\beta$ is the quantity of interest; $\psi$ and $\rho$ account for spillover and spatial dependence</div>
 
 ::: {.notes}
-[1.25 min | running 7]
+[1.5 min | running 6.5]
 
-- We use a similar spatial lag model as in Part I, which is written in matrix form with some updated notation. Z is the treatment vector and S(Z) is the spillover exposure function. X is a new quantity which holds scaled incidence rates, and tau is its corresponding coefficient. Beta, psi, and rho all keep their prior definitions.
+- We use a similar spatial lag model as in Part I, which is written in matrix form with some updated notation. Z is the treatment vector and S(Z) is the spillover exposure function. X is a new quantity which holds scaled incidence rates, and tau is its corresponding coefficient. Beta, psi, and rho all keep their prior definitions. Under control only, only untreated clusters receive spillover, and under both arms every cluster does. Both use W times Z, which is the share of a cluster's neighbors that are treated.
 
 - Beta is the effect of a cluster's treatment before the outcomes spread between neighbors and it is the quantity of interest in the model. Psi scales exposure to treated neighbors, and rho is the spatial dependence parameter.
 
@@ -417,7 +393,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 <div class="take-home">Simple random sampling (SRS) treats a random half of the clusters. A ratio to SRS below 1 means lower error.</div>
 
 ::: {.notes}
-[1 min | running 8]
+[1 min | running 7.5]
 
 - We estimate beta by maximum likelihood in the spatial autoregressive lag model, and we judge each design on three criteria.
 
@@ -445,7 +421,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 <div class="callout-center">Incidence-guided saturation assigns treatment shares of 80%, 60%, 40% and 20% from highest to lowest regional incidence. Saturation Quadrants uses the same shares in random order.</div>
 
 ::: {.notes}
-[1 min | running 9]
+[1 min | running 8.5]
 
 - The figure shows one example assignment from each design on a 10×10 grid, grouped by how the design chooses clusters, with simple random sampling as the reference.
 
@@ -491,7 +467,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 :::
 
 ::: {.notes}
-[1.25 min | running 10.25]
+[1.25 min | running 9.75]
 
 - In simulation, the grid is a 10×10 array of 100 clusters. We simulate incidence in five ways: random values with no spatial pattern, spatially clustered values, and Poisson death counts that are also spatially clustered. We also vary specified values of spatial dependence and the spillover effects. Results shown here are at a treatment effect of one.
 
@@ -522,7 +498,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 - Under both arms the worst-decile ratio was `r sprintf('%.2f', tail_both$Worst10_Ratio_SRS[1])`.
 
 ::: {.notes}
-[0.75 min | running 11]
+[0.75 min | running 10.5]
 
 - A trial draws only one assignment, which means the spread of error across the possible assignments matters as well as the average. For each design, the box plots present the distribution of error of sampled assignments relative to the average SRS assignment.
 
@@ -550,7 +526,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 :::
 
 ::: {.notes}
-[0.25 min | running 11.25]
+[0.25 min | running 10.75]
 
 - Sudden unexpected death cases were identified from North Carolina death certificates for 2018 to 2021 with a validated screening algorithm. The final presumed sudden death count is about 23,500 over about 25.6 million person-years, which is approximately 92 cases per 100,000.
 
@@ -570,7 +546,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 <p class="fig-note">Adults aged 18–64, 2018–2021. A and C share the same scale.</p>
 
 ::: {.notes}
-[0.75 min | running 12]
+[0.75 min | running 11.5]
 
 - We now transition from the simulated grid to the North Carolina case study, where prior incidence is observed and varies across the region. Panel A shows the pooled SUD rates for the college service areas, ranging from about `r round(college_rates[1])` to `r round(college_rates[2])` per 100,000.
 
@@ -594,7 +570,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 - **Both arms.** Guided saturation, Balanced Quartiles and SRS had similar error. Checkerboard and Isolation Buffer had about 2.8 and 3.7 times the SRS error.
 
 ::: {.notes}
-[0.75 min | running 12.75]
+[0.75 min | running 12.25]
 
 - This is the first case-study result, with all 58 colleges participating. The heat map shows each design's yearly MSE relative to SRS at a treatment effect of one, where values below one mean lower error than SRS. Under control only spillover, guided saturation had `r paste(nc_igs_drop, collapse = ' to ')` lower MSE than SRS in every year, about `r nc_igs_pool` lower pooled across the four years, and Saturation Quadrants was similar at `r nc_sq_drop` lower on average.
 
@@ -620,7 +596,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 - Under both arms the ratio was `r sprintf('%.2f', tail_both$Worst10_Ratio_SRS[2])`, also consistent with the grid.
 
 ::: {.notes}
-[0.5 min | running 13.25]
+[0.5 min | running 12.75]
 
 - This is the same allocation-risk comparison as on the grid, now on the North Carolina map. Under control only spillover, the worst 10 percent of guided saturation assignments had about two-thirds the error of the worst 10 percent of SRS assignments, which is consistent with the grid result.
 
@@ -649,7 +625,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 :::
 
 ::: {.notes}
-[0.75 min | running 14]
+[0.75 min | running 13.5]
 
 - The figure shows how many participating colleges are needed for 80 percent power. Under both arms spillover at an effect of one, most designs need `r paste(range(ceiling(na.omit(n80_both$N80_Tdf_Mean))), collapse = ' to ')` colleges, and Checkerboard and Isolation Buffer do not reach 80 percent power even with all 58.
 
@@ -685,7 +661,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 :::
 
 ::: {.notes}
-[0.75 min | running 14.75]
+[0.75 min | running 14.25]
 
 - The plots show power by the number of participating colleges, and the table shows guided saturation's error advantage over SRS under control only spillover. With all 58 colleges the advantage was 22 percent and it progressively shrank down to a 1 percent advantage with 20 participating colleges.
 
@@ -721,7 +697,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 :::
 
 ::: {.notes}
-[0.75 min | running 15.5]
+[0.75 min | running 15]
 
 - Our overall guidance depends on how many colleges participate and where spillover goes. When most colleges participate and spillover reaches mainly the untreated colleges, both saturation designs had lower error and lower allocation risk than SRS, on the grid and in North Carolina. When spillover reaches both arms, no design was detectably better than SRS.
 
@@ -761,7 +737,7 @@ $$m(a)=E_{\boldsymbol{\varepsilon}}\left[(\hat\beta-\beta)^2\mid a,\mathbf{X}\ri
 <p class="fig-note">The guidance largely held under conditional autoregressive (CAR) models, Bayesian spatial lag, and rook neighbors.</p>
 
 ::: {.notes}
-[0.75 min | running 16.25]
+[0.75 min | running 15.75]
 
 - Our guidance has limits. The simulations fit the correct spillover term, and omitting it biased the treatment estimates. Historical incidence is treated as fixed, and the education score is an intermediate endpoint with no observed data. Neighbor definitions also only approximate how the intervention propagates, for example whether colleges across water count as neighbors.
 
@@ -899,6 +875,24 @@ Backup slides for Part II, grouped by topic: designs, model and setup, grid resu
 - **Question: How many scenarios were run?** The full simulation crossed five values of β, five incidence configurations, two neighbor types, four values of ρ, four of ψ, two regimes and eight designs, which is 12,800 scenarios. With SRS added the benchmark reached 14,400 scenarios.
 
 - **Question: Do the designs see the same data?** Within a block, all designs share the same noise vectors and incidence surfaces (common random numbers), which makes the comparisons paired.
+:::
+
+## Backup &middot; Spillover reaches controls or both arms and grows with the share of treated neighbors {.backup-slide data-menu-title="B: Spillover regimes" data-footer-part="Backup - Part II"}
+
+<img src="../figures/fig_spillover_regimes.png" class="fig-full" style="max-height:500px;" alt="Spillover across the same assignment under the two regimes">
+
+- **Control only:** untreated clusters gain from treated neighbors
+- **Both arms:** treated clusters can also gain from spillover
+- **Proportional exposure:** a cluster's gain grows with the share of its neighbors that are treated
+
+<div class="callout-center">This study uses queen (edge and corner) neighbors; Part I used rook (edge only)</div>
+
+::: {.notes}
+- **Question: What are the two spillover regimes, and what changed from Part I?** Under control only, untreated clusters gain from treated neighbors, and under both arms treated clusters can also gain. The figure shows the same assignment under each, and each amber circle marks a cluster that gains from treated neighbors. Part I used binary exposure (adjacency to one treated neighbor was enough) and rook neighbors. Part II uses proportional exposure, where a cluster's gain grows with the share of its neighbors that are treated, and queen neighbors that share an edge or a corner, with rook as a sensitivity analysis.
+
+- **Question: Does the binary versus proportional choice change the conclusions?** It can. With "any treated neighbor" exposure, every Isolation Buffer control is exposed, which leaves its effect unidentified, and under control only spillover every design had some unidentified fits. The saturation designs were identified in 90–92% of fits, with MSE 0.70–0.71 of SRS when identified. The Exposure forms backup slide has the full table.
+
+- **Question: Do the results depend on rook versus queen neighbors?** Queen is the primary definition and rook is a sensitivity analysis. Under rook neighbors, Checkerboard ties treatment to exposure and identifies β minus ψ instead of the two separately (see the Rook Checkerboard backup).
 :::
 
 ## Backup &middot; What the incidence coefficient $\tau$ measures {.backup-slide data-menu-title="B: Incidence coefficient" data-footer-part="Backup - Part II"}
