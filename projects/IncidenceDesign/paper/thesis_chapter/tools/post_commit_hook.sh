@@ -3,7 +3,8 @@
 # Script: post_commit_hook.sh
 # Purpose: SpatialCRT post-commit logic. If HEAD touched the Chapter 3
 #          sources, run sync_to_prelim.sh; if it touched the CTJ manuscript,
-#          run sync_ctj_to_bios.sh. Never blocks, fails, or undoes the
+#          run sync_ctj_to_bios.sh; if it touched a standalone Part I or Part II
+#          talk, its theme or figures, run sync_standalone_to_bios.sh. Never blocks, fails, or undoes the
 #          SpatialCRT commit (the commit already exists when this runs).
 # Author: Andrew Walther
 # Created: 2026-09-25
@@ -19,6 +20,9 @@
 #   projects/IncidenceDesign/paper/SpatialCRT_IncidenceDesign.bib
 # CTJ trigger path (added 2026-10-13):
 #   projects/IncidenceDesign/paper/ctj_manuscript/manuscript_ctj/
+# Standalone talk trigger paths (added 2026-12-06; run presentation/tools/sync_standalone_to_bios.sh):
+#   projects/SpillSpatialDepSim/presentation/{standalone/*.qmd,standalone/theme/,theme/,figures/}  -> Part I
+#   projects/IncidenceDesign/presentation/{standalone/*.qmd,standalone/theme/,theme/,figures/}     -> Part II
 # Output is appended to tools/sync.log (gitignored).
 
 root=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
@@ -29,10 +33,12 @@ sync_ctj="$tools/sync_ctj_to_bios.sh"
 
 # Files changed by HEAD (first parent for merges; --root for a first commit).
 changed=$(git diff-tree --no-commit-id --name-only -r --root -m --first-parent HEAD 2>/dev/null)
-ch3=0; ctj=0
+ch3=0; ctj=0; sa1=0; sa2=0
 echo "$changed" | grep -q -E '^projects/IncidenceDesign/paper/(thesis_chapter/(Thesis_Chapter\.qmd$|figures/|tools/)|SpatialCRT_IncidenceDesign\.bib$)' && ch3=1
 echo "$changed" | grep -q -E '^projects/IncidenceDesign/paper/ctj_manuscript/manuscript_ctj/' && ctj=1
-[ "$ch3" -eq 1 ] || [ "$ctj" -eq 1 ] || exit 0
+echo "$changed" | grep -q -E '^projects/SpillSpatialDepSim/presentation/(standalone/[^/]+\.qmd$|standalone/theme/|theme/|figures/)' && sa1=1
+echo "$changed" | grep -q -E '^projects/IncidenceDesign/presentation/(standalone/[^/]+\.qmd$|standalone/theme/|theme/|figures/)' && sa2=1
+[ "$ch3" -eq 1 ] || [ "$ctj" -eq 1 ] || [ "$sa1" -eq 1 ] || [ "$sa2" -eq 1 ] || exit 0
 
 sha=$(git rev-parse --short HEAD 2>/dev/null)
 
@@ -81,6 +87,31 @@ if [ "$ctj" -eq 1 ]; then
     } >&2
   fi
 fi
+# Standalone Part I / Part II talks (copies the working tree; commits in bios-dissertation, never pushes).
+sync_sa="$root/projects/IncidenceDesign/presentation/tools/sync_standalone_to_bios.sh"
+for pair in "1:spillover" "2:incidence"; do
+  n=${pair%%:*}; key=${pair##*:}
+  eval "flag=\$sa$n"
+  [ "$flag" -eq 1 ] || continue
+  echo "post-commit: $sha touched the Part $n standalone talk; syncing to bios-dissertation (log: $log) ..." >&2
+  {
+    echo "=== $(date '+%Y-%m-%d %H:%M:%S') SpatialCRT $sha (standalone $key)"
+    "$sync_sa" "$key"
+    echo "=== exit $?"
+  } >>"$log" 2>&1
+  if [ "$(tail -1 "$log")" = "=== exit 0" ]; then
+    tail -2 "$log" | head -1 | sed 's/^/post-commit: /' >&2
+  else
+    {
+      echo ""
+      echo "!! Part $n standalone sync FAILED for SpatialCRT commit $sha."
+      tail -3 "$log" | sed 's/^/!!   /'
+      echo "!! Your SpatialCRT commit is fine; bios-dissertation was NOT updated."
+      echo "!! Fix the problem, then run by hand: $sync_sa $key"
+      echo ""
+    } >&2
+  fi
+done
 [ "$ch3" -eq 1 ] || exit 0
 
 if [ ! -x "$sync" ]; then
